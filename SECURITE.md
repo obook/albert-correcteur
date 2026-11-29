@@ -41,7 +41,7 @@
 | Extension malveillante tierce | Content Security Policy : `script-src 'self'` (`object-src 'none'` sous Firefox, `object-src 'self'` sous Chromium). Aucun script inline. |
 | Accès non autorisé aux données | Permissions minimales. Pas d'accès `<all_urls>` côté API. Stockage local protégé par le navigateur. Sous Chromium, seules les trois icônes SVG du badge sont déclarées dans `web_accessible_resources` (aucune donnée exposée). |
 | Détection de l'extension par les sites (fingerprinting) | Sous Chromium, les ressources exposées utilisent `use_dynamic_url: true` : leur URL est un jeton tournant, ce qui empêche un site de sonder leur présence pour identifier l'utilisateur. |
-| Abus de l'API (rate limiting) | Détection du code HTTP 429, lecture du Retry-After dans l'en-tête HTTP et dans le corps de la réponse, fenêtre glissante 60 s (`Albert.RollingWindow`), auto-fallback de modèle après deux 429 consécutifs (large -> medium -> small pendant 60 s), affichage du délai et du type de limite (rpm/rpd/tpm/tpd) à l'utilisateur. |
+| Abus de l'API (rate limiting) | Détection du code HTTP 429, lecture du Retry-After dans l'en-tête HTTP et dans le corps de la réponse, fenêtre glissante 60 s (`Albert.RollingWindow`), repli automatique de modèle après deux 429 consécutifs (large -> medium -> small pendant 60 s), affichage du délai et du type de limite (rpm/rpd/tpm/tpd) à l'utilisateur. |
 
 ## Politique CSP
 
@@ -55,7 +55,7 @@ script-src 'self'; object-src 'self'     (Chromium)
 
 ## Pratiques de développement
 
-- **Zéro dépendance externe** : aucun `npm install`, aucune bibliothèque tierce. Sous Chromium, l'accès à l'API `browser.*` repose sur un alias maison d'une ligne vers `chrome.*` (`sources-chromium/lib/browser-shim.js`), pas sur une bibliothèque externe.
+- **Zéro dépendance externe** : aucun `npm install`, aucune bibliothèque tierce. Sous Chromium, l'accès à l'API `browser.*` repose sur un alias maison d'une ligne vers `chrome.*` (`sources-chromium/lib/browser-shim.js`).
 - **Échappement systématique** : `textContent` et `createTextNode`, jamais `innerHTML`, pour toute donnée d'origine externe
 - **Pas de code dynamique** : aucun `eval()`, `Function()`, `setTimeout(string)`
 - **Validation d'entrée** : vérification du type et de la structure des réponses API

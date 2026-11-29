@@ -23,7 +23,7 @@ de correction tierce.
   s'il disparaît.
 - Injection : retour à `tabs.executeScript` piloté par `tabs.onUpdated`.
   L'essai `browser.composeScripts.register()` a rendu l'extension muette chez
-  l'utilisateur alors que l'API existe dans le omni.ja de Thunderbird 153 et
+  l'utilisateur alors que l'API existe dans l'omni.ja de Thunderbird 153 et
   que l'appel respecte le schéma. Cause non identifiée, ne pas retenter sans
   la console d'erreurs sous les yeux.
 - Repli par offset de `compose-apply.js` : passe par
@@ -55,7 +55,7 @@ des dizaines de caractères (66 constatés sur la capture de 14 h 15).
 
 Conséquence en chaîne : `findRealOffset()` trouve le bon offset dans
 `innerText`, mais la table convertit cet offset vers le mauvais nœud, donc
-soulignement décalé, et remplacement décalé pour toute correction sans span
+soulignement décalé et remplacement décalé pour toute correction sans span
 (le chemin `navigateError` est corrigé, mais le repli reste utilisé après
 édition du texte).
 
@@ -101,7 +101,7 @@ Sa classe centrale d'accès au texte éclaire directement le bug 1 :
 - Les offsets renvoyés par leur serveur sont fiables (calcul exact sur le
   texte soumis). Les nôtres viennent d'un LLM et sont souvent faux de
   quelques caractères : le recalage local (`recalibrateOffsets`) est donc
-  pour nous obligatoire, pas optionnel. Il existe côté Firefox
+  obligatoire pour nous. Il existe côté Firefox
   (`sources-firefox/etat/albert-offsets.js`) et n'est pas appliqué côté
   Thunderbird : c'est un manque à combler.
 - Pour le bug 2, rien de transposable directement : leur UI vit dans un
@@ -112,7 +112,7 @@ Sa classe centrale d'accès au texte éclaire directement le bug 1 :
 Stratégie retenue : garder l'architecture actuelle (spans dans le texte,
 UI hors du corps, injection `tabs.executeScript`), remplacer le seul maillon
 faux, la table innerText <-> nœuds, par un alignement mesuré du même esprit
-que le leur, et appliquer le recalage d'offsets aussi dans Thunderbird.
+que le leur et appliquer le recalage d'offsets aussi dans Thunderbird.
 Basculer vers des soulignements géométriques (overlay) seulement si les
 spans continuent de poser problème après cela (décision utilisateur du
 6 août : "garder les spans mais basculer si cela ne fonctionne pas bien").
@@ -137,18 +137,19 @@ zéro écart, mots sondés résolus jusque dans la citation). Détail :
      côté innerText ; désaccord sur deux non-blancs, s'arrêter là et
      journaliser, la table reste valable jusqu'au point d'arrêt ;
    - émettre un segment {node, start, end} par nœud dont au moins un
-     caractère est rendu ; un nœud entièrement effondré n'émet rien.
-   - traiter l'espace insécable comme un blanc au même titre que espace,
-     tabulation et saut de ligne (les compose Thunderbird en sont truffés).
+     caractère est rendu ; un nœud entièrement effondré n'émet rien ;
+   - traiter l'espace insécable comme un blanc au même titre que l'espace,
+     la tabulation et le saut de ligne (les compose Thunderbird en sont
+     truffés).
 2. Garder la signature et le point d'accrochage `window.Albert
    .buildInnerTextSegments` : les appelants (Firefox comme Thunderbird) ne
    changent pas.
 3. Tests : adapter `tests/test-inner-text-segments.js`. Le DOM minimal doit
    maintenant fournir aussi `innerText` (mesuré dans Firefox, valeurs déjà
    dans le fichier) au lieu de le déduire. Ajouter deux cas : nœuds texte de
-   mise en forme entre des div (le bug), et blancs en tête/fin de nœud
+   mise en forme entre des div (le bug) et blancs en tête/fin de nœud
    partiellement effondrés. Le banc d'essai
-   `xpi-test/test-segments.html` sert de contre-épreuve dans un vrai Gecko :
+   `xpi-test/test-segments.html` est la contre-épreuve dans un vrai Gecko :
    l'exécuter avant/après, l'écart doit passer de -8 à 0.
 4. Nettoyage : la doc de tête d'inner-text.js décrit l'ancien algorithme,
    la réécrire.
@@ -185,7 +186,7 @@ troisième passage Thunderbird n'apporterait rien. Reste :
    - aucun log de clic : le badge cliqué n'est pas le nôtre ou l'écouteur
      est perdu -> chercher du côté de watchBadge (reconstruction pendant
      l'ouverture) ; correctif probable : ne reconstruire que si le badge est
-     absent depuis plus d'un cycle, ou réattacher via délégation sur
+     absent depuis plus d'un cycle ou réattacher via délégation sur
      `albert-ui` ;
    - log de clic mais sortie silencieuse de `requestCheck` : rendre le
      garde-fou parlant (toast systématique, y compris quand `checkedText`

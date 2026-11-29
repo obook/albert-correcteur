@@ -80,7 +80,7 @@ les offsets que le code passe ensuite son temps à recalibrer.
 **2.1 `correction.txt`, règle T2 sur "tout" adverbe.**
 Lignes 128-131 et 307-308 : l'exemple "Elle est toute heureuse : correct"
 contredit la règle énoncée ("heureuse" commence par un h muet, la forme
-correcte est "tout heureuse", et la justification entre parenthèses est
+correcte est "tout heureuse" et la justification entre parenthèses est
 fausse).
 Action : réécrire la règle et son exemple avec un cas juste ("toute
 contente" par exemple), corriger l'exemple final de la ligne 307.
@@ -244,7 +244,7 @@ Typographie et style :
 - `albert-check.js:56,58` et `albert-fields.js:119-121` et
   `compose-apply.js:131` : remplacer les tirets de phrase par deux-points
   ou virgule ; "jamais focusé" en "n'a jamais reçu le focus" ;
-- `service-limites.js:77,116,201`, `service-menus.js` (les deux), 
+- `service-limites.js:77,116,201`, `service-menus.js` (les deux),
   `albert-badge.js:8` : espace avant les deux-points dans les messages
   français ;
 - `service-api.js:166` : "Coercer" en "Convertir" ("coercition" en

@@ -35,13 +35,13 @@ source avant d'être retenu.
   traiter `TimeoutError` dans le `catch` en retournant
   `{ error: "Délai dépassé" }`.
 
-### 1.3 Thunderbird : la popup et le toast partent dans le mail envoyé
+### 1.3 Thunderbird : la popup et le toast partent dans le courriel envoyé
 
 - Fichier : `sources-thunderbird/service/service-compose-cleanup.js:43-52`
 - `nettoyerCorpsHtml` retire `.albert-badge` et `span.albert-error`, mais pas
   `.albert-popup`, `.albert-toast` ni la zone aria-live, tous insérés dans le
   `document.body` de la fenêtre de composition (vérifié pour le toast,
-  `compose-toast.js:39`). Si l'utilisateur envoie le mail pendant qu'une popup
+  `compose-toast.js:39`). Si l'utilisateur envoie le courriel pendant qu'une popup
   ou un toast est affiché, le destinataire reçoit ce HTML dans le message.
 - Correction : ajouter au nettoyage
   `doc.querySelectorAll(".albert-popup, .albert-toast, .albert-aria-live").forEach((n) => n.remove());`
@@ -52,7 +52,7 @@ source avant d'être retenu.
   `compose-popup-correction.js:192-207`
 - Après `applySuggestion`, le span `albert-error` reste dans le DOM autour du
   mot corrigé (l'événement `input` déclenché par `execCommand` est ignoré car
-  `Albert.applyingCorrection` est encore vrai, et le fallback DOM ne déclenche
+  `Albert.applyingCorrection` est encore vrai et le fallback DOM ne déclenche
   aucun événement). Le mot corrigé reste souligné en rouge. Même racine pour la
   navigation "Suivant/Précédent" : les attributs `data-correction-index` ne
   sont jamais réattribués, donc les index deviennent non contigus et les
@@ -78,11 +78,11 @@ source avant d'être retenu.
 
 ## Phase 2, majeurs Firefox
 
-### 2.1 `albert-apply-rich.js`, trois défauts liés dans la séquence d'insertion
+### 2.1 `albert-apply-rich.js`, défauts liés dans la séquence d'insertion
 
 - Ligne 155 : `_muteEvents(el)` est appelé avant le `setTimeout(30)`, donc tous
   les clics de l'utilisateur sur la page sont avalés pendant l'attente.
-  Déplacer le muting à l'intérieur du `setTimeout`, juste avant l'insertion.
+  Déplacer cet appel à l'intérieur du `setTimeout`, juste avant l'insertion.
 - Lignes 168-188 : si la reconstruction de la sélection échoue (`freshStart` ou
   `freshEnd` nul, cas fréquent sur Lexical et WhatsApp Web),
   `_insertTextInEditor` est quand même appelé et insère le texte à la position
@@ -192,12 +192,12 @@ source avant d'être retenu.
 
 - Fichier : `sources-thunderbird/service/service-compose-scripts.js:81-86`
 - `setTimeout(..., 500)` après `tabs.onCreated` est insuffisant pour une
-  réponse à un mail lourd : l'injection tombe sur un document incomplet et la
+  réponse à un courriel lourd : l'injection tombe sur un document incomplet et la
   vérification initiale est sautée. Remplacer par `tabs.onUpdated` filtré sur
   `changeInfo.status === "complete"` et `tab.type === "messageCompose"`, avec
   un ensemble `injectedTabs` contre la double injection.
 
-### 3.8 Thunderbird : offsets décalés sur les mails multi-paragraphes
+### 3.8 Thunderbird : offsets décalés sur les courriels multi-paragraphes
 
 - Fichier : `sources-thunderbird/compose/compose-overlay.js:53-82`
 - `buildTextNodeMap` ajoute un seul `\n` par bloc alors que `innerText` (la

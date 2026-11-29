@@ -17,8 +17,8 @@ Le script `build.sh <cible>` assemble le code partagé avec le code spécifique 
 - **`./build.sh chromium`** - Copie `sources-commun/` + `sources-firefox/` + `sources-chromium/` (qui écrase le manifest), puis crée le `.zip` Chromium
 - **`./build.sh tout`** - Enchaîne les trois cibles ; c'est aussi ce que fait le script lancé sans argument
 
-Le script `build.bat` est l'équivalent Windows, avec les mêmes cibles, et produit des
-paquets identiques. Windows ne fournissant pas de commande `zip`, il délègue l'archivage
+Le script `build.bat` est l'équivalent Windows : il accepte les mêmes cibles et produit
+des paquets identiques. Windows ne fournissant pas de commande `zip`, il délègue l'archivage
 à `creer-archive-zip.ps1`.
 
 ## Arborescence
@@ -187,10 +187,10 @@ L'extension se compose de deux parties :
 Chromium n'accepte que le Manifest V3. La cible Chromium réutilise tel quel le code commun et les content scripts de Firefox ; seules trois choses changent, regroupées dans `sources-chromium/` :
 
 - **Service worker au lieu des background scripts.** Le Manifest V2 charge une liste de scripts de fond dans un scope global partagé ; le Manifest V3 n'autorise qu'un seul point d'entrée. Le fichier `service/service-worker.js` reproduit le comportement V2 avec `importScripts()`, qui rejoue les mêmes fichiers dans le même ordre et conserve le scope global partagé. Aucun refactor du code commun n'est donc nécessaire.
-- **Shim `browser.*`.** Le code utilise partout l'API `browser.*` (standard, à base de promesses), que Chromium n'expose pas sous ce nom. Le fichier `lib/browser-shim.js` se contente de l'aliaser sur `chrome.*`, qui renvoie déjà des promesses sous Manifest V3 pour toutes les API employées. Pas de bibliothèque tierce. Il est chargé en premier, aussi bien dans le service worker que dans les content scripts.
+- **Shim `browser.*`.** Le code utilise partout l'API `browser.*` (standard, à base de promesses), que Chromium n'expose pas sous ce nom. Le fichier `lib/browser-shim.js` se contente de l'aliaser sur `chrome.*`, qui renvoie déjà des promesses sous Manifest V3 pour toutes les API employées, sans bibliothèque tierce. Il est chargé en premier, aussi bien dans le service worker que dans les content scripts.
 - **`web_accessible_resources`.** Les icônes SVG du badge sont injectées dans la page via `runtime.getURL`. Sous Manifest V3, une ressource chargée dans le contexte de la page doit être déclarée dans `web_accessible_resources`, faute de quoi l'image est bloquée.
 
-Le service worker est arrêté après quelques secondes d'inactivité, ce qui vide les caches en mémoire (limites, prompts). Ils sont simplement reconstruits à la demande, sans incidence sur le fonctionnement. Le contrôle du rythme local s'exécute côté content script, lié à la page, et n'est donc pas affecté.
+Le service worker est arrêté après quelques secondes d'inactivité, ce qui vide les caches en mémoire (limites, prompts). Ils sont reconstruits à la demande, sans incidence sur le fonctionnement. Le contrôle du rythme local, lié à la page, s'exécute côté content script et n'est donc pas affecté.
 
 ### Scripts de fond (partagés)
 
@@ -533,7 +533,7 @@ Les fichiers spécifiques peuvent surcharger les fichiers partagés si nécessai
 
 ### Pages de test locales
 
-Les pages de `exemple/` doivent être servies en HTTP, et non ouvertes
+Les pages de `exemple/` doivent être servies en HTTP plutôt qu'ouvertes
 directement par un chemin de fichier :
 
 ```bash

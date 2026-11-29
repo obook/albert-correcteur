@@ -1,10 +1,10 @@
-# Déclaration d'accessibilité -- Albert Correcteur
+# Déclaration d'accessibilité - Albert Correcteur
 
 **Date de mise à jour :** 2026-06-07
 
 ## État de conformité
 
-L'extension Albert Correcteur est en **conformité partielle** avec le RGAA 4.1 (Référentiel Général d'Amélioration de l'Accessibilité), niveau AA.
+L'extension Albert Correcteur est en **conformité partielle** avec le RGAA 4.1 (Référentiel général d'amélioration de l'accessibilité), niveau AA.
 
 ## Technologies utilisées
 
@@ -66,7 +66,7 @@ L'extension Albert Correcteur est en **conformité partielle** avec le RGAA 4.1 
 
 | Critère | Statut | Détail |
 |---------|--------|--------|
-| 10.7 Piège de focus dans les fenêtres modales | Conforme | Tab/Shift+Tab restent dans la popup, focus restauré à la fermeture |
+| 10.7 Piège de focus dans les fenêtres modales | Conforme | Tab/Maj+Tab restent dans la popup, focus restauré à la fermeture |
 
 ### Langue (thème 8)
 

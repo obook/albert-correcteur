@@ -211,27 +211,28 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 - Le délai entre deux corrections pendant la frappe était deux fois trop long.
   L'extension lisait les quotas du compte en gardant le plus bas tous modèles
   confondus, soit 50 requêtes par minute sur un compte où openweight-code en
-  autorise 100 : le débounce s'établissait à 3 000 ms au lieu de 1 500 ms.
+  autorise 100 : le debounce s'établissait à 3 000 ms au lieu de 1 500 ms.
   Albert ne nomme le modèle ni dans `/v1/me/info` ni le routeur dans
   `/v1/models`, mais les deux listes suivent le même ordre de création : les
   plafonds sont maintenant rattachés par rang, comme le fait llm-proxy. Quand
   les deux listes n'ont pas la même longueur, le plus bas plafond du compte
   reste appliqué et la popup indique qu'il n'appartient pas au modèle affiché.
 - Des fautes n'étaient jamais signalées, sans trace ni dans la console ni dans
-  le badge. Une règle de filtrage exigeait qu'une suggestion garde le « s »
+  le badge. Une règle de filtrage exigeait qu'une suggestion garde le "s"
   final du mot erroné, ce qui écartait toute correction consistant à le
-  retirer ou à le remplacer : les pluriels en -aux (« chevals » pour
-  « chevaux »), les composés à second élément invariable (« timbres-postes »
-  pour « timbres-poste ») et les mots invariables mal orthographiés
-  (« parmis », « malgrés »).
+  retirer ou à le remplacer : les pluriels en -aux ("chevals" pour
+  "chevaux"), les composés à second élément invariable ("timbres-postes"
+  pour "timbres-poste") et les mots invariables mal orthographiés
+  ("parmis", "malgrés").
 
 ### Modifié
 - Thunderbird ne soumet plus le texte cité ni la signature à l'API. Dans une
   réponse, ils représentent l'essentiel du corps : sur un fil ordinaire, 8 157
-  des 8 623 caractères envoyés à chaque frappe. Le modèle mettait d'autant plus de temps à répondre, et le badge
-  tournait assez longtemps pour laisser croire que rien n'était corrigé. Seul
-  le texte rédigé part maintenant, et les offsets sont ramenés vers le corps du
-  message avant l'affichage des soulignements.
+  des 8 623 caractères envoyés à chaque frappe. Le modèle mettait d'autant
+  plus de temps à répondre et le badge tournait assez longtemps pour laisser
+  croire que rien n'était corrigé. Seul le texte rédigé part maintenant et
+  les offsets sont ramenés vers le corps du message avant l'affichage des
+  soulignements.
 - Le lien de demande de clé pointe vers albert.playground.etalab.gouv.fr.
 
 ## [0.8.3] - 2026-08-30
@@ -239,7 +240,7 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 ### Corrigé
 - Un rectangle blanc apparaissait dans le coin haut gauche de la page. Le
   conteneur des éléments d'interface porte `contenteditable="false"` pour
-  Thunderbird, et les sites qui habillent leurs champs éditables avec un
+  Thunderbird et les sites qui habillent leurs champs éditables avec un
   sélecteur `[contenteditable]` l'attrapaient au passage. Il est maintenant
   isolé des styles de la page.
 
@@ -270,7 +271,7 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 - Un corps de document en designMode, forme classique de Zimbra, n'était pas
   reconnu comme champ texte.
 - Dans ces éditeurs, badge, soulignements, popups et zone ARIA étaient insérés
-  dans le corps du message : ils partaient avec le courriel, et l'overflow du
+  dans le corps du message : ils partaient avec le courriel et l'overflow du
   champ rognait les soulignements, invisibles.
 - Les soulignements dérivaient dès le deuxième paragraphe d'un message, et
   tombaient à côté sur un mot en gras ou dans un lien.
@@ -324,7 +325,7 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
   de rédaction de Thunderbird, une liste déroulante ne s'ouvrait pas au clic.
 
 ### Corrigé
-- Les popups ne peuvent plus être déplacées hors de la fenêtre, et ne sautent
+- Les popups ne peuvent plus être déplacées hors de la fenêtre et ne sautent
   plus d'une demi-largeur quand on saisit la poignée.
 - Thunderbird : le bouton "Copier" de la traduction ne copiait rien depuis la
   fenêtre de rédaction. La copie passe par le script de fond.
@@ -341,14 +342,14 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 - Configuration : le champ "Clé de l'API" affichait un mot de passe enregistré
   dans le navigateur à la place de la clé chargée depuis le stockage.
   Enregistrer depuis ce panneau remplaçait alors la vraie clé. Firefox et
-  Thunderbird ignorent `autocomplete="off"` sur un champ de mot de passe, le
+  Thunderbird ignorent `autocomplete="off"` sur un champ de mot de passe ; le
   champ utilise maintenant `new-password`.
 
 ## [0.6.5] - 2026-08-26
 
 ### Corrigé
 - Le délai d'attente d'une réponse de l'API passe de 30 à 300 secondes.
-  openweight-large dépasse souvent 30 secondes, et derrière un proxy l'attente
+  openweight-large dépasse souvent 30 secondes et, derrière un proxy, l'attente
   peut aller plus loin. Les messages "Reformulation en cours" durent aussi
   longtemps.
 - Thunderbird : deux badges pouvaient se superposer dans la fenêtre de
@@ -359,7 +360,7 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
 ### Corrigé
 - Configuration : le bloc "Limites du compte" ne s'affichait plus. La section
-  porte l'attribut `hidden` depuis la mise en conformité HTML, et le style en
+  porte l'attribut `hidden` depuis la mise en conformité HTML et le style en
   ligne qui servait à la révéler ne peut pas passer devant.
 - Paramètres : le message "Aucun mot ignoré" avait disparu pour la même raison.
 - Configuration : l'usage du jour restait à zéro dès que l'URL de l'API pointait
@@ -374,7 +375,7 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 ## [0.6.3] - 2026-08-25
 
 ### Modifié
-- Configuration : l'URL de l'API passe avant la clé, et le libellé "Clé API
+- Configuration : l'URL de l'API passe avant la clé et le libellé "Clé API
   Albert" devient "Clé de l'API" puisque l'URL peut viser un autre serveur.
 
 ## [0.6.2] - 2026-08-24
@@ -391,7 +392,7 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 ### Corrigé
 - Thunderbird : l'extension était morte au chargement du compose avec
   l'erreur "Albert.buildInnerTextSegments is not a function". L'objet
-  Albert, déclaré en constante lexicale, n'existait pas sur window, et les
+  Albert, déclaré en constante lexicale, n'existait pas sur window et les
   modules partagés avec Firefox s'accrochaient à un second objet isolé.
 - Thunderbird : un cadre clair entourait le badge. L'icône passait par une
   balise img dont la source moz-extension:// restait vide dans la fenêtre
@@ -409,7 +410,7 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
   ignore. Elle est désormais mesurée sur le texte réel, plus rien n'est
   supposé.
 - Thunderbird : l'erreur "Index or size is negative..." interrompait tout
-  le rendu des soulignements quand deux corrections se chevauchaient, et le
+  le rendu des soulignements quand deux corrections se chevauchaient et le
   clic sur le badge semblait sans effet.
 - Thunderbird : un remplacement dont la position ne couvre plus exactement
   le mot erroné est refusé avec un message, au lieu d'écrire au mauvais
@@ -428,8 +429,8 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 - Les vérifications s'arrêtaient dès qu'une correction était affichée : la
   migration des offsets écrasait le repère qui sert à éviter les requêtes en
   double, si bien que plus aucune analyse ne partait tant que le champ n'était
-  pas vidé. C'est la cause principale du symptôme « ça marche, puis ça ne
-  marche plus ».
+  pas vidé. C'est la cause principale du symptôme "ça marche, puis ça ne
+  marche plus".
 - Les appels à l'API ont désormais un délai maximal de 30 secondes. Sans lui,
   une requête acceptée mais jamais servie laissait le badge en chargement
   pendant plusieurs minutes.
@@ -440,7 +441,7 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
   souligné en rouge et la navigation entre erreurs ne répondait plus.
 - La reformulation passe par la chaîne d'événements attendue par les éditeurs
   riches (Draft.js, Lexical, CKEditor, ProseMirror). La modification directe du
-  document laissait ces éditeurs désynchronisés, et le texte d'origine
+  document laissait ces éditeurs désynchronisés et le texte d'origine
   réapparaissait au rendu suivant.
 - Les positions des soulignements sont recalculées selon le comportement réel
   du moteur de rendu, mesuré plutôt que supposé : un paragraphe insère deux
@@ -450,16 +451,16 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
   la fermeture du menu contextuel l'annulait parfois avant lecture.
 - L'injection dans les fenêtres de composition attend la fin du chargement au
   lieu d'un délai fixe, trop court pour une réponse à un courriel volumineux.
-- Le bouton « Copier » de la traduction signale un échec au lieu d'annoncer une
+- Le bouton "Copier" de la traduction signale un échec au lieu d'annoncer une
   copie qui n'a pas eu lieu.
-- Le pluriel de « lieu » est de nouveau « lieux ».
+- Le pluriel de "lieu" est de nouveau "lieux".
 - Les soulignements couvrent les mots à cheval sur plusieurs balises, par
   exemple une portion en gras ou dans un lien.
 
 ### Modifié
 - Les exemples des prompts envoyés au modèle contenaient des positions et des
-  longueurs fausses, ainsi qu'une règle sur « tout » adverbe que son propre
-  exemple contredisait. Ces exemples servent de référence au modèle : les
+  longueurs fausses, ainsi qu'une règle sur "tout" adverbe que son propre
+  exemple contredisait. Le modèle prend ces exemples pour référence : les
   corriger améliore directement la qualité des suggestions.
 - Code partagé entre les trois cibles au lieu d'être dupliqué : notifications,
   piège de focus, routage des messages, styles du badge, noms des langues et
@@ -469,7 +470,7 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
 ### Ajouté
 - Thunderbird : permission d'écriture dans le presse-papiers, nécessaire au
-  bouton « Copier » de la popup de traduction. La mise à jour demandera votre
+  bouton "Copier" de la popup de traduction. La mise à jour demandera votre
   accord.
 
 ## [0.5.2] - 2026-06-25
@@ -495,7 +496,7 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 ## [0.5.0] - 2026-06-11
 
 ### Ajouté
-- Bloc "Soutenir le développement" dans le popup de configuration : QR code
+- Bloc "Soutenir le développement" dans la popup de configuration : QR code
   PayPal et texte d'invitation au don, sur le modèle de l'extension Edepp.
 - La mise à jour automatique de l'extension est différée jusqu'au prochain
   démarrage du navigateur (`service-update.js`, chargé sur les trois
@@ -653,7 +654,7 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [0.2.8] - 2026-03-19
 ### Modifié
-- Chaine d'intégration continue : suppression de release via API.
+- Chaîne d'intégration continue : suppression de release via API.
 
 ## [0.2.7] - 2026-03-19
 - Montée de version (la v0.2.6 ayant été retirée d'AMO).

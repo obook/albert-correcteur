@@ -1,6 +1,6 @@
 # Tests unitaires
 
-Tests automatisés pour Albert Correcteur. Aucune dépendance externe : utilise uniquement `assert` (Node.js natif).
+Tests automatisés pour Albert Correcteur. Aucune dépendance externe : les tests n'utilisent que `assert` (Node.js natif).
 
 ## Lancer les tests
 
@@ -52,7 +52,7 @@ ALBERT_API_KEY=sk-xxx ./tests/run-correction-corpus.sh openweight-medium
 
 La clé est lue uniquement dans la variable d'environnement (jamais passée en argument). Si la clé est rejetée à la première requête, le script s'arrête immédiatement plutôt que d'épuiser le corpus.
 
-Le script utilise le bon fichier de prompt selon le modèle (cf. `service-prompts.js`), affiche par phrase la détection sous la forme `trouvés/attendus`, signale les faux positifs sur les phrases correctes, et calcule un taux de détection global par modèle. Sert à objectiver l'impact d'une modification de prompt avant intégration.
+Le script utilise le bon fichier de prompt selon le modèle (cf. `service-prompts.js`), affiche par phrase la détection sous la forme `trouvés/attendus`, signale les faux positifs sur les phrases correctes et calcule un taux de détection global par modèle. Il permet de mesurer l'effet d'une modification de prompt avant intégration.
 
 ## Pipeline CI/CD
 

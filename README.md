@@ -48,12 +48,12 @@
   - Langues de traduction : français, anglais, espagnol, allemand
   - Détection automatique de la langue source
   - Traduction automatique à l'ouverture dans la dernière langue choisie
-  - Bouton « Copier » pour récupérer le résultat
+  - Bouton "Copier" pour récupérer le résultat
 
 ## Prérequis
 
-- Firefox 128 ou supérieur, Thunderbird 128 ou supérieur, ou un navigateur Chromium récent (Chrome, Edge, Brave...)
-- Une clé API Albert (réservée aux agents de la fonction publique d'État) → [Demander un accès](https://ia.numerique.gouv.fr/outils-ia/albert-api/)
+- Firefox 128 ou supérieur, Thunderbird 128 ou supérieur ou un navigateur Chromium récent (Chrome, Edge, Brave...)
+- Une clé API Albert (réservée aux agents de la fonction publique d'État) : [Demander un accès](https://ia.numerique.gouv.fr/outils-ia/albert-api/)
 
 ## Installation
 
@@ -63,14 +63,14 @@
 2. Dans Firefox : `about:addons` → roue dentée → "Installer un module depuis un fichier"
 3. Sélectionner le fichier `.xpi`
 
-Le `.xpi` est signé automatiquement par Mozilla (canal unlisted) lors du pipeline CI/CD, ce qui permet l'installation sur **Firefox standard** sans manipulation.
+Le `.xpi` est signé automatiquement par Mozilla (canal unlisted) lors du pipeline CI/CD, ce qui permet l'installation sur Firefox standard sans manipulation.
 
 **Configuration** : cliquer sur l'icône Albert dans la barre d'outils de Firefox.
 
 ### <img src="images/thunderbird.png" width="18" alt="Thunderbird"> Thunderbird
 
 1. Télécharger le `.xpi` Thunderbird depuis les [Releases GitHub](https://github.com/obook/albert-correcteur/releases)
-2. Dans Thunderbird : Menu > Modules complémentaires > roue dentée > « Installer un module depuis un fichier… »
+2. Dans Thunderbird : Menu > Modules complémentaires > roue dentée > "Installer un module depuis un fichier..."
 3. Sélectionner le fichier `.xpi`
 
 **Configuration** : ouvrir une fenêtre de rédaction, puis cliquer sur l'icône Albert Correcteur dans la barre d'outils de composition.
@@ -79,7 +79,7 @@ Le `.xpi` est signé automatiquement par Mozilla (canal unlisted) lors du pipeli
 
 L'extension est en cours d'examen sur le Chrome Web Store. En attendant, on l'installe à la main :
 
-1. Récupérer le `.zip` Chromium depuis les [Releases GitHub](https://github.com/obook/albert-correcteur/releases), puis le décompresser ; ou bien le construire soi-même avec `./build.sh chromium`, ou `build.bat chromium` sous Windows (le dossier prêt à charger est alors `chromium-release/albert-correcteur-chromium/`)
+1. Récupérer le `.zip` Chromium depuis les [Releases GitHub](https://github.com/obook/albert-correcteur/releases), puis le décompresser ; ou bien le construire soi-même avec `./build.sh chromium` ou `build.bat chromium` sous Windows (le dossier prêt à charger est alors `chromium-release/albert-correcteur-chromium/`)
 2. Ouvrir `chrome://extensions`
 3. Activer le "Mode développeur" en haut à droite
 4. Cliquer sur "Charger l'extension non empaquetée" et sélectionner le dossier décompressé
@@ -90,7 +90,7 @@ L'extension est en cours d'examen sur le Chrome Web Store. En attendant, on l'in
 
 L'extension utilise l'endpoint `/v1/chat/completions` de l'API Albert (compatible OpenAI) avec des prompts système spécialisés (correction, reformulation, traduction) qui demandent au modèle de retourner les résultats au format JSON structuré. Les prompts sont stockés dans des fichiers texte éditables (`sources-commun/prompts/`).
 
-Pour les `<textarea>`, `<input>` et les éditeurs riches (CKEditor, TinyMCE, etc.), un overlay transparent est positionné par-dessus le champ pour afficher les soulignements sans modifier le contenu. L'overlay synchronise 31 propriétés CSS (police, crénage, césure, espacement, etc.) pour un alignement pixel-perfect. Les offsets renvoyés par le LLM sont recalibrés automatiquement en recherchant le mot erroné dans le texte réel. Pour les éléments `contenteditable` simples, les erreurs sont directement encapsulées dans des `<span>`.
+Pour les `<textarea>`, `<input>` et les éditeurs riches (CKEditor, TinyMCE, etc.), un overlay transparent est positionné par-dessus le champ pour afficher les soulignements sans modifier le contenu. L'overlay synchronise 31 propriétés CSS (police, crénage, césure, espacement, etc.) pour un alignement au pixel près. Les offsets renvoyés par le LLM sont recalibrés automatiquement en recherchant le mot erroné dans le texte réel. Pour les éléments `contenteditable` simples, les erreurs sont directement encapsulées dans des `<span>`.
 
 Voir [ARCHITECTURE.md](ARCHITECTURE.md) pour l'arborescence, les flux et les détails techniques.
 
@@ -107,7 +107,7 @@ Voir [ARCHITECTURE.md](ARCHITECTURE.md) pour l'arborescence, les flux et les dé
 
 ### Tester l'extension non signée avec Firefox Developer Edition
 
-Le fichier `.xpi` distribué est signé par Mozilla, mais pendant le développement, il est nécessaire de charger une version non signée. Firefox standard refuse les extensions non signées ; il faut utiliser **Firefox Developer Edition** (ou Nightly).
+Le fichier `.xpi` distribué est signé par Mozilla, mais pendant le développement il faut charger une version non signée. Firefox standard refuse les extensions non signées ; il faut utiliser **Firefox Developer Edition** (ou Nightly).
 
 1. **Installer Firefox Developer Edition** depuis le [site officiel de Mozilla](https://www.mozilla.org/fr/firefox/developer/)
 2. **Désactiver la vérification des signatures** :
@@ -115,13 +115,13 @@ Le fichier `.xpi` distribué est signé par Mozilla, mais pendant le développem
    - Accepter l'avertissement
    - Rechercher `xpinstall.signatures.required` et passer la valeur à `false`
 
-   > Cette option n'est disponible que sur Developer Edition, Nightly et ESR - elle n'existe pas sur Firefox standard.
+   > Cette option n'est disponible que sur Developer Edition, Nightly et ESR : elle n'existe pas sur Firefox standard.
 
-3. **Charger l'extension** via `about:addons` → roue dentée → « Installer un module depuis un fichier… » et sélectionner le `.xpi` non signé
+3. **Charger l'extension** via `about:addons` → roue dentée → "Installer un module depuis un fichier..." et sélectionner le `.xpi` non signé
 
 **Alternative : chargement temporaire** (ne persiste pas après redémarrage) :
 - Ouvrir `about:debugging#/runtime/this-firefox`
-- Cliquer sur « Charger un module complémentaire temporaire… »
+- Cliquer sur "Charger un module complémentaire temporaire..."
 - Sélectionner le fichier `manifest.json` à la racine du répertoire source
 
 ### Tester l'extension sous Chromium
