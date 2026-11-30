@@ -77,12 +77,12 @@ Le `.xpi` est signé automatiquement par Mozilla (canal unlisted) lors du pipeli
 
 ### <img src="images/chromium.png" width="18" alt="Chromium"> Chromium (Chrome, Edge, Brave...)
 
-L'extension est en cours d'examen sur le Chrome Web Store. En attendant, on l'installe à la main :
+1. Ouvrir la [fiche Albert Correcteur du Chrome Web Store](https://chromewebstore.google.com/detail/albert-correcteur/fgmcgbjfopmllhhbfimobcnkgobdpbfa)
+2. Cliquer sur "Ajouter à Chrome"
 
-1. Récupérer le `.zip` Chromium depuis les [Releases GitHub](https://github.com/obook/albert-correcteur/releases), puis le décompresser ; ou bien le construire soi-même avec `./build.sh chromium` ou `build.bat chromium` sous Windows (le dossier prêt à charger est alors `chromium-release/albert-correcteur-chromium/`)
-2. Ouvrir `chrome://extensions`
-3. Activer le "Mode développeur" en haut à droite
-4. Cliquer sur "Charger l'extension non empaquetée" et sélectionner le dossier décompressé
+Le navigateur installe ensuite les mises à jour.
+
+Pour charger une version non publiée, construire le dossier avec `./build.sh chromium` (ou `build.bat chromium` sous Windows), ouvrir `chrome://extensions`, activer le "Mode développeur", puis "Charger l'extension non empaquetée" et sélectionner `chromium-release/albert-correcteur-chromium/`.
 
 **Configuration** : cliquer sur l'icône Albert dans la barre d'outils du navigateur.
 

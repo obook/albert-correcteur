@@ -6,4 +6,4 @@ L'extension ne demande plus la permission `activeTab` sous Chromium et Firefox. 
 
 - Firefox : extension signée par Mozilla (.xpi)
 - Thunderbird : extension (.xpi)
-- Chromium : archive (.zip)
+- Chromium : [Chrome Web Store](https://chromewebstore.google.com/detail/albert-correcteur/fgmcgbjfopmllhhbfimobcnkgobdpbfa), ou archive (.zip) à charger en mode développeur
