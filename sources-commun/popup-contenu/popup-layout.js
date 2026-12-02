@@ -88,22 +88,35 @@ Albert.initPopupDrag = function (popup, handle) {
 
 /* --- Positionnement près du clic droit --- */
 
-Albert.positionPopupAtClick = function (popup) {
+/**
+ * Place la popup près du clic droit sauvegardé.
+ *
+ * @param {HTMLElement} popup - Popup déjà insérée dans son document.
+ * @param {number} [dx=0] - Décalage horizontal du cadre du clic dans
+ *   la fenêtre de la popup (voir fenetreHote).
+ * @param {number} [dy=0] - Décalage vertical, de même.
+ */
+Albert.positionPopupAtClick = function (popup, dx = 0, dy = 0) {
   const saved = Albert.savedSelection;
+  /* Fenêtre de la popup et non du script : ouverte depuis une iframe
+     d'éditeur, elle vit dans le cadre parent. */
+  const vue = popup.ownerDocument.defaultView;
   if (saved && saved.clickPos) {
-    popup.style.top = (saved.clickPos.y + 4) + "px";
-    popup.style.left = saved.clickPos.x + "px";
+    const x = saved.clickPos.x + dx;
+    const y = saved.clickPos.y + dy;
+    popup.style.top = (y + 4) + "px";
+    popup.style.left = x + "px";
     requestAnimationFrame(() => {
       const popupRect = popup.getBoundingClientRect();
-      if (popupRect.right > window.innerWidth - 10) {
-        popup.style.left = (window.innerWidth - popupRect.width - 10) + "px";
+      if (popupRect.right > vue.innerWidth - 10) {
+        popup.style.left = (vue.innerWidth - popupRect.width - 10) + "px";
       }
-      if (popupRect.bottom > window.innerHeight - 10) {
+      if (popupRect.bottom > vue.innerHeight - 10) {
         /* Remontée au-dessus du clic, bornée : sur un clic haut dans la
            fenêtre, une popup longue passait au-dessus du bord. */
         popup.style.top = Albert.bornerDansFenetre(
-          saved.clickPos.y - popupRect.height - 4,
-          popupRect.height, window.innerHeight) + "px";
+          y - popupRect.height - 4,
+          popupRect.height, vue.innerHeight) + "px";
       }
     });
   } else {

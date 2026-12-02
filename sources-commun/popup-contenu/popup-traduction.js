@@ -217,9 +217,16 @@ Albert.showTranslationPopup = function (texte) {
   corps.appendChild(copie);
 
   popup.appendChild(corps);
-  Albert.uiRoot().appendChild(popup);
+  /* Firefox : dans le plus haut cadre accessible, qu'une iframe
+     d'éditeur ne la rogne pas (voir showReformulationPopup).
+     Thunderbird n'a ni fenetreHote ni ecouterFermeture. */
+  const hote = Albert.fenetreHote
+    ? Albert.fenetreHote()
+    : { win: window, dx: 0, dy: 0 };
+  Albert.uiRoot(hote.win.document).appendChild(popup);
+  if (Albert.ecouterFermeture) Albert.ecouterFermeture(hote.win.document);
 
-  Albert.positionPopupAtClick(popup);
+  Albert.positionPopupAtClick(popup, hote.dx, hote.dy);
   Albert.initPopupDrag(popup, handle);
   Albert.trapFocus(popup);
   Albert.translationPopup = popup;
