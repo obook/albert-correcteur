@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   release:
@@ -156,3 +157,8 @@ jobs:
           git add updates.json
           git diff --cached --quiet && echo "updates.json déjà à jour" \
             || (git commit -m "CI - mise à jour updates.json -> v${VERSION}" && git push origin main)
+
+      # Le site sert le .xpi Thunderbird de la dernière release : le
+      # republier maintenant que celle-ci existe.
+      - name: Republier le site
+        run: gh workflow run pages.yml --ref main
