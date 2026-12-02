@@ -102,6 +102,10 @@ jobs:
           sha256sum "albert-correcteur-firefox_${VERSION}.xpi" \
             "albert-correcteur-thunderbird_${VERSION}.xpi" \
             "albert-correcteur-chromium_${VERSION}.zip" > SHA256SUMS
+          # Copies sans numéro de version : le site les lie par
+          # releases/latest/download/<nom>, stable d'une version à l'autre.
+          cp "albert-correcteur-firefox_${VERSION}.xpi" albert-correcteur-firefox.xpi
+          cp "albert-correcteur-thunderbird_${VERSION}.xpi" albert-correcteur-thunderbird.xpi
           gh release delete "${TAG}" --yes || true
           gh release create "${TAG}" \
             --title "Albert Correcteur ${TAG}" \
@@ -109,6 +113,8 @@ jobs:
             "albert-correcteur-firefox_${VERSION}.xpi" \
             "albert-correcteur-thunderbird_${VERSION}.xpi" \
             "albert-correcteur-chromium_${VERSION}.zip" \
+            albert-correcteur-firefox.xpi \
+            albert-correcteur-thunderbird.xpi \
             SHA256SUMS
 
       - name: Mise à jour de updates.json
