@@ -359,8 +359,24 @@ h1 {
   margin-top: 32px;
 }
 
+/* Boutons de téléchargement avec logo, sous le chapeau. */
+.boutons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: -12px 0 12px;
+}
+.aide {
+  margin: 0 0 40px;
+  max-width: 34rem;
+  font-size: 15px;
+  color: var(--encre-doux);
+}
+
 .bouton {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   background: var(--bleu);
   color: #fff;
   text-decoration: none;
@@ -412,34 +428,6 @@ h2 {
 .encadre h2 { margin-bottom: 10px; font-size: 1.35rem; }
 .encadre p { margin: 0 0 14px; color: var(--encre-doux); }
 .encadre p:last-child { margin-bottom: 0; }
-
-.cibles {
-  display: grid;
-  gap: 14px;
-  /* 12rem tient les trois cibles sur une ligne dans la mesure du texte,
-     au lieu de laisser la troisième seule sur un second rang. */
-  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.cible {
-  border: 1px solid var(--trait);
-  border-radius: 6px;
-  padding: 18px 20px;
-}
-.cible h3 {
-  margin: 0 0 4px;
-  font-size: 1.05rem;
-  font-weight: 600;
-}
-.cible p {
-  margin: 0 0 12px;
-  font-size: 15px;
-  color: var(--encre-doux);
-}
-.cible a { font-weight: 600; text-decoration: none; }
-.cible a:hover { text-decoration: underline; }
 
 /* --- Pied --- */
 
