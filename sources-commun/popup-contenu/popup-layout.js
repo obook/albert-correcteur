@@ -2,14 +2,11 @@
  * popup-layout.js - Mise en page des popups (drag, position, header).
  *
  * Fonctions utilitaires de présentation :
- *   - initPopupDrag   : déplacement de la popup via la poignée (⠿).
+ *   - initPopupDrag   : déplacement de la popup par son bandeau.
  *   - positionPopupAtClick : positionnement près du clic droit
  *     (pour les popups de reformulation et traduction).
  *   - createPopupHeader : création du header standard (icône Albert,
  *     poignée de déplacement, bouton fermer).
- *
- * Nettoyage automatique : les écouteurs mousemove/mouseup sont retirés
- * via MutationObserver quand la popup est supprimée du DOM.
  *
  * Fichier propre à Firefox jusqu'en août 2026, passé en commun pour
  * que la popup de traduction de Thunderbird ait le même bandeau, le
@@ -46,14 +43,19 @@ Albert.bornerDansFenetre = function (valeur, taillePopup, tailleFenetre) {
 Albert.initPopupDrag = function (popup, handle) {
   /* Document de la popup et non du script : une popup ouverte depuis
      une iframe d'éditeur vit dans le cadre parent. */
-  const doc = popup.ownerDocument;
-  const vue = doc.defaultView;
-  let isDragging = false;
+  const vue = popup.ownerDocument.defaultView;
+  /* Tout le bandeau sert de poignée, pas seulement le ⠿ : sur Pronote,
+     des utilisateurs attrapaient le titre et la popup ne bougeait pas. */
+  const zone = handle.closest(".albert-popup-header") || handle;
   let startX, startY, origLeft, origTop;
 
-  handle.addEventListener("mousedown", (e) => {
+  /* Événements pointeur capturés par la zone : les déplacements lui
+     parviennent directement, même quand la page (Pronote) bloque la
+     propagation de mousemove et mouseup avant le document. */
+  zone.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0 || e.target.closest("button, select, input")) return;
     e.preventDefault();
-    isDragging = true;
+    zone.setPointerCapture(e.pointerId);
     startX = e.clientX;
     startY = e.clientY;
     const rect = popup.getBoundingClientRect();
@@ -69,35 +71,19 @@ Albert.initPopupDrag = function (popup, handle) {
     handle.style.cursor = "grabbing";
   });
 
-  /* Stocker les références pour pouvoir les retirer à la fermeture du popup */
-  const onMouseMove = (e) => {
-    if (!isDragging) return;
+  zone.addEventListener("pointermove", (e) => {
+    if (!zone.hasPointerCapture(e.pointerId)) return;
     const rect = popup.getBoundingClientRect();
     popup.style.left = Albert.bornerDansFenetre(
       origLeft + e.clientX - startX, rect.width, vue.innerWidth) + "px";
     popup.style.top = Albert.bornerDansFenetre(
       origTop + e.clientY - startY, rect.height, vue.innerHeight) + "px";
-  };
-
-  const onMouseUp = () => {
-    if (isDragging) {
-      isDragging = false;
-      handle.style.cursor = "grab";
-    }
-  };
-
-  doc.addEventListener("mousemove", onMouseMove);
-  doc.addEventListener("mouseup", onMouseUp);
-
-  /* Nettoyage automatique quand le popup est retiré du DOM */
-  const observer = new MutationObserver(() => {
-    if (!popup.isConnected) {
-      doc.removeEventListener("mousemove", onMouseMove);
-      doc.removeEventListener("mouseup", onMouseUp);
-      observer.disconnect();
-    }
   });
-  observer.observe(popup.parentNode || document.body, { childList: true });
+
+  /* La capture tombe d'elle-même au relâchement. */
+  zone.addEventListener("lostpointercapture", () => {
+    handle.style.cursor = "grab";
+  });
 };
 
 /* --- Positionnement près du clic droit --- */

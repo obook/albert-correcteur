@@ -23,6 +23,8 @@
   padding: 8px 12px;
   border-bottom: 1px solid #3a3a4a;
   background: #272738;
+  cursor: grab;
+  touch-action: none;
 }
 
 .albert-popup-header-left {
