@@ -5,6 +5,13 @@ Toutes les modifications notables de ce projet sont consignées dans ce fichier.
 Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/)
 et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [0.9.14] - 2026-12-02
+
+### Corrigé
+- Sur Pronote, les popups de reformulation et de traduction restaient
+  dans le cadre de l'éditeur : rognées, elles ne bougeaient qu'à
+  l'horizontale. Elles s'ouvrent maintenant par-dessus la page.
+
 ## [0.9.13] - 2026-12-02
 
 ### Corrigé
