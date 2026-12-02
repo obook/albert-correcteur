@@ -1,6 +1,6 @@
-## Albert Correcteur v0.9.13
+## Albert Correcteur v0.9.14
 
-Sur Pronote, la popup ne se déplaçait pas à la souris. C'est corrigé et on peut maintenant l'attraper par tout son bandeau, pas seulement par la poignée ⠿.
+Sur Pronote, les popups de reformulation et de traduction restaient coincées dans la zone de saisie : on n'en voyait que le haut et on ne pouvait pas les remonter. Elles s'ouvrent maintenant entières par-dessus la page et se déplacent librement.
 
 ### Téléchargements
 
