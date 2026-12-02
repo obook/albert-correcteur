@@ -103,9 +103,15 @@ Albert.showReformulationPopup = function (originalText, suggestions, personaLabe
   }
 
   popup.appendChild(body);
-  Albert.uiRoot().appendChild(popup);
+  /* Comme la correction : dans le plus haut cadre accessible. Laissée
+     dans l'iframe d'éditeur (messagerie et bulletins de Pronote), la
+     popup y était rognée et, plus haute que le cadre, ne pouvait plus
+     bouger verticalement. */
+  const hote = Albert.fenetreHote();
+  Albert.uiRoot(hote.win.document).appendChild(popup);
+  Albert.ecouterFermeture(hote.win.document);
 
-  Albert.positionPopupAtClick(popup);
+  Albert.positionPopupAtClick(popup, hote.dx, hote.dy);
   Albert.initPopupDrag(popup, handle);
   /* Focus laissé au champ : la zone d'appréciation du bulletin de
      Pronote est retirée de la page dès qu'elle perd le focus, la
