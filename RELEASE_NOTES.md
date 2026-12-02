@@ -1,6 +1,6 @@
-## Albert Correcteur v0.9.12
+## Albert Correcteur v0.9.13
 
-L'extension ne demande plus la permission `activeTab` sous Chromium et Firefox. Elle ne s'en servait pas et le Chrome Web Store avait refusé la 0.9.11 pour cette raison. Rien ne change à l'usage.
+Sur Pronote, la popup ne se déplaçait pas à la souris. C'est corrigé et on peut maintenant l'attraper par tout son bandeau, pas seulement par la poignée ⠿.
 
 ### Téléchargements
 

@@ -5,6 +5,12 @@ Toutes les modifications notables de ce projet sont consignées dans ce fichier.
 Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/)
 et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [0.9.13] - 2026-12-02
+
+### Corrigé
+- Sur Pronote, la popup ne se déplaçait pas : la page bloquait les
+  événements de la souris. Tout le bandeau sert aussi de poignée.
+
 ## [0.9.12] - 2026-11-28
 
 ### Retiré
