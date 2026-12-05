@@ -3,18 +3,18 @@
     "albert-correcteur@ac-bordeaux.fr": {
       "updates": [
         {
-          "version": "0.9.14",
-          "update_link": "https://github.com/obook/albert-correcteur/releases/download/v0.9.14/albert-correcteur-firefox_0.9.14.xpi",
-          "update_hash": "sha256:162e618bb1835cd00d846da2a0096adb54cb3f3738afda807f2efaa4834cc0dd"
+          "version": "0.9.15",
+          "update_link": "https://github.com/obook/albert-correcteur/releases/download/v0.9.15/albert-correcteur-firefox_0.9.15.xpi",
+          "update_hash": "sha256:5036e273fb155237de1ad1005c157ba85ad0c2413d8761a9c6ea8e28e857e552"
         }
       ]
     },
     "albert-correcteur-thunderbird@ac-bordeaux.fr": {
       "updates": [
         {
-          "version": "0.9.14",
-          "update_link": "https://github.com/obook/albert-correcteur/releases/download/v0.9.14/albert-correcteur-thunderbird_0.9.14.xpi",
-          "update_hash": "sha256:c08fcc368011b8cd79a185414ffa52455183092cc198fd97902f0c1410bd9086"
+          "version": "0.9.15",
+          "update_link": "https://github.com/obook/albert-correcteur/releases/download/v0.9.15/albert-correcteur-thunderbird_0.9.15.xpi",
+          "update_hash": "sha256:040d29c3efc9868ec883ef5afb4699f10887bbd9b9f7c04ad0b3675afc3b36f8"
         }
       ]
     }
