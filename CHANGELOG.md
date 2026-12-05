@@ -5,6 +5,12 @@ Toutes les modifications notables de ce projet sont consignées dans ce fichier.
 Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/)
 et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [0.9.15] - 2026-12-05
+
+### Corrigé
+- Dans la popup de traduction, cliquer sur une langue de la liste ne faisait
+  rien depuis la 0.9.13 : le déplacement par le bandeau captait le clic.
+
 ## [0.9.14] - 2026-12-02
 
 ### Corrigé
