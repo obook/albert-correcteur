@@ -2,8 +2,8 @@
 rem Construit le paquet d'extension pour une cible donnée.
 rem
 rem Cibles :
-rem   firefox      : firefox-release\albert-correcteur-firefox.xpi
-rem   thunderbird  : thunderbird-release\albert-correcteur-thunderbird.xpi
+rem   firefox      : firefox-release\albert-correcteur-firefox-non-signe.xpi
+rem   thunderbird  : thunderbird-release\albert-correcteur-thunderbird-non-signe.xpi
 rem   chromium        : chromium-release\albert-correcteur-chromium.zip
 rem                   + chromium-release\albert-correcteur-chromium\ (dossier à charger)
 rem   tout         : les trois (valeur par défaut si aucun argument)
@@ -60,13 +60,13 @@ if "%CIBLE%"=="firefox" (
     set "SOURCES=sources-commun sources-firefox"
     set "OUT_DIR=firefox-release"
     set "BUILD_DIR=.build-firefox"
-    set "OUT=firefox-release\albert-correcteur-firefox.xpi"
+    set "OUT=firefox-release\albert-correcteur-firefox-non-signe.xpi"
 )
 if "%CIBLE%"=="thunderbird" (
     set "SOURCES=sources-commun sources-thunderbird"
     set "OUT_DIR=thunderbird-release"
     set "BUILD_DIR=.build-thunderbird"
-    set "OUT=thunderbird-release\albert-correcteur-thunderbird.xpi"
+    set "OUT=thunderbird-release\albert-correcteur-thunderbird-non-signe.xpi"
 )
 rem Pour Chromium : sources-firefox apporte la logique content/UI, agnostique du
 rem navigateur ; sources-chromium passe en dernier et écrase le manifest Firefox
@@ -117,7 +117,7 @@ echo.
 echo Pour installer dans Firefox :
 echo   1. Ouvrir about:addons
 echo   2. Roue dentée -^> Installer un module depuis un fichier...
-echo   3. Sélectionner albert-correcteur-firefox.xpi
+echo   3. Sélectionner albert-correcteur-firefox-non-signe.xpi
 exit /b 0
 
 :message_thunderbird
@@ -126,7 +126,7 @@ echo.
 echo Pour installer dans Thunderbird :
 echo   1. Ouvrir le gestionnaire de modules (Menu ^> Modules complémentaires)
 echo   2. Roue dentée -^> Installer un module depuis un fichier...
-echo   3. Sélectionner albert-correcteur-thunderbird.xpi
+echo   3. Sélectionner albert-correcteur-thunderbird-non-signe.xpi
 exit /b 0
 
 :message_chromium

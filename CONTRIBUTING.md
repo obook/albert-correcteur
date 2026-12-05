@@ -62,8 +62,8 @@ Un script unique assemble le code partagé (`sources-commun/`) avec le code
 spécifique à la plateforme demandée :
 
 ```bash
-./build.sh firefox       # produit firefox-release/albert-correcteur-firefox.xpi
-./build.sh thunderbird   # produit thunderbird-release/albert-correcteur-thunderbird.xpi
+./build.sh firefox       # produit firefox-release/albert-correcteur-firefox-non-signe.xpi
+./build.sh thunderbird   # produit thunderbird-release/albert-correcteur-thunderbird-non-signe.xpi
 ./build.sh chromium         # produit chromium-release/albert-correcteur-chromium.zip et le dossier à charger
 ./build.sh tout          # les trois d'affilée (idem sans argument)
 ```
