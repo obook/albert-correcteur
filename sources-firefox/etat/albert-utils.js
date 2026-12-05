@@ -119,5 +119,6 @@ Albert.loadIgnoredWords();
 /* Temps de réponse d'Albert pour l'infobulle du badge ("" si inconnu). */
 Albert.texteDuree = function (ms) {
   if (typeof ms !== "number") return "";
-  return ` (réponse d'Albert en ${Math.max(1, Math.round(ms / 1000))} s)`;
+  return AlbertI18n.t("badge.duree",
+    { secondes: Math.max(1, Math.round(ms / 1000)) });
 };

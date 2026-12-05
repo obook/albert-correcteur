@@ -215,7 +215,9 @@ function mergeCorrections(apiCorrections, localCorrections) {
   const result = apiList.slice();
   for (const local of localList) {
     const collides = apiList.some((api) => overlapping(api, local));
-    if (!collides) result.push(local);
+    /* Marquée : son explication est en français quelle que soit la langue
+       du texte, et la popup doit le déclarer. */
+    if (!collides) result.push({ ...local, local: true });
   }
   result.sort((a, b) => a.offset - b.offset);
   return result;

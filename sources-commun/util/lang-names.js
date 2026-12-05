@@ -27,19 +27,26 @@
    message, qui est une page autonome. */
 window.Albert = window.Albert || {};
 
-Albert.LANG_LABELS = {
-  fr: "Français",
-  en: "Anglais",
-  es: "Espagnol",
-  de: "Allemand",
-};
-
-Albert.LANG_NAMES_LOWER = {
-  fr: "français",
-  en: "anglais",
-  es: "espagnol",
-  de: "allemand",
-};
+/* Accesseurs : les noms suivent la langue de l'interface au moment de la
+   lecture. */
+Albert.LANG_LABELS = {};
+Albert.LANG_NAMES_LOWER = {};
+for (const code of ["fr", "en", "es", "de"]) {
+  Object.defineProperty(Albert.LANG_LABELS, code, {
+    enumerable: true,
+    get: () => AlbertI18n.t("langue." + code),
+  });
+  /* Dans une phrase, le français et l'espagnol écrivent les noms de
+     langue en minuscules, l'anglais et l'allemand avec une capitale. */
+  Object.defineProperty(Albert.LANG_NAMES_LOWER, code, {
+    enumerable: true,
+    get: () => {
+      const nom = AlbertI18n.t("langue." + code);
+      return ["fr", "es"].includes(AlbertI18n.langue)
+        ? nom.toLowerCase() : nom;
+    },
+  });
+}
 
 /**
  * Renvoie le nom affichable d'un code langue.

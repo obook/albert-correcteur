@@ -13,6 +13,8 @@
 
 const assert = require("assert");
 const path = require("path");
+require("./aide-i18n");
+require(path.join(__dirname, "..", "sources-commun", "util", "i18n", "en.js"));
 
 const { messageErreurHttp, messageErreurReseau } =
   require(path.join(__dirname, "..", "sources-commun", "service", "service-api.js"));
@@ -64,6 +66,13 @@ test("Autre statut : message générique avec le code", () => {
 test("Délai dépassé : message inchangé", () => {
   const err = new Error("t"); err.name = "TimeoutError";
   assert.ok(messageErreurReseau(err).startsWith("Délai dépassé"));
+});
+
+test("Interface en anglais : message en anglais", () => {
+  AlbertI18n.langue = "en";
+  const msg = messageErreurHttp(503, "m");
+  AlbertI18n.langue = "fr";
+  assert.ok(msg.includes("unreachable") && msg.includes(STATUS), msg);
 });
 
 console.log(`\n${passed} passé(s), ${failed} échoué(s)`);

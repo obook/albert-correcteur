@@ -291,6 +291,27 @@ test("manifest Thunderbird - messagesModify pour les scripts de message", () => 
   assert.ok(manifest.permissions.includes("messagesModify"));
 });
 
+test("Description traduite dans les quatre langues et les trois manifests", () => {
+  const cles = { firefox: "description", chromium: "description",
+    thunderbird: "descriptionThunderbird" };
+  for (const [cible, cle] of Object.entries(cles)) {
+    const manifest = JSON.parse(fs.readFileSync(
+      path.join(ROOT, "sources-" + cible, "manifest.json"), "utf8"));
+    assert.strictEqual(manifest.default_locale, "fr", cible);
+    assert.strictEqual(manifest.description, `__MSG_${cle}__`, cible);
+    for (const langue of ["fr", "en", "es", "de"]) {
+      const messages = JSON.parse(fs.readFileSync(
+        path.join(SHARED, "_locales", langue, "messages.json"), "utf8"));
+      assert.ok(messages[cle] && messages[cle].message, `${langue} ${cle}`);
+      /* Limite du Chrome Web Store. */
+      if (cible === "chromium") {
+        assert.ok(messages[cle].message.length <= 132,
+          `${langue} : ${messages[cle].message.length} caractères`);
+      }
+    }
+  }
+});
+
 test("Thunderbird - tous les compose scripts et leurs CSS existent", () => {
   for (const f of fichiersListes("service-compose-scripts.js", "COMPOSE_JS")) {
     assert.ok(existeDansThunderbird(f), `Manquant : ${f}`);

@@ -30,6 +30,11 @@
 "use strict";
 
 const MESSAGE_JS = [
+  "util/i18n.js",
+  "util/i18n/fr.js",
+  "util/i18n/en.js",
+  "util/i18n/es.js",
+  "util/i18n/de.js",
   "util/ui-root.js",
   "util/lang-names.js",
   "util/popup-base.js",

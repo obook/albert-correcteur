@@ -19,6 +19,19 @@
 window.Albert = window.Albert || {};
 
 /**
+ * Écrit dans `element` le texte `cle`, en entourant le paramètre `nom`
+ * d'un span qui déclare sa langue.
+ */
+Albert.ecrireAvecExtrait = function (element, cle, nom, valeur, langue) {
+  const [avant, apres = ""] = AlbertI18n.t(cle, { [nom]: "\u0000" })
+    .split("\u0000");
+  const extrait = document.createElement("span");
+  extrait.lang = langue;
+  extrait.textContent = valeur;
+  element.append(avant, extrait, apres);
+};
+
+/**
  * Renvoie la classe de thème à poser sur une popup.
  *
  * @returns {string} "albert-theme-light" en thème clair, chaîne vide

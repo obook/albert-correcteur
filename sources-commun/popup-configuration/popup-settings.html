@@ -2,59 +2,64 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <title>Albert Correcteur - Paramètres</title>
+  <title data-i18n="reglages.titrePage">Albert Correcteur - Paramètres</title>
   <link rel="stylesheet" href="popup-theme.css">
   <link rel="stylesheet" href="popup-settings.css">
   <script src="popup-theme.js"></script>
 </head>
 <body>
   <div class="header">
-    <a href="#" id="back-btn" class="back" title="Retour">←</a>
-    <h1>Paramètres</h1>
+    <a href="#" id="back-btn" class="back" title="Retour" data-i18n-title="reglages.retour">←</a>
+    <h1 data-i18n="popup.parametres">Paramètres</h1>
   </div>
 
   <div class="setting">
-    <label>Thème de la popup de correction</label>
+    <label data-i18n="reglages.theme">Thème de la popup de correction</label>
     <div class="theme-options">
       <label class="theme-option">
         <input type="radio" name="theme" value="dark">
         <span class="theme-preview theme-preview-dark"></span>
-        <span>Sombre</span>
+        <span data-i18n="reglages.sombre">Sombre</span>
       </label>
       <label class="theme-option">
         <input type="radio" name="theme" value="light">
         <span class="theme-preview theme-preview-light"></span>
-        <span>Clair</span>
+        <span data-i18n="reglages.clair">Clair</span>
       </label>
       <label class="theme-option">
         <input type="radio" name="theme" value="auto">
         <span class="theme-preview theme-preview-auto"></span>
-        <span>Automatique</span>
+        <span data-i18n="langue.auto">Automatique</span>
       </label>
     </div>
   </div>
 
   <div class="setting">
-    <label for="langue">Langue de correction par défaut</label>
-    <p class="setting-desc">En automatique, la langue est devinée sur le texte. Modifiable au cas par cas depuis la popup de correction.</p>
+    <label for="langue" data-i18n="reglages.langueCorrection">Langue de correction par défaut</label>
+    <p class="setting-desc" data-i18n="reglages.langueCorrectionAide">En automatique, la langue est devinée sur le texte. Modifiable au cas par cas depuis la popup de correction.</p>
     <select id="langue">
-      <option value="auto">Automatique</option>
-      <option value="fr">Français</option>
-      <option value="en">Anglais</option>
-      <option value="es">Espagnol</option>
-      <option value="de">Allemand</option>
+      <option value="auto" data-i18n="langue.auto">Automatique</option>
+      <option value="fr" data-i18n="langue.fr">Français</option>
+      <option value="en" data-i18n="langue.en">Anglais</option>
+      <option value="es" data-i18n="langue.es">Espagnol</option>
+      <option value="de" data-i18n="langue.de">Allemand</option>
     </select>
   </div>
 
   <div class="setting">
-    <label>Dictionnaire personnel</label>
-    <p class="setting-desc">Mots ignorés par le correcteur.</p>
+    <label data-i18n="reglages.dictionnaire">Dictionnaire personnel</label>
+    <p class="setting-desc" data-i18n="reglages.dictionnaireAide">Mots ignorés par le correcteur.</p>
     <div id="ignored-words" class="ignored-words"></div>
-    <p id="no-words" class="setting-desc" hidden>Aucun mot ignoré.</p>
+    <p id="no-words" class="setting-desc" hidden data-i18n="reglages.aucunMot">Aucun mot ignoré.</p>
   </div>
 
   <div id="status" class="status"></div>
 
+  <script src="../util/i18n.js"></script>
+  <script src="../util/i18n/fr.js"></script>
+  <script src="../util/i18n/en.js"></script>
+  <script src="../util/i18n/es.js"></script>
+  <script src="../util/i18n/de.js"></script>
   <script src="popup-settings.js"></script>
 </body>
 </html>

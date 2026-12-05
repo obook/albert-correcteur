@@ -18,6 +18,7 @@
  *
  * Dépendances (chargées avant ce fichier) :
  *   - util/ui-root.js         (uiRoot)
+ *   - util/i18n.js            (AlbertI18n)
  *   - util/lang-names.js      (LANG_LABELS, nomLangue)
  *   - util/popup-base.js      (getPopupThemeClass)
  *   - util/popup-focus.js     (trapFocus, restoreFocus)
@@ -77,7 +78,7 @@ Albert.closeTranslationPopup = function () {
 Albert.doTranslate = async function (texte, langueCible, elements) {
   const { resultat, copie, chargement, direction } = elements;
 
-  chargement.textContent = "Traduction en cours…";
+  chargement.textContent = AlbertI18n.t("traduction.enCours");
   direction.textContent = "";
   resultat.style.display = "none";
   copie.style.display = "none";
@@ -96,13 +97,13 @@ Albert.doTranslate = async function (texte, langueCible, elements) {
     /* Script de fond injoignable (extension en cours de mise à jour,
        par exemple). Sans ce rattrapage, "Traduction en cours" restait
        affiché sans fin et sans explication. */
-    reponse = { error: "Albert ne répond pas : " + (err && err.message) };
+    reponse = { error: AlbertI18n.t("traduction.pasDeReponseDetail", { detail: err && err.message }) };
   }
 
   chargement.textContent = "";
 
   if (!reponse || reponse.error) {
-    Albert.showToast((reponse && reponse.error) || "Albert ne répond pas.", 5000);
+    Albert.showToast((reponse && reponse.error) || AlbertI18n.t("traduction.pasDeReponse"), 5000);
     return;
   }
 
@@ -128,12 +129,13 @@ Albert.showTranslationPopup = function (texte) {
   popup.className = "albert-popup albert-popup-traduction"
     + (theme ? " " + theme : "");
   popup.setAttribute("role", "dialog");
-  popup.setAttribute("aria-label", "Traduction");
+  popup.lang = AlbertI18n.langue;
+  popup.setAttribute("aria-label", AlbertI18n.t("traduction.titre"));
   popup.setAttribute("aria-modal", "true");
 
   const titre = document.createElement("h2");
   titre.className = "albert-sr-only";
-  titre.textContent = "Traduction";
+  titre.textContent = AlbertI18n.t("traduction.titre");
   popup.appendChild(titre);
 
   const { headerLeft, handle } =
@@ -151,7 +153,7 @@ Albert.showTranslationPopup = function (texte) {
   const liste = document.createElement("ul");
   liste.className = "albert-popup-langue-liste";
   liste.setAttribute("role", "listbox");
-  liste.setAttribute("aria-label", "Langue cible");
+  liste.setAttribute("aria-label", AlbertI18n.t("traduction.langueCible"));
   liste.hidden = true;
   const options = [];
   for (const [code, libelle] of Object.entries(Albert.LANG_LABELS)) {
@@ -174,7 +176,8 @@ Albert.showTranslationPopup = function (texte) {
     }
     const libelle = Albert.LANG_LABELS[code] || code;
     boutonLangue.textContent = libelle;
-    boutonLangue.setAttribute("aria-label", "Langue cible : " + libelle);
+    boutonLangue.setAttribute("aria-label",
+      AlbertI18n.t("traduction.langueCibleChoisie", { langue: libelle }));
   };
 
   const ouvrirListe = () => {
@@ -201,7 +204,7 @@ Albert.showTranslationPopup = function (texte) {
   const chargement = document.createElement("div");
   chargement.className = "albert-popup-message albert-chargement";
   chargement.setAttribute("role", "status");
-  chargement.textContent = "Traduction en cours…";
+  chargement.textContent = AlbertI18n.t("traduction.enCours");
   corps.appendChild(chargement);
 
   const resultat = document.createElement("div");
@@ -211,7 +214,7 @@ Albert.showTranslationPopup = function (texte) {
 
   const copie = document.createElement("button");
   copie.className = "albert-popup-suggestion";
-  copie.textContent = "Copier";
+  copie.textContent = AlbertI18n.t("traduction.copier");
   copie.style.display = "none";
   copie.style.marginTop = "8px";
   corps.appendChild(copie);
@@ -307,7 +310,7 @@ Albert.showTranslationPopup = function (texte) {
 
     const annoncer = (texteBouton) => {
       copie.textContent = texteBouton;
-      setTimeout(() => { copie.textContent = "Copier"; }, 2000);
+      setTimeout(() => { copie.textContent = AlbertI18n.t("traduction.copier"); }, 2000);
     };
 
     const texteACopier = resultat.textContent;
@@ -333,7 +336,9 @@ Albert.showTranslationPopup = function (texte) {
         Albert.warn && Albert.warn("execCommand copy :", err && err.message);
       }
       zone.remove();
-      annoncer(copiee ? "Copié !" : "Copie impossible");
+      annoncer(copiee
+        ? AlbertI18n.t("traduction.copie")
+        : AlbertI18n.t("traduction.copieImpossible"));
     };
 
     const copierLocalement = () => {
@@ -342,7 +347,7 @@ Albert.showTranslationPopup = function (texte) {
         return;
       }
       navigator.clipboard.writeText(texteACopier)
-        .then(() => annoncer("Copié !"))
+        .then(() => annoncer(AlbertI18n.t("traduction.copie")))
         .catch((err) => {
           Albert.warn && Albert.warn("clipboard.writeText :", err && err.message);
           copierParSelection();
@@ -351,7 +356,7 @@ Albert.showTranslationPopup = function (texte) {
 
     browser.runtime.sendMessage({ type: "copyToClipboard", text: texteACopier })
       .then((reponse) => {
-        if (reponse && reponse.ok) annoncer("Copié !");
+        if (reponse && reponse.ok) annoncer(AlbertI18n.t("traduction.copie"));
         else copierLocalement();
       })
       .catch(copierLocalement);

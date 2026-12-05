@@ -25,10 +25,11 @@ const RECOMMENDED_MODEL = "openweight-medium";
 /* Temps de réponse typiques d'une correction courte, relevés le
    2026-11-18 via llm-proxy. Ils varient avec la charge d'Albert. */
 const MODEL_DESCRIPTIONS = {
-  "openweight-large": "Complexe (120B), lent, environ 30 s",
-  "openweight-medium": "Modéré (24B), environ 6 s",
-  "openweight-small": "Simple (8B), rapide, environ 2 s",
-  "openweight-code": "Spécialisé code (30B)",
+  /* Accesseurs : le texte suit la langue au moment de la lecture. */
+  get "openweight-large"() { return AlbertI18n.t("modele.large"); },
+  get "openweight-medium"() { return AlbertI18n.t("modele.medium"); },
+  get "openweight-small"() { return AlbertI18n.t("modele.small"); },
+  get "openweight-code"() { return AlbertI18n.t("modele.code"); },
 };
 
 /*
@@ -170,8 +171,17 @@ function modelLabel(id, recommendedId) {
   const desc = MODEL_DESCRIPTIONS[id];
   const parts = [id];
   if (desc) parts.push(`- ${desc}`);
-  if (id === recommendedId) parts.push("(recommandé)");
+  if (id === recommendedId) parts.push(AlbertI18n.t("modele.recommande"));
   return parts.join(" ");
+}
+
+/* Remplace la liste par une seule entrée sans valeur (état ou erreur). */
+function remplirListe(texte) {
+  modelSelect.innerHTML = "";
+  const option = document.createElement("option");
+  option.value = "";
+  option.textContent = texte;
+  modelSelect.appendChild(option);
 }
 
 /**
@@ -191,7 +201,7 @@ async function fetchModels() {
   const apiBase = (document.getElementById("api-base").value.trim()
     || DEFAULT_API_BASE).replace(/\/+$/, "");
 
-  modelSelect.innerHTML = '<option value="">Chargement…</option>';
+  remplirListe(AlbertI18n.t("modele.chargement"));
 
   try {
     /* Clé facultative : un proxy local (llm-proxy, Ollama, LM Studio)
@@ -202,8 +212,8 @@ async function fetchModels() {
     });
 
     if (!response.ok) {
-      showStatus(`Erreur API (${response.status})`, "err");
-      modelSelect.innerHTML = '<option value="">Erreur de chargement</option>';
+      showStatus(AlbertI18n.t("modele.erreurApi", { statut: response.status }), "err");
+      remplirListe(AlbertI18n.t("modele.erreurChargement"));
       return false;
     }
 
@@ -227,11 +237,10 @@ async function fetchModels() {
          semblait sans effet, et l'enregistrement accusait la clé API
          alors que la réponse était valide mais vide après filtrage. */
       showStatus(
-        `Aucun modèle utilisable (${(data.data || []).length} renvoyés par l'API).`,
+        AlbertI18n.t("modele.aucunUtilisable", { n: (data.data || []).length }),
         "err"
       );
-      modelSelect.innerHTML =
-        '<option value="">Aucun modèle disponible</option>';
+      remplirListe(AlbertI18n.t("modele.aucunDisponible"));
       return false;
     }
 
@@ -257,15 +266,11 @@ async function fetchModels() {
       modelSelect.appendChild(opt);
     }
 
-    const plural = models.length > 1 ? "s" : "";
-    showStatus(
-      `${models.length} modèle${plural} disponible${plural}`,
-      "ok"
-    );
+    showStatus(AlbertI18n.tn("modele.disponibles", models.length), "ok");
     return true;
   } catch (err) {
-    showStatus(`Erreur réseau : ${err.message}`, "err");
-    modelSelect.innerHTML = '<option value="">Erreur réseau</option>';
+    showStatus(AlbertI18n.t("modele.erreurReseauDetail", { detail: err.message }), "err");
+    remplirListe(AlbertI18n.t("modele.erreurReseau"));
     return false;
   } finally {
     majLogoModele();

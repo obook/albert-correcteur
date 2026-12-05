@@ -37,7 +37,7 @@ browser.storage.local.get("popupTheme").then((result) => {
 themeRadios.forEach((radio) => {
   radio.addEventListener("change", async () => {
     await browser.storage.local.set({ popupTheme: radio.value });
-    showStatus("Thème enregistré.");
+    showStatus(AlbertI18n.t("reglages.themeEnregistre"));
   });
 });
 
@@ -51,7 +51,7 @@ browser.storage.local.get("langue").then((result) => {
 
 langueSelect.addEventListener("change", async () => {
   await browser.storage.local.set({ langue: langueSelect.value });
-  showStatus("Langue enregistrée.");
+  showStatus(AlbertI18n.t("reglages.langueEnregistree"));
 });
 
 /* --- Dictionnaire personnel --- */
@@ -74,19 +74,22 @@ async function loadIgnoredWords() {
 
     const removeBtn = document.createElement("button");
     removeBtn.textContent = "✕";
-    removeBtn.title = "Retirer du dictionnaire";
+    removeBtn.title = AlbertI18n.t("reglages.retirer");
     removeBtn.addEventListener("click", async () => {
       const updated = words.filter((w) => w !== word);
       await browser.storage.local.set({ ignoredWords: updated });
       loadIgnoredWords();
-      showStatus(`"${word}" retiré du dictionnaire.`);
+      showStatus(AlbertI18n.t("reglages.retire", { mot: word }));
     });
     tag.appendChild(removeBtn);
     ignoredWordsDiv.appendChild(tag);
   }
 }
 
-loadIgnoredWords();
+AlbertI18n.pret.then(() => {
+  AlbertI18n.appliquer(document);
+  loadIgnoredWords();
+});
 
 function showStatus(text) {
   statusDiv.textContent = text;

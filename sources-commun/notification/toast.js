@@ -52,6 +52,7 @@ Albert.showToast = function (message, durationMs) {
 
   const toast = document.createElement("div");
   toast.className = "albert-toast";
+  toast.lang = AlbertI18n.langue;
   /* role="alert" fait annoncer le message par les lecteurs d'écran. */
   toast.setAttribute("role", "alert");
 
@@ -71,7 +72,7 @@ Albert.showToast = function (message, durationMs) {
   const boutonFermer = document.createElement("button");
   boutonFermer.className = "albert-toast-close";
   boutonFermer.textContent = "✕";
-  boutonFermer.setAttribute("aria-label", "Fermer");
+  boutonFermer.setAttribute("aria-label", AlbertI18n.t("commun.fermer"));
   boutonFermer.addEventListener("click", () => fermerToast(toast));
   toast.appendChild(boutonFermer);
 

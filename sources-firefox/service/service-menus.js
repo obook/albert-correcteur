@@ -20,27 +20,43 @@
 
 /* --- Menus contextuels --- */
 
-/* Parent du sous-menu de reformulation. Chaque enfant correspond à un
-   persona déclaré dans util/personas.js. */
-browser.contextMenus.create({
-  id: "albert-reformulate",
-  title: "Reformuler avec Albert",
-  contexts: ["editable"],
-});
-
-for (const persona of PERSONAS) {
-  browser.contextMenus.create({
-    id: "albert-reformulate-" + persona.id,
-    parentId: "albert-reformulate",
-    title: persona.label,
-    contexts: ["editable"],
-  });
+/* Les titres suivent la langue de l'interface. Le sous-menu de
+   reformulation a une entrée par persona (util/personas.js). */
+function titresDesMenus() {
+  return [
+    ["albert-reformulate", AlbertI18n.t("menu.reformuler")],
+    ...PERSONAS.map((p) => ["albert-reformulate-" + p.id, p.label]),
+    ["albert-translate", AlbertI18n.t("menu.traduire")],
+  ];
 }
 
-browser.contextMenus.create({
-  id: "albert-translate",
-  title: "Traduire avec Albert",
-  contexts: ["selection"],
+function renommerMenus() {
+  for (const [id, title] of titresDesMenus()) {
+    /* Avant Chrome 123, update ne renvoie pas de promesse. */
+    Promise.resolve()
+      .then(() => browser.contextMenus.update(id, { title }))
+      .catch((err) => AlbertLog.warn("Menu non renommé :", err && err.message));
+  }
+}
+
+AlbertI18n.pret.then(() => {
+  for (const [id, title] of titresDesMenus()) {
+    const reformulation = id.startsWith("albert-reformulate");
+    browser.contextMenus.create({
+      id,
+      title,
+      contexts: reformulation ? ["editable"] : ["selection"],
+      ...(id.startsWith("albert-reformulate-")
+        ? { parentId: "albert-reformulate" } : {}),
+    });
+  }
+  /* Sous Chromium les menus survivent au service worker : la création
+     échoue alors, et seul le renommage met les titres à jour. */
+  renommerMenus();
+});
+
+browser.storage.onChanged.addListener((changements) => {
+  if (changements.langueInterface) renommerMenus();
 });
 
 /* Préfixe d'id qui identifie un clic sur un sous-item de reformulation. */
@@ -55,12 +71,12 @@ function signalerPageInaccessible(err) {
     type: "basic",
     iconUrl: browser.runtime.getURL("icons/icon-48.png"),
     title: "Albert Correcteur",
-    message: "Albert ne peut pas agir sur cette page. "
-      + "Si elle était ouverte avant l'installation, rechargez-la.",
+    message: AlbertI18n.t("menu.pageInaccessible"),
   }).catch((e) => AlbertLog.warn("Notification impossible :", e && e.message));
 }
 
 browser.contextMenus.onClicked.addListener(async (info, tab) => {
+  await AlbertI18n.pret;
   const text = info.selectionText;
   AlbertLog.log("contextMenu cliqué :", info.menuItemId,
     "frameId=" + info.frameId,

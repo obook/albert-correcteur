@@ -72,11 +72,12 @@ Albert.showReformulationPopup = function (originalText, result, personaLabel) {
   const popup = document.createElement("div");
   popup.className = "albert-popup" + (theme ? " " + theme : "");
   popup.setAttribute("role", "dialog");
-  popup.setAttribute("aria-label", "Reformulation");
+  popup.lang = AlbertI18n.langue;
+  popup.setAttribute("aria-label", AlbertI18n.t("reformulation.titre"));
   popup.setAttribute("aria-modal", "true");
   const h2 = document.createElement("h2");
   h2.className = "albert-sr-only";
-  h2.textContent = "Reformulation";
+  h2.textContent = AlbertI18n.t("reformulation.titre");
   popup.appendChild(h2);
 
   /* Bandeau commun : même icône, même poignée et même croix que les
@@ -87,12 +88,16 @@ Albert.showReformulationPopup = function (originalText, result, personaLabel) {
 
   const title = document.createElement("span");
   title.className = "albert-popup-type";
-  title.textContent = personaLabel ? "Reformulation : " + personaLabel : "Reformulation";
+  title.textContent = personaLabel
+    ? AlbertI18n.t("compose.reformulationDe", { persona: personaLabel })
+    : AlbertI18n.t("reformulation.titre");
   headerLeft.appendChild(title);
 
   const origDiv = document.createElement("div");
   origDiv.className = "albert-popup-message";
-  origDiv.textContent = "Original : " + originalText;
+  const langueTexte = (result && result.lang) || "fr";
+  Albert.ecrireAvecExtrait(origDiv, "compose.original", "texte",
+    originalText, langueTexte);
   popup.appendChild(origDiv);
 
   const corrections = (result && result.corrections) || [];
@@ -114,6 +119,7 @@ Albert.showReformulationPopup = function (originalText, result, personaLabel) {
         const msg = document.createElement("div");
         msg.className = "albert-popup-message";
         msg.textContent = c.message;
+        msg.lang = langueTexte;
         block.appendChild(msg);
       }
 
@@ -123,6 +129,7 @@ Albert.showReformulationPopup = function (originalText, result, personaLabel) {
         const btn = document.createElement("button");
         btn.className = "albert-popup-suggestion";
         btn.textContent = sug;
+        btn.lang = langueTexte;
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
           Albert.replaceSelection(sug);
@@ -147,9 +154,7 @@ Albert.showReformulationPopup = function (originalText, result, personaLabel) {
        seulement le texte d'origine. */
     const noneDiv = document.createElement("div");
     noneDiv.className = "albert-popup-message";
-    noneDiv.textContent = "Aucune reformulation proposée. Le modèle "
-      + "a estimé que le texte ne nécessitait pas de modification, "
-      + "ou n'a pas su l'adapter au persona choisi.";
+    noneDiv.textContent = AlbertI18n.t("reformulation.aucune");
     popup.appendChild(noneDiv);
   }
 
@@ -180,7 +185,7 @@ Albert.replaceSelection = function (text) {
   /* Un range suit les modifications du DOM : si son texte a changé
      depuis le clic, le remplacer écraserait la saisie faite depuis. */
   if (range && range.toString() !== Albert.reformulationSavedText) {
-    Albert.showToast("Reformulation impossible : le texte a changé.", 3000);
+    Albert.showToast(AlbertI18n.t("toast.reformulationImpossible"), 3000);
     return;
   }
   if (range) {

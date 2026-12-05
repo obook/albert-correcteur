@@ -2,7 +2,8 @@
   "manifest_version": 2,
   "name": "Albert Correcteur",
   "version": "0.9.15",
-  "description": "Extension expérimentale de correction orthographique, grammaticale et de traduction française propulsée par l'API Albert (DINUM).",
+  "default_locale": "fr",
+  "description": "__MSG_description__",
   "author": "Olivier Booklage",
   "homepage_url": "https://github.com/obook/albert-correcteur",
   "browser_specific_settings": {
@@ -46,6 +47,11 @@
   },
   "background": {
     "scripts": [
+      "util/i18n.js",
+      "util/i18n/fr.js",
+      "util/i18n/en.js",
+      "util/i18n/es.js",
+      "util/i18n/de.js",
       "util/blancs.js",
       "util/model-aliases.js",
       "util/personas.js",
@@ -68,6 +74,11 @@
         "<all_urls>"
       ],
       "js": [
+        "util/i18n.js",
+        "util/i18n/fr.js",
+        "util/i18n/en.js",
+        "util/i18n/es.js",
+        "util/i18n/de.js",
         "util/ui-root.js",
         "etat/albert-state.js",
         "util/blancs.js",

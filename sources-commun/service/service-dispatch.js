@@ -29,7 +29,10 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
   if (!message || typeof message.type !== "string") return;
 
   if (message.type === "check") {
-    checkText(message.text, message.mode, undefined, message.lang).then(sendResponse);
+    /* Au réveil du script de fond, la langue n'est pas encore lue. */
+    AlbertI18n.pret
+      .then(() => checkText(message.text, message.mode, undefined, message.lang))
+      .then(sendResponse);
     return true;
   }
   if (message.type === "getLimits") {
@@ -37,7 +40,9 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true;
   }
   if (message.type === "translate") {
-    translateText(message.text, message.targetLang).then(sendResponse);
+    AlbertI18n.pret
+      .then(() => translateText(message.text, message.targetLang))
+      .then(sendResponse);
     return true;
   }
   /* Copie depuis le script de fond : dans le compose Thunderbird, le

@@ -1,0 +1,8 @@
+{
+  "description": {
+    "message": "Experimental spelling, grammar and translation extension powered by the Albert API (DINUM)."
+  },
+  "descriptionThunderbird": {
+    "message": "Spelling, grammar and translation add-on for Thunderbird, powered by the Albert API (DINUM)."
+  }
+}

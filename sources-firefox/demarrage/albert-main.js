@@ -251,7 +251,9 @@ document.addEventListener("focusin", (e) => {
 // ===============================================================
 //  DÉMARRAGE
 // ===============================================================
-Albert.scanFields();
+/* Après la lecture de la langue : un champ qui a déjà le focus reçoit
+   son badge dès ce balayage, avec son infobulle. */
+AlbertI18n.pret.then(() => Albert.scanFields());
 observer.observe(document.body, { childList: true, subtree: true });
 
 /* Première vérification rapide (1s après le chargement), puis cycle régulier.

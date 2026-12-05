@@ -7,6 +7,10 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Ajouté
+- L'interface existe en français, anglais, espagnol et allemand. Elle suit
+  la langue du navigateur, avec le français par défaut.
+
 ### Modifié
 - Le modèle recommandé et présélectionné est openweight-medium, plus
   rapide que le large. Un modèle déjà enregistré est conservé.

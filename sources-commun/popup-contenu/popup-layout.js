@@ -165,14 +165,14 @@ Albert.createPopupHeader = function (popup, onClose) {
   const handle = document.createElement("div");
   handle.className = "albert-popup-handle";
   handle.textContent = "⠿";
-  handle.title = "Déplacer";
+  handle.title = AlbertI18n.t("commun.deplacer");
   handle.setAttribute("aria-hidden", "true");
   headerRight.appendChild(handle);
 
   const closeBtn = document.createElement("button");
   closeBtn.className = "albert-popup-close";
   closeBtn.textContent = "✕";
-  closeBtn.setAttribute("aria-label", "Fermer");
+  closeBtn.setAttribute("aria-label", AlbertI18n.t("commun.fermer"));
   closeBtn.addEventListener("click", () => {
     if (onClose) onClose();
     else Albert.closePopup();
