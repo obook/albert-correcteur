@@ -38,7 +38,7 @@ Albert.announce = function (message) {
    d'Albert. */
 Albert.titreBadge = function (resultat) {
   if (Albert.badge) {
-    Albert.badge.title = "Albert Correcteur : " + resultat
+    Albert.badge.title = AlbertI18n.t("badge.albert", { resultat })
       + Albert.texteDuree(Albert.derniereDuree);
   }
 };
@@ -52,8 +52,8 @@ Albert.renderCorrections = function (corrections) {
   if (!corrections || corrections.length === 0) {
     Albert.clearUnderlines();
     Albert.setBadgeState("ok");
-    Albert.titreBadge("Aucune erreur");
-    Albert.announce("Aucune erreur détectée.");
+    Albert.titreBadge(AlbertI18n.t("compose.aucune"));
+    Albert.announce(AlbertI18n.t("compose.aucuneAnnonce"));
     return;
   }
 
@@ -61,7 +61,6 @@ Albert.renderCorrections = function (corrections) {
   Albert.setBadgeState("has-errors");
 
   const n = corrections.length;
-  const s = n > 1 ? "s" : "";
-  Albert.titreBadge(n + " erreur" + s + " trouvée" + s);
-  Albert.announce(n + " erreur" + s + " détectée" + s + ".");
+  Albert.titreBadge(AlbertI18n.tn("compose.trouvees", n));
+  Albert.announce(AlbertI18n.tn("compose.detectees", n));
 };

@@ -318,12 +318,12 @@ async function main() {
     const permis = new Set(["Albert", "Albert Correcteur", "Albert : ",
       "Albert Correcteur : "]);
     const emplois = [
-      /(?:\.(?:textContent|title|alt)\s*=(?!=)|setAttribute\(\s*"(?:aria-label|title)",|showToast\(|annoncer\(|\blabel:|\berror:)([^;]*)/g,
+      /(?:\.(?:textContent|title|alt)\s*=(?!=)|setAttribute\(\s*"(?:aria-label|title)",|showToast\(|annoncer\(|announce\(|titreBadge\(|\blabel:|\berror:|\bmessage:|\bconst msg\s*=)([^;]*)/g,
       /\breturn\s+((?:"[A-ZÉ][^"]* [^"]*"|`(?:[A-ZÉ]| \()[^`]*`))/g,
     ];
     const dossiers = ["sources-commun/popup-contenu",
       "sources-commun/notification", "sources-commun/util/lang-names.js",
-      "sources-firefox"];
+      "sources-firefox", "sources-thunderbird"];
     const fichiers = dossiers.flatMap((d) => d.endsWith(".js")
       ? [path.join(RACINE, d)] : sources(path.join(RACINE, d)))
       .filter((f) => f.endsWith(".js") && !f.includes("service-menus"));

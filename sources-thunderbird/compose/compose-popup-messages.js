@@ -19,7 +19,7 @@ browser.runtime.onMessage.addListener((message) => {
     /* S\u00e9lection relev\u00e9e au clic sur le menu : \u00e0 l'arriv\u00e9e du r\u00e9sultat,
        l'utilisateur a pu en s\u00e9lectionner une autre. */
     Albert.captureReformulationRange();
-    Albert.showToast("Reformulation en cours\u2026", 300000);
+    Albert.showToast(AlbertI18n.t("toast.reformulationEnCours"), 300000);
     return;
   }
 
@@ -39,7 +39,7 @@ browser.runtime.onMessage.addListener((message) => {
     if (text.length >= 3) {
       Albert.showTranslationPopup(text);
     } else {
-      Albert.showToast("Sélectionnez au moins trois caractères à traduire.");
+      Albert.showToast(AlbertI18n.t("compose.troisCaracteres"));
     }
   }
 });

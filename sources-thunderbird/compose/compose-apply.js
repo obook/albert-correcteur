@@ -78,7 +78,7 @@ Albert.applySuggestion = function (correction, suggestion) {
         /* Nœud plus court que la table (DOM modifié entre-temps) :
            refuser plutôt que planter. */
         Albert.warn("applySuggestion : position invalide, remplacement annulé -", err && err.message);
-        Albert.showToast("Le texte a changé, relancez la vérification.");
+        Albert.showToast(AlbertI18n.t("compose.texteChange"));
         return;
       }
 
@@ -88,7 +88,7 @@ Albert.applySuggestion = function (correction, suggestion) {
          pire qu'un remplacement refusé. */
       if (!Albert.memeTexte(range.toString(), correction.word)) {
         Albert.warn("applySuggestion : le texte sous l'offset ne correspond plus, remplacement annulé");
-        Albert.showToast("Le texte a changé, relancez la vérification.");
+        Albert.showToast(AlbertI18n.t("compose.texteChange"));
         return;
       }
 
@@ -135,21 +135,21 @@ Albert.triggerManualCheck = function () {
   Albert.log("triggerManualCheck : clic badge (state=", state, ", ", text.trim().length, "car.)");
 
   if (text.trim().length < Albert.BADGE_MIN_LENGTH) {
-    Albert.showToast("Texte trop court pour être vérifié (" + Albert.BADGE_MIN_LENGTH + " caractères minimum).");
+    Albert.showToast(AlbertI18n.t("compose.tropCourt", { min: Albert.BADGE_MIN_LENGTH }));
     return;
   }
 
   if (state === "loading") {
-    Albert.showToast("Vérification déjà en cours…");
+    Albert.showToast(AlbertI18n.t("compose.dejaEnCours"));
     return;
   }
 
   if (state === "error") {
     const last = Albert.lastError;
     if (last && last.message) {
-      Albert.showToast("Dernière erreur : " + last.message + ". Nouvelle tentative…");
+      Albert.showToast(AlbertI18n.t("compose.derniereErreur", { message: last.message }));
     } else {
-      Albert.showToast("Nouvelle tentative de vérification…");
+      Albert.showToast(AlbertI18n.t("compose.nouvelleTentative"));
     }
     /* Forcer une nouvelle requête même si le texte n'a pas changé */
     if (Albert.composeState) Albert.composeState.checkedText = null;
@@ -158,7 +158,7 @@ Albert.triggerManualCheck = function () {
   }
 
   /* États ok / has-errors / null : relance manuelle */
-  Albert.showToast("Vérification en cours…", 3000);
+  Albert.showToast(AlbertI18n.t("compose.verification"), 3000);
   if (Albert.composeState) Albert.composeState.checkedText = null;
   Albert.requestCheck(text);
 };

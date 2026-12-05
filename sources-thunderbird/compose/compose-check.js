@@ -26,8 +26,8 @@ Albert.requestCheck = function (text) {
 
   if (!Albert.checkRateLimit()) {
     Albert.warn("requestCheck reporté : rate-limit local atteint (", Albert.requestWindow.total(), "/", Albert.limits && Albert.limits.rpm, "rpm)");
-    Albert.lastError = { message: "Limite API presque atteinte, vérification reportée.", retryAfter: null, timestamp: Date.now() };
-    Albert.showToast("Limite API presque atteinte, vérification reportée.");
+    Albert.lastError = { message: AlbertI18n.t("compose.limitePresque"), retryAfter: null, timestamp: Date.now() };
+    Albert.showToast(AlbertI18n.t("compose.limitePresque"));
     return;
   }
 
@@ -56,9 +56,9 @@ Albert.requestCheck = function (text) {
 
     if (!result) {
       Albert.error("requestCheck : réponse vide du service worker");
-      Albert.lastError = { message: "Réponse vide du service worker.", retryAfter: null, timestamp: Date.now() };
+      Albert.lastError = { message: AlbertI18n.t("compose.reponseVide"), retryAfter: null, timestamp: Date.now() };
       Albert.setBadgeState("error");
-      Albert.showToast("Réponse vide du service worker.");
+      Albert.showToast(AlbertI18n.t("compose.reponseVide"));
       return;
     }
 
@@ -98,9 +98,10 @@ Albert.requestCheck = function (text) {
       return;
     }
     Albert.error("requestCheck : exception sendMessage :", err);
-    const msg = (err && err.message) ? err.message : "Erreur réseau ou service worker indisponible.";
+    const msg = (err && err.message)
+      ? err.message : AlbertI18n.t("compose.reseau");
     Albert.lastError = { message: msg, retryAfter: null, timestamp: Date.now() };
     Albert.setBadgeState("error");
-    Albert.showToast("Erreur : " + msg);
+    Albert.showToast(AlbertI18n.t("compose.erreur", { message: msg }));
   });
 };

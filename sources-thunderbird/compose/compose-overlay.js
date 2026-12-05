@@ -44,7 +44,7 @@ Albert.createUnderlineSpan = function (correction, index) {
   span.dataset.correctionIndex = index;
   span.setAttribute("role", "button");
   span.setAttribute("tabindex", "0");
-  span.setAttribute("aria-label", correction.message || "Erreur détectée");
+  span.setAttribute("aria-label", correction.message || AlbertI18n.t("correction.erreurDetectee"));
   return span;
 };
 

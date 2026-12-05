@@ -34,11 +34,11 @@ Albert.showCorrectionPopup = function (correction, markEl) {
   const popup = document.createElement("div");
   popup.className = "albert-popup" + (theme ? " " + theme : "");
   popup.setAttribute("role", "dialog");
-  popup.setAttribute("aria-label", "Correction suggérée");
+  popup.setAttribute("aria-label", AlbertI18n.t("compose.suggeree"));
   popup.setAttribute("aria-modal", "true");
   const h2 = document.createElement("h2");
   h2.className = "albert-sr-only";
-  h2.textContent = "Correction suggérée";
+  h2.textContent = AlbertI18n.t("compose.suggeree");
   popup.appendChild(h2);
 
   /* --- Header (identique à Firefox) --- */
@@ -51,13 +51,13 @@ Albert.showCorrectionPopup = function (correction, markEl) {
   const typeLabel = document.createElement("span");
   typeLabel.className = "albert-popup-type";
   const typeNames = {
-    spelling: "Orthographe",
-    grammar: "Grammaire",
-    style: "Style",
+    spelling: AlbertI18n.t("compose.orthographe"),
+    grammar: AlbertI18n.t("compose.grammaire"),
+    style: AlbertI18n.t("compose.style"),
   };
   typeLabel.textContent = typeNames[correction.type]
     || correction.type
-    || "Orthographe";
+    || AlbertI18n.t("compose.orthographe");
   headerLeft.appendChild(typeLabel);
 
   header.appendChild(headerLeft);
@@ -68,7 +68,7 @@ Albert.showCorrectionPopup = function (correction, markEl) {
   const closeBtn = document.createElement("button");
   closeBtn.className = "albert-popup-close";
   closeBtn.textContent = "\u00D7";
-  closeBtn.setAttribute("aria-label", "Fermer");
+  closeBtn.setAttribute("aria-label", AlbertI18n.t("commun.fermer"));
   closeBtn.addEventListener("click", (e) => {
     e.stopPropagation();
     Albert.closeCorrectionPopup();
@@ -88,12 +88,12 @@ Albert.showCorrectionPopup = function (correction, markEl) {
 
   const msg = document.createElement("div");
   msg.className = "albert-popup-message";
-  msg.textContent = correction.message || "Erreur détectée";
+  msg.textContent = correction.message || AlbertI18n.t("correction.erreurDetectee");
   msgRow.appendChild(msg);
 
   const ignoreBtn = document.createElement("button");
   ignoreBtn.className = "albert-popup-ignore-rule";
-  ignoreBtn.title = "Ignorer partout";
+  ignoreBtn.title = AlbertI18n.t("compose.ignorerPartout");
   ignoreBtn.textContent = "\u2298";
   ignoreBtn.addEventListener("click", async (e) => {
     e.stopPropagation();
@@ -113,7 +113,8 @@ Albert.showCorrectionPopup = function (correction, markEl) {
   if (correction.suggestions && correction.suggestions.length) {
     const extract = document.createElement("div");
     extract.className = "albert-popup-extract";
-    extract.textContent = "Essayez \u00AB " + correction.suggestions[0] + " \u00BB";
+    extract.textContent = AlbertI18n.t("correction.essayez",
+      { mot: correction.suggestions[0] });
     body.appendChild(extract);
   }
 
@@ -135,7 +136,7 @@ Albert.showCorrectionPopup = function (correction, markEl) {
 
     const dismiss = document.createElement("button");
     dismiss.className = "albert-popup-dismiss";
-    dismiss.textContent = "Ignorer";
+    dismiss.textContent = AlbertI18n.t("correction.ignorer");
     dismiss.addEventListener("click", () => Albert.closeCorrectionPopup());
     sugDiv.appendChild(dismiss);
 
@@ -151,7 +152,7 @@ Albert.showCorrectionPopup = function (correction, markEl) {
 
     const prevBtn = document.createElement("button");
     prevBtn.className = "albert-popup-nav albert-popup-nav-prev";
-    prevBtn.textContent = "\u2190 Précédent";
+    prevBtn.textContent = AlbertI18n.t("correction.precedent");
     prevBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       Albert.navigateError(-1);
@@ -160,7 +161,7 @@ Albert.showCorrectionPopup = function (correction, markEl) {
 
     const nextBtn = document.createElement("button");
     nextBtn.className = "albert-popup-nav albert-popup-nav-next";
-    nextBtn.textContent = "Suivant \u2192";
+    nextBtn.textContent = AlbertI18n.t("correction.suivant");
     nextBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       Albert.navigateError(1);

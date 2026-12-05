@@ -32,7 +32,7 @@ Albert.createBadge = function () {
   const badge = document.createElement("div");
   badge.className = "albert-badge albert-has-errors";
   badge.setAttribute("role", "button");
-  badge.setAttribute("aria-label", "Albert Correcteur : cliquez pour vérifier");
+  badge.setAttribute("aria-label", AlbertI18n.t("badge.cliquer"));
   badge.setAttribute("tabindex", "0");
   badge.title = "Albert Correcteur";
   /* Le badge est désormais hors du corps du message, donc hors de portée
