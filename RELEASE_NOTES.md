@@ -5,5 +5,5 @@ Dans la popup de traduction, on ne pouvait plus choisir une langue à la souris 
 ### Téléchargements
 
 - Firefox : extension signée par Mozilla (.xpi)
-- Thunderbird : extension (.xpi)
+- Thunderbird : extension non signée (-non-signe.xpi)
 - Chromium : [Chrome Web Store](https://chromewebstore.google.com/detail/albert-correcteur/fgmcgbjfopmllhhbfimobcnkgobdpbfa), ou archive (.zip) à charger en mode développeur

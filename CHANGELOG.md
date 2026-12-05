@@ -5,6 +5,15 @@ Toutes les modifications notables de ce projet sont consignées dans ce fichier.
 Le format s'inspire de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/)
 et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
+## [Non publié]
+
+### Modifié
+- Les .xpi non signés, dont celui de Thunderbird, portent "-non-signe"
+  dans leur nom.
+
+### Corrigé
+- La publication s'arrête si le .xpi Firefox n'est pas signé.
+
 ## [0.9.15] - 2026-12-05
 
 ### Corrigé

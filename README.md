@@ -69,7 +69,7 @@ Le `.xpi` est signé automatiquement par Mozilla (canal unlisted) lors du pipeli
 
 ### <img src="images/thunderbird.png" width="18" alt="Thunderbird"> Thunderbird
 
-1. Télécharger le `.xpi` Thunderbird depuis les [Releases GitHub](https://github.com/obook/albert-correcteur/releases)
+1. Télécharger `albert-correcteur-thunderbird-non-signe.xpi` depuis les [Releases GitHub](https://github.com/obook/albert-correcteur/releases)
 2. Dans Thunderbird : Menu > Modules complémentaires > roue dentée > "Installer un module depuis un fichier..."
 3. Sélectionner le fichier `.xpi`
 

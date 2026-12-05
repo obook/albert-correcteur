@@ -48,17 +48,17 @@ build-firefox:
     - apk add --no-cache bash zip
   script:
     - VERSION="${CI_COMMIT_TAG#v}"
-    - XPI_NAME="albert-correcteur-firefox_${VERSION}.xpi"
+    - XPI_NAME="albert-correcteur-firefox-non-signe_${VERSION}.xpi"
     # Même script de construction qu'en local, puis renommage avec la version :
     # c'est ce nom que référencent les artefacts, la release et updates.json.
     - ./build.sh firefox
-    - mv firefox-release/albert-correcteur-firefox.xpi "${XPI_NAME}"
+    - mv firefox-release/albert-correcteur-firefox-non-signe.xpi "${XPI_NAME}"
     - echo "XPI_NAME=${XPI_NAME}" > build.env
     - echo "VERSION=${VERSION}" >> build.env
     - echo "Extension Firefox packagée -> ${XPI_NAME}"
   artifacts:
     paths:
-      - "albert-correcteur-firefox_*.xpi"
+      - "albert-correcteur-firefox-non-signe_*.xpi"
     reports:
       dotenv: build.env
     expire_in: never
@@ -74,14 +74,14 @@ build-thunderbird:
     - apk add --no-cache bash zip
   script:
     - VERSION="${CI_COMMIT_TAG#v}"
-    - TB_XPI_NAME="albert-correcteur-thunderbird_${VERSION}.xpi"
+    - TB_XPI_NAME="albert-correcteur-thunderbird-non-signe_${VERSION}.xpi"
     - ./build.sh thunderbird
-    - mv thunderbird-release/albert-correcteur-thunderbird.xpi "${TB_XPI_NAME}"
+    - mv thunderbird-release/albert-correcteur-thunderbird-non-signe.xpi "${TB_XPI_NAME}"
     - echo "TB_XPI_NAME=${TB_XPI_NAME}" > build-thunderbird.env
     - echo "Extension Thunderbird packagée -> ${TB_XPI_NAME}"
   artifacts:
     paths:
-      - "albert-correcteur-thunderbird_*.xpi"
+      - "albert-correcteur-thunderbird-non-signe_*.xpi"
     reports:
       dotenv: build-thunderbird.env
     expire_in: never
@@ -134,7 +134,7 @@ sign:
     # web-ext veut un dossier : on décompresse le .xpi produit par build-firefox
     # plutôt que de réassembler les sources, pour signer exactement ce paquet.
     - mkdir -p .build-firefox
-    - unzip -q "${XPI_NAME}" -d .build-firefox
+    - unzip -q "albert-correcteur-firefox-non-signe_${VERSION}.xpi" -d .build-firefox
     - web-ext sign --source-dir=.build-firefox/ --channel=unlisted --api-key="${WEB_EXT_API_KEY}" --api-secret="${WEB_EXT_API_SECRET}" || true
     - rm -rf .build-firefox
     - SIGNED_XPI=$(ls web-ext-artifacts/*.xpi 2>/dev/null || true)
@@ -165,11 +165,12 @@ sign:
           | jq -r --arg v "$VERSION" '.results[] | select(.version == $v) | .file.url // empty')
         if [ -n "$DOWNLOAD_URL" ]; then
           curl -sfL -o "${XPI_NAME}" -H "Authorization: JWT ${JWT}" "${DOWNLOAD_URL}"
-          echo "Extension signée récupérée depuis AMO → ${XPI_NAME}"
+          echo "Extension récupérée depuis AMO → ${XPI_NAME}"
         else
           echo "ERREUR: impossible de récupérer le .xpi signé depuis AMO" && exit 1
         fi
       fi
+    - unzip -Z1 "${XPI_NAME}" | grep -qx 'META-INF/mozilla.rsa'
     - echo "XPI_NAME=${XPI_NAME}" > build.env
     - echo "VERSION=${VERSION}" >> build.env
   artifacts:
@@ -225,8 +226,8 @@ release:
         - name: "${XPI_NAME}"
           url: "${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/${XPI_NAME}?job=sign"
           link_type: package
-        - name: "albert-correcteur-thunderbird_${VERSION}.xpi"
-          url: "${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/albert-correcteur-thunderbird_${VERSION}.xpi?job=build-thunderbird"
+        - name: "albert-correcteur-thunderbird-non-signe_${VERSION}.xpi"
+          url: "${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/albert-correcteur-thunderbird-non-signe_${VERSION}.xpi?job=build-thunderbird"
           link_type: package
         - name: "albert-correcteur-chromium_${VERSION}.zip"
           url: "${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/albert-correcteur-chromium_${VERSION}.zip?job=build-chromium"
@@ -252,7 +253,7 @@ update-manifest:
   script:
     - VERSION="${CI_COMMIT_TAG#v}"
     - FIREFOX_XPI="albert-correcteur-firefox_${VERSION}.xpi"
-    - TB_XPI="albert-correcteur-thunderbird_${VERSION}.xpi"
+    - TB_XPI="albert-correcteur-thunderbird-non-signe_${VERSION}.xpi"
     - FIREFOX_XPI_URL="${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/${FIREFOX_XPI}?job=sign"
     - TB_XPI_URL="${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/${TB_XPI}?job=build-thunderbird"
     - FIREFOX_HASH="sha256:$(sha256sum "${FIREFOX_XPI}" | awk '{print $1}')"

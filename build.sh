@@ -2,8 +2,8 @@
 # Construit le paquet d'extension pour une cible donnée.
 #
 # Cibles :
-#   firefox      -> firefox-release/albert-correcteur-firefox.xpi
-#   thunderbird  -> thunderbird-release/albert-correcteur-thunderbird.xpi
+#   firefox      -> firefox-release/albert-correcteur-firefox-non-signe.xpi
+#   thunderbird  -> thunderbird-release/albert-correcteur-thunderbird-non-signe.xpi
 #   chromium        -> chromium-release/albert-correcteur-chromium.zip
 #                   + chromium-release/albert-correcteur-chromium/ (dossier à charger)
 #   tout         -> les trois (valeur par défaut si aucun argument)
@@ -33,13 +33,13 @@ construire() {
             sources="sources-commun sources-firefox"
             out_dir="firefox-release"
             build_dir=".build-firefox"
-            out="$out_dir/albert-correcteur-firefox.xpi"
+            out="$out_dir/albert-correcteur-firefox-non-signe.xpi"
             ;;
         thunderbird)
             sources="sources-commun sources-thunderbird"
             out_dir="thunderbird-release"
             build_dir=".build-thunderbird"
-            out="$out_dir/albert-correcteur-thunderbird.xpi"
+            out="$out_dir/albert-correcteur-thunderbird-non-signe.xpi"
             ;;
         chromium)
             # sources-firefox apporte la logique content/UI, agnostique du
@@ -83,7 +83,7 @@ construire() {
             echo "Pour installer dans Firefox :"
             echo "  1. Ouvrir about:addons"
             echo "  2. Roue dentée -> Installer un module depuis un fichier..."
-            echo "  3. Sélectionner albert-correcteur-firefox.xpi"
+            echo "  3. Sélectionner albert-correcteur-firefox-non-signe.xpi"
             ;;
         thunderbird)
             echo "Extension packagée : $out"
@@ -91,7 +91,7 @@ construire() {
             echo "Pour installer dans Thunderbird :"
             echo "  1. Ouvrir le gestionnaire de modules (Menu > Modules complémentaires)"
             echo "  2. Roue dentée -> Installer un module depuis un fichier..."
-            echo "  3. Sélectionner albert-correcteur-thunderbird.xpi"
+            echo "  3. Sélectionner albert-correcteur-thunderbird-non-signe.xpi"
             ;;
         chromium)
             echo "Extension assemblée (dossier) : $build_dir"

@@ -48,8 +48,8 @@ jobs:
           ./build.sh firefox
           ./build.sh thunderbird
           ./build.sh chromium
-          mv firefox-release/albert-correcteur-firefox.xpi "albert-correcteur-firefox_${VERSION}.xpi"
-          mv thunderbird-release/albert-correcteur-thunderbird.xpi "albert-correcteur-thunderbird_${VERSION}.xpi"
+          mv firefox-release/albert-correcteur-firefox-non-signe.xpi "albert-correcteur-firefox-non-signe_${VERSION}.xpi"
+          mv thunderbird-release/albert-correcteur-thunderbird-non-signe.xpi "albert-correcteur-thunderbird-non-signe_${VERSION}.xpi"
           mv chromium-release/albert-correcteur-chromium.zip "albert-correcteur-chromium_${VERSION}.zip"
 
       # Si la version existe déjà sur AMO (erreur 409), le .xpi signé est
@@ -60,7 +60,7 @@ jobs:
           XPI_NAME="albert-correcteur-firefox_${VERSION}.xpi"
           ADDON_ID="albert-correcteur@ac-bordeaux.fr"
           mkdir -p .build-firefox
-          unzip -q "${XPI_NAME}" -d .build-firefox
+          unzip -q "albert-correcteur-firefox-non-signe_${VERSION}.xpi" -d .build-firefox
           npx --yes web-ext@7.11.0 sign --source-dir=.build-firefox/ --channel=unlisted \
             --api-key="${WEB_EXT_API_KEY}" --api-secret="${WEB_EXT_API_SECRET}" || true
           rm -rf .build-firefox
@@ -90,32 +90,35 @@ jobs:
               | jq -r --arg v "$VERSION" '.results[] | select(.version == $v) | .file.url // empty')
             if [ -n "$DOWNLOAD_URL" ]; then
               curl -sfL -o "${XPI_NAME}" -H "Authorization: JWT ${JWT}" "${DOWNLOAD_URL}"
-              echo "Extension signée récupérée depuis AMO -> ${XPI_NAME}"
+              echo "Extension récupérée depuis AMO -> ${XPI_NAME}"
             else
               echo "ERREUR: impossible de récupérer le .xpi signé depuis AMO"
               exit 1
             fi
           fi
+          # AMO sert le fichier non signé tant que l'examen est en cours.
+          unzip -Z1 "${XPI_NAME}" | grep -qx 'META-INF/mozilla.rsa' \
+            || { echo "ERREUR: ${XPI_NAME} n'est pas signé"; exit 1; }
 
       - name: Release GitHub
         run: |
           VERSION="${TAG#v}"
           sha256sum "albert-correcteur-firefox_${VERSION}.xpi" \
-            "albert-correcteur-thunderbird_${VERSION}.xpi" \
+            "albert-correcteur-thunderbird-non-signe_${VERSION}.xpi" \
             "albert-correcteur-chromium_${VERSION}.zip" > SHA256SUMS
           # Copies sans numéro de version : le site les lie par
           # releases/latest/download/<nom>, stable d'une version à l'autre.
           cp "albert-correcteur-firefox_${VERSION}.xpi" albert-correcteur-firefox.xpi
-          cp "albert-correcteur-thunderbird_${VERSION}.xpi" albert-correcteur-thunderbird.xpi
+          cp "albert-correcteur-thunderbird-non-signe_${VERSION}.xpi" albert-correcteur-thunderbird-non-signe.xpi
           gh release delete "${TAG}" --yes || true
           gh release create "${TAG}" \
             --title "Albert Correcteur ${TAG}" \
             --notes-file RELEASE_NOTES.md \
             "albert-correcteur-firefox_${VERSION}.xpi" \
-            "albert-correcteur-thunderbird_${VERSION}.xpi" \
+            "albert-correcteur-thunderbird-non-signe_${VERSION}.xpi" \
             "albert-correcteur-chromium_${VERSION}.zip" \
             albert-correcteur-firefox.xpi \
-            albert-correcteur-thunderbird.xpi \
+            albert-correcteur-thunderbird-non-signe.xpi \
             SHA256SUMS
 
       - name: Mise à jour de updates.json
@@ -123,7 +126,7 @@ jobs:
           VERSION="${TAG#v}"
           BASE="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}"
           FF="albert-correcteur-firefox_${VERSION}.xpi"
-          TB="albert-correcteur-thunderbird_${VERSION}.xpi"
+          TB="albert-correcteur-thunderbird-non-signe_${VERSION}.xpi"
           FF_HASH="sha256:$(sha256sum "${FF}" | awk '{print $1}')"
           TB_HASH="sha256:$(sha256sum "${TB}" | awk '{print $1}')"
           git fetch origin main
