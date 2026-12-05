@@ -63,7 +63,7 @@
 2. Dans Firefox : `about:addons` → roue dentée → "Installer un module depuis un fichier"
 3. Sélectionner le fichier `.xpi`
 
-Le `.xpi` est signé automatiquement par Mozilla (canal unlisted) lors du pipeline CI/CD, ce qui permet l'installation sur Firefox standard sans manipulation.
+Le `.xpi` est signé automatiquement par Mozilla (canal unlisted) lors du pipeline CI/CD, ce qui permet l'installation sur Firefox standard sans manipulation. Si l'examen de Mozilla tarde, le workflow `signature` ajoute le fichier à la release dès qu'il est signé.
 
 **Configuration** : cliquer sur l'icône Albert dans la barre d'outils de Firefox.
 
