@@ -19,6 +19,7 @@
 
 ## Fonctionnalités
 
+- Interface en français, anglais, espagnol et allemand : elle suit la langue du navigateur ou le réglage "Langue de l'interface"
 - Vérification automatique adaptée au quota API (debounce calculé depuis le rpm du compte)
 - Vérification immédiate au collage de texte
 - Vérification du champ de saisie dès le focus

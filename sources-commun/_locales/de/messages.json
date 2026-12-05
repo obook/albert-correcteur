@@ -1,0 +1,8 @@
+{
+  "description": {
+    "message": "Experimentelle Erweiterung für Rechtschreibung, Grammatik und Übersetzung mit der Albert-API (DINUM)."
+  },
+  "descriptionThunderbird": {
+    "message": "Erweiterung für Rechtschreibung, Grammatik und Übersetzung in Thunderbird, mit der Albert-API (DINUM)."
+  }
+}

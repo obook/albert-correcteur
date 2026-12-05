@@ -23,6 +23,7 @@ node tests/test-detect-language.js
 | `test-prompt-templates.js` | 18 | Fichiers prompts (correction, reformulation, traduction), placeholders, substitution des langues |
 | `test-detect-language.js` | 16 | Détection de langue (FR/EN/ES/DE), repli sur le français, casse, ponctuation, mélanges |
 | `test-popup-langue.js` | 3 | Popup de traduction cliquée dans Firefox : choix de la langue, déplacement par le bandeau |
+| `test-i18n.js` | 16 | Interface en quatre langues : choix de la langue, dictionnaires complets, aucun texte en dur |
 | `test-pluriel.js` | 16 | Pluralisation française : règles en -eu, -au, -al et leurs exceptions |
 | `test-model-selection.js` | 15 | Identifiant préféré d'un modèle, libellé du sélecteur, présélection du modèle recommandé |
 | `test-debounce-rpm.js` | 13 | Calcul du debounce adaptatif depuis le rpm du compte |

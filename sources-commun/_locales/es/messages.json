@@ -1,0 +1,8 @@
+{
+  "description": {
+    "message": "Extensión experimental de corrección ortográfica y gramatical y de traducción, con la API Albert (DINUM)."
+  },
+  "descriptionThunderbird": {
+    "message": "Extensión de corrección ortográfica, gramatical y de traducción para Thunderbird, con la API Albert (DINUM)."
+  }
+}

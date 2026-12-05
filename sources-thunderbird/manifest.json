@@ -2,7 +2,8 @@
   "manifest_version": 2,
   "name": "Albert Correcteur",
   "version": "0.9.15",
-  "description": "Extension de correction orthographique, grammaticale et de traduction pour Thunderbird, propulsée par l'API Albert (DINUM).",
+  "default_locale": "fr",
+  "description": "__MSG_descriptionThunderbird__",
   "author": "Olivier Booklage",
   "homepage_url": "https://github.com/obook/albert-correcteur",
   "browser_specific_settings": {
