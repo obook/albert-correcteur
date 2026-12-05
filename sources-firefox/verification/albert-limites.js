@@ -81,6 +81,12 @@ Albert.updateDebounceFromRpm = function () {
 
 /* Vérifie si on peut envoyer une requête sans dépasser les limites.
    Retourne null si OK, ou un message d'erreur si limité. */
+/* Pause après une limite locale. Le marqueur "(rpd)" figure dans le
+   message quelle que soit la langue ; un mot traduit ne convenait pas. */
+Albert.dureePauseLimite = function (message) {
+  return message.includes("(rpd)") ? 3600000 : 60000;
+};
+
 Albert.checkRateLimit = function () {
   const limits = Albert.limits;
   if (!limits) return null;

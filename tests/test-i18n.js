@@ -282,7 +282,7 @@ async function main() {
     const bloc = html.match(/<select id="langue-interface">([\s\S]*?)<\/select>/);
     assert.ok(bloc, "sélecteur absent");
     assert.deepStrictEqual(
-      [...bloc[1].matchAll(/value="(\w+)">([^<]+)</g)].map((m) => m.slice(1)),
+      [...bloc[1].matchAll(/value="(\w+)"[^>]*>([^<]+)</g)].map((m) => m.slice(1)),
       [["auto", "Auto"], ["fr", "Français"], ["en", "English"],
         ["es", "Español"], ["de", "Deutsch"]]);
     assert.ok(lire("sources-commun/popup-configuration/popup-settings.js")
@@ -318,7 +318,7 @@ async function main() {
     const permis = new Set(["Albert", "Albert Correcteur", "Albert : ",
       "Albert Correcteur : "]);
     const emplois = [
-      /(?:\.(?:textContent|title|alt)\s*=(?!=)|setAttribute\(\s*"(?:aria-label|title)",|showToast\(|annoncer\(|announce\(|titreBadge\(|\blabel:|\berror:|\bmessage:|\bconst msg\s*=)([^;]*)/g,
+      /(?:\.(?:textContent|title|alt)\s*=(?!=)|setAttribute\(\s*"(?:aria-label|title)",|showToast\(|annoncer\(|announce\(|titreBadge\(|markBadgeApiError\([^,]*,|\blabel:|\berror:|\bmessage:|\bconst msg\s*=)([^;]*)/g,
       /\breturn\s+((?:"[A-ZÉ][^"]* [^"]*"|`(?:[A-ZÉ]| \()[^`]*`))/g,
     ];
     const dossiers = ["sources-commun/popup-contenu",
@@ -357,6 +357,27 @@ async function main() {
       [{ offset: 0, length: 2 }], [{ offset: 5, length: 2 }]));
     assert.deepStrictEqual(resultat.map((c) => Boolean(c.local)),
       [false, true]);
+  });
+
+  await test("Quota du jour : pause d'une heure dans les quatre langues", () => {
+    const { i18n } = charger();
+    const contexte = vm.createContext({
+      Albert: { RollingWindow: class {} },
+      browser: {
+        runtime: { sendMessage: async () => ({}) },
+        storage: { local: { get: async () => ({}) },
+          onChanged: { addListener() {} } },
+      },
+    });
+    vm.runInContext(lire("sources-firefox/verification/albert-limites.js"),
+      contexte);
+    for (const l of LANGUES) {
+      i18n.langue = l;
+      const pause = (cle) => contexte.Albert.dureePauseLimite(
+        i18n.t(cle, { max: 10, secondes: 5 }));
+      assert.strictEqual(pause("limites.rpdAtteinte"), 3600000, l);
+      assert.strictEqual(pause("limites.rpmAtteinte"), 60000, l);
+    }
   });
 
   console.log(`\n${reussis} test(s) réussi(s), ${echoues} échec(s)\n`);

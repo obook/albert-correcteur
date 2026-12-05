@@ -92,7 +92,7 @@ Object.assign(globalThis.AlbertI18n.textes.de, {
   "quota.rpd": "Anfragen/Tag (rpd)",
   "quota.tpm": "Tokens/Minute (tpm)",
   "quota.tpd": "Tokens/Tag (tpd)",
-  "quota.journalier": "Tageskontingent",
+  "quota.journalier": "Tageslimit",
   "quota.epuise": "Kontingent aufgebraucht: {quota}. Zurückgesetzt um Mitternacht UTC (≈ {heure} Ortszeit).",
   "quota.limite": "Limit überschritten: {type}. Pause von {secondes}s.",
   "quota.debit": "Ratenlimit überschritten. Pause von {secondes}s.",

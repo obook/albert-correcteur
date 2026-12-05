@@ -48,7 +48,7 @@ Object.assign(globalThis.AlbertI18n.textes.es, {
   "reglages.themeEnregistre": "Tema guardado.",
   "reglages.langueEnregistree": "Idioma guardado.",
   "reglages.retirer": "Quitar del diccionario",
-  "reglages.retire": "\"{mot}\" eliminada del diccionario.",
+  "reglages.retire": "\"{mot}\" eliminado del diccionario.",
   "modele.large": "Complejo (120B), lento, unos 30 s",
   "modele.medium": "Intermedio (24B), unos 6 s",
   "modele.small": "Sencillo (8B), rápido, unos 2 s",

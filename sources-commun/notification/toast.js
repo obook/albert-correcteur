@@ -52,6 +52,7 @@ Albert.showToast = function (message, durationMs) {
 
   const toast = document.createElement("div");
   toast.className = "albert-toast";
+  toast.lang = AlbertI18n.langue;
   /* role="alert" fait annoncer le message par les lecteurs d'écran. */
   toast.setAttribute("role", "alert");
 
@@ -66,7 +67,6 @@ Albert.showToast = function (message, durationMs) {
   const texte = document.createElement("span");
   texte.className = "albert-toast-message";
   texte.textContent = message;
-  texte.lang = AlbertI18n.langue;
   toast.appendChild(texte);
 
   const boutonFermer = document.createElement("button");

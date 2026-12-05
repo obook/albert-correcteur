@@ -126,7 +126,7 @@ Albert._triggerCheckInterne = async function (el, state, text) {
     console.warn("[Albert]", limitMsg);
     Albert.showRateLimitWarning(el, limitMsg);
     Albert.rateLimited = true;
-    const delay = limitMsg.includes("jour") ? 3600000 : 60000;
+    const delay = Albert.dureePauseLimite(limitMsg);
     setTimeout(() => { Albert.rateLimited = false; }, delay);
     return;
   }
@@ -238,7 +238,8 @@ Albert._triggerCheckInterne = async function (el, state, text) {
   } catch (err) {
     if (err.name !== "AbortError") {
       console.error("[Albert]", err);
-      Albert.markBadgeApiError(el, err.message || "Erreur interne");
+      Albert.markBadgeApiError(el,
+        err.message || AlbertI18n.t("toast.erreurInterne"));
       Albert.showToast(AlbertI18n.t("toast.albert", {
         message: err.message || AlbertI18n.t("toast.erreurInterne"),
       }), 15000);

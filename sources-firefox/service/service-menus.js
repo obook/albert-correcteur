@@ -32,7 +32,9 @@ function titresDesMenus() {
 
 function renommerMenus() {
   for (const [id, title] of titresDesMenus()) {
-    browser.contextMenus.update(id, { title })
+    /* Avant Chrome 123, update ne renvoie pas de promesse. */
+    Promise.resolve()
+      .then(() => browser.contextMenus.update(id, { title }))
       .catch((err) => AlbertLog.warn("Menu non renommé :", err && err.message));
   }
 }
