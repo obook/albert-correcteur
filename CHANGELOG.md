@@ -9,7 +9,7 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
 ### Ajouté
 - L'interface existe en français, anglais, espagnol et allemand. Elle suit
-  la langue du navigateur, ou le réglage "Langue de l'interface".
+  la langue du navigateur, avec le français par défaut.
 
 ### Modifié
 - Le modèle recommandé et présélectionné est openweight-medium, plus

@@ -39,7 +39,6 @@ Object.assign(globalThis.AlbertI18n.textes.es, {
   "reglages.theme": "Tema de la ventana de corrección",
   "reglages.sombre": "Oscuro",
   "reglages.clair": "Claro",
-  "reglages.langueInterface": "Idioma de la interfaz",
   "reglages.langueCorrection": "Idioma de corrección predeterminado",
   "reglages.langueCorrectionAide": "En modo automático, el idioma se deduce del texto. Puede cambiarlo en cada caso desde la ventana de corrección.",
   "reglages.dictionnaire": "Diccionario personal",

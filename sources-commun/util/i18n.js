@@ -2,12 +2,12 @@
  * i18n.js - Textes de l'interface en français, anglais, espagnol et
  * allemand.
  *
- * browser.i18n ne sait suivre que la langue du navigateur : le réglage
- * "Langue de l'interface" impose nos propres dictionnaires
- * (util/i18n/<code>.js), chargés tous les quatre pour que la lecture
- * d'un texte reste synchrone. Seul le choix enregistré se lit de façon
- * asynchrone : le code qui produit du texte au démarrage attend
- * AlbertI18n.pret.
+ * La langue suit celle du navigateur. La clé de stockage langueInterface,
+ * sans réglage visible, en force une autre pour les essais : d'où nos
+ * propres dictionnaires (util/i18n/<code>.js), browser.i18n ne sachant
+ * suivre que le navigateur. Les quatre sont chargés pour que la lecture
+ * d'un texte reste synchrone. Seule la clé se lit de façon asynchrone : le
+ * code qui produit du texte au démarrage attend AlbertI18n.pret.
  *
  * Chargé en premier dans le script de fond, les scripts de contenu, de
  * composition et d'affichage et les pages ; un second chargement ne

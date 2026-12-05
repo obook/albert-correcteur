@@ -39,7 +39,6 @@ Object.assign(globalThis.AlbertI18n.textes.en, {
   "reglages.theme": "Correction popup theme",
   "reglages.sombre": "Dark",
   "reglages.clair": "Light",
-  "reglages.langueInterface": "Interface language",
   "reglages.langueCorrection": "Default correction language",
   "reglages.langueCorrectionAide": "In automatic mode, the language is guessed from the text. You can change it case by case in the correction popup.",
   "reglages.dictionnaire": "Personal dictionary",

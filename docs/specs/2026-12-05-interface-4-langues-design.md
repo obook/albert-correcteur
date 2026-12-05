@@ -8,8 +8,8 @@ L'interface de l'extension n'existe qu'en français. Elle doit exister dans
 les quatre langues que l'extension corrige et traduit déjà, sur Firefox,
 Thunderbird et Chromium.
 
-Par défaut elle suit la langue des menus du navigateur. Un réglage permet
-d'en choisir une autre.
+Elle suit la langue des menus du navigateur. Aucun réglage visible : une
+clé de stockage permet d'en forcer une autre pour les essais.
 
 ## Périmètre
 
@@ -54,24 +54,21 @@ Hors du chantier, inchangé, à traiter plus tard :
 ## Approches
 
 1. `browser.i18n` seul. Standard et léger, mais il suit la langue du
-   navigateur sans possibilité de choix. Écartée : le réglage est demandé.
+   navigateur sans possibilité de choix. Écartée : impossible d'y forcer une langue.
 2. Fichiers de textes propres à l'extension, avec une petite fonction de
-   lecture. **Retenue** : permet le réglage, sans dépendance.
+   lecture. **Retenue** : permet de forcer une langue, sans dépendance.
 3. Charger à la main les `messages.json` de `_locales` par `fetch`. Il
    faudrait les déclarer accessibles aux pages web et attendre leur
    chargement dans chaque contexte. Écartée.
 
 ## Conception
 
-### Réglage
+### Choix de la langue
 
-Dans `popup-settings.html`, un sélecteur "Langue de l'interface" : Auto,
-Français, English, Español, Deutsch. Les noms de langue restent écrits
-dans leur propre langue. Clé de stockage : `langueInterface`, valeurs
-`auto` (défaut), `fr`, `en`, `es`, `de`.
-
-Il est distinct du réglage "Langue de correction par défaut", qui ne
-change pas.
+Pas de sélecteur : il a été essayé puis retiré, les utilisateurs ayant un
+navigateur dans leur langue. La clé `langueInterface` (`auto` par défaut,
+`fr`, `en`, `es`, `de`) reste lue et suivie, pour essayer les quatre langues
+depuis la console de l'extension sans changer celle de Firefox.
 
 ### Langue effective
 
@@ -110,7 +107,7 @@ Chaque contexte écoute `storage.onChanged` :
   `menus.update` sous Thunderbird) ;
 - les pages déjà ouvertes n'ont pas à être rechargées : la prochaine popup
   ou annonce utilise la nouvelle langue ;
-- la page des paramètres se réaffiche aussitôt.
+- les pages de réglages ouvertes prennent la langue à la réouverture.
 
 ### Pages HTML
 

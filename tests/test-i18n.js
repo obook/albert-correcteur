@@ -247,10 +247,9 @@ async function main() {
   });
 
   await test("Pages de réglages : aucun texte hors dictionnaire", () => {
-    /* Noms propres, symboles et noms de langue du réglage d'interface. */
-    const permis = new Set(["Albert Correcteur", "Albert", "sk-...", "Auto",
-      "Français", "English", "Español", "Deutsch", "github.com", "↻", "←",
-      "·", "https://albert.api.etalab.gouv.fr"]);
+    /* Noms propres et symboles. */
+    const permis = new Set(["Albert Correcteur", "Albert", "sk-...",
+      "github.com", "↻", "←", "·", "https://albert.api.etalab.gouv.fr"]);
     const restes = [];
     for (const page of ["popup.html", "popup-settings.html"]) {
       const html = lire("sources-commun/popup-configuration/" + page)
@@ -259,9 +258,7 @@ async function main() {
       for (const m of html.matchAll(/<[a-z][a-z0-9]*([^>]*)>([^<]*)/gi)) {
         const [, attributs, brut] = m;
         const texte = brut.replace(/\s+/g, " ").trim();
-        const interface_ = /^\s*value="(auto|fr|en|es|de)"/.test(attributs)
-          && permis.has(texte);
-        if (texte && !attributs.includes("data-i18n=") && !interface_
+        if (texte && !attributs.includes("data-i18n=")
           && !permis.has(texte)) {
           restes.push(page + " : " + texte);
         }
@@ -277,16 +274,11 @@ async function main() {
     assert.deepStrictEqual(restes, []);
   });
 
-  await test("Réglage de la langue de l'interface", () => {
-    const html = lire("sources-commun/popup-configuration/popup-settings.html");
-    const bloc = html.match(/<select id="langue-interface">([\s\S]*?)<\/select>/);
-    assert.ok(bloc, "sélecteur absent");
-    assert.deepStrictEqual(
-      [...bloc[1].matchAll(/value="(\w+)"[^>]*>([^<]+)</g)].map((m) => m.slice(1)),
-      [["auto", "Auto"], ["fr", "Français"], ["en", "English"],
-        ["es", "Español"], ["de", "Deutsch"]]);
-    assert.ok(lire("sources-commun/popup-configuration/popup-settings.js")
-      .includes("langueInterface"));
+  await test("Pas de sélecteur : la clé ne sert qu'aux essais", () => {
+    const page = lire("sources-commun/popup-configuration/popup-settings.html")
+      + lire("sources-commun/popup-configuration/popup-settings.js");
+    assert.ok(!/langue-interface|langueInterface/.test(page));
+    assert.ok(lire("sources-commun/util/i18n.js").includes("langueInterface"));
   });
 
   await test("Le script de fond attend la langue avant de répondre", async () => {

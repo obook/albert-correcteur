@@ -7,6 +7,8 @@ réglage "Langue de l'interface".
 langue, chargés partout. Seul le choix enregistré se lit de façon
 asynchrone. La description de l'extension passe par `_locales`.
 
+**Depuis :** le sélecteur de la tâche 2 a été retiré, la clé reste.
+
 **Conception :** `docs/specs/2026-12-05-interface-4-langues-design.md`
 
 ## Contraintes

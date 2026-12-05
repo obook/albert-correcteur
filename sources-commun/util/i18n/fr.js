@@ -39,7 +39,6 @@ Object.assign(globalThis.AlbertI18n.textes.fr, {
   "reglages.theme": "Thème de la popup de correction",
   "reglages.sombre": "Sombre",
   "reglages.clair": "Clair",
-  "reglages.langueInterface": "Langue de l'interface",
   "reglages.langueCorrection": "Langue de correction par défaut",
   "reglages.langueCorrectionAide": "En automatique, la langue est devinée sur le texte. Modifiable au cas par cas depuis la popup de correction.",
   "reglages.dictionnaire": "Dictionnaire personnel",

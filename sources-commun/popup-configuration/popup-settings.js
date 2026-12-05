@@ -1,5 +1,5 @@
 /*
- * popup-settings.js - Page des paramètres (thème, langues, dictionnaire personnel).
+ * popup-settings.js - Page des paramètres (thème, langue, dictionnaire personnel).
  *
  * Cette page est accessible depuis le lien "Paramètres" de la popup
  * de configuration principale (popup.html). Elle permet :
@@ -52,20 +52,6 @@ browser.storage.local.get("langue").then((result) => {
 langueSelect.addEventListener("change", async () => {
   await browser.storage.local.set({ langue: langueSelect.value });
   showStatus(AlbertI18n.t("reglages.langueEnregistree"));
-});
-
-/* --- Langue de l'interface --- */
-
-const langueInterface = document.getElementById("langue-interface");
-
-browser.storage.local.get("langueInterface").then((result) => {
-  langueInterface.value = result.langueInterface || "auto";
-});
-
-langueInterface.addEventListener("change", async () => {
-  await browser.storage.local.set({ langueInterface: langueInterface.value });
-  /* La page se réaffiche dans la langue choisie. */
-  window.location.reload();
 });
 
 /* --- Dictionnaire personnel --- */

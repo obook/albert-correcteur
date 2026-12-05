@@ -39,7 +39,6 @@ Object.assign(globalThis.AlbertI18n.textes.de, {
   "reglages.theme": "Design des Korrekturfensters",
   "reglages.sombre": "Dunkel",
   "reglages.clair": "Hell",
-  "reglages.langueInterface": "Sprache der Oberfläche",
   "reglages.langueCorrection": "Standardsprache der Korrektur",
   "reglages.langueCorrectionAide": "Im automatischen Modus wird die Sprache aus dem Text erkannt. Im Korrekturfenster lässt sie sich im Einzelfall ändern.",
   "reglages.dictionnaire": "Persönliches Wörterbuch",

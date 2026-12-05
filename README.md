@@ -19,7 +19,7 @@
 
 ## Fonctionnalités
 
-- Interface en français, anglais, espagnol et allemand : elle suit la langue du navigateur ou le réglage "Langue de l'interface"
+- Interface en français, anglais, espagnol et allemand : elle suit la langue du navigateur (français pour toute autre langue)
 - Vérification automatique adaptée au quota API (debounce calculé depuis le rpm du compte)
 - Vérification immédiate au collage de texte
 - Vérification du champ de saisie dès le focus
@@ -124,6 +124,16 @@ Le fichier `.xpi` distribué est signé par Mozilla, mais pendant le développem
 - Ouvrir `about:debugging#/runtime/this-firefox`
 - Cliquer sur "Charger un module complémentaire temporaire..."
 - Sélectionner le fichier `manifest.json` à la racine du répertoire source
+
+### Essayer une autre langue d'interface
+
+Sans changer la langue du navigateur : dans `about:debugging`, "Examiner" sur l'extension, puis dans la console :
+
+```js
+browser.storage.local.set({langueInterface: "de"})
+```
+
+Valeurs : `fr`, `en`, `es`, `de` et `auto` pour suivre de nouveau le navigateur.
 
 ### Tester l'extension sous Chromium
 
