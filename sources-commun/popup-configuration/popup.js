@@ -37,7 +37,9 @@ const apiBaseInput = document.getElementById("api-base");
 
 /* --- Charger la config existante --- */
 
-browser.storage.local.get(["apiKey", "apiBase", "model"]).then(async (result) => {
+AlbertI18n.pret.then(async () => {
+  AlbertI18n.appliquer(document);
+  const result = await browser.storage.local.get(["apiKey", "apiBase", "model"]);
   if (result.apiKey) apiKeyInput.value = result.apiKey;
   apiBaseInput.value = result.apiBase || DEFAULT_API_BASE;
 
@@ -79,12 +81,12 @@ form.addEventListener("submit", async (e) => {
   }
 
   if (!model) {
-    showStatus("Aucun modèle sélectionné.", "err");
+    showStatus(AlbertI18n.t("popup.aucunModele"), "err");
     return;
   }
 
   await browser.storage.local.set({ apiKey, model, apiBase });
-  showStatus("Configuration enregistrée.", "ok");
+  showStatus(AlbertI18n.t("popup.enregistre"), "ok");
   fetchAndShowLimits();
 });
 

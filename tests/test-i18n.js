@@ -246,6 +246,49 @@ async function main() {
     }
   });
 
+  await test("Pages de réglages : aucun texte hors dictionnaire", () => {
+    /* Noms propres, symboles et noms de langue du réglage d'interface. */
+    const permis = new Set(["Albert Correcteur", "Albert", "sk-...", "Auto",
+      "Français", "English", "Español", "Deutsch", "github.com", "↻", "←",
+      "·", "https://albert.api.etalab.gouv.fr"]);
+    const restes = [];
+    for (const page of ["popup.html", "popup-settings.html"]) {
+      const html = lire("sources-commun/popup-configuration/" + page)
+        .replace(/<!--[\s\S]*?-->/g, "").replace(/<head>[\s\S]*<\/head>/, "")
+        .replace(/<script[\s\S]*?<\/script>/g, "");
+      for (const m of html.matchAll(/<[a-z][a-z0-9]*([^>]*)>([^<]*)/gi)) {
+        const [, attributs, brut] = m;
+        const texte = brut.replace(/\s+/g, " ").trim();
+        const interface_ = /^\s*value="(auto|fr|en|es|de)"/.test(attributs)
+          && permis.has(texte);
+        if (texte && !attributs.includes("data-i18n=") && !interface_
+          && !permis.has(texte)) {
+          restes.push(page + " : " + texte);
+        }
+        for (const a of ["title", "placeholder", "alt"]) {
+          const v = attributs.match(new RegExp(`\\s${a}="([^"]+)"`));
+          if (v && !permis.has(v[1])
+            && !attributs.includes(`data-i18n-${a}=`)) {
+            restes.push(page + " : " + a + " " + v[1]);
+          }
+        }
+      }
+    }
+    assert.deepStrictEqual(restes, []);
+  });
+
+  await test("Réglage de la langue de l'interface", () => {
+    const html = lire("sources-commun/popup-configuration/popup-settings.html");
+    const bloc = html.match(/<select id="langue-interface">([\s\S]*?)<\/select>/);
+    assert.ok(bloc, "sélecteur absent");
+    assert.deepStrictEqual(
+      [...bloc[1].matchAll(/value="(\w+)">([^<]+)</g)].map((m) => m.slice(1)),
+      [["auto", "Auto"], ["fr", "Français"], ["en", "English"],
+        ["es", "Español"], ["de", "Deutsch"]]);
+    assert.ok(lire("sources-commun/popup-configuration/popup-settings.js")
+      .includes("langueInterface"));
+  });
+
   console.log(`\n${reussis} test(s) réussi(s), ${echoues} échec(s)\n`);
   process.exit(echoues === 0 ? 0 : 1);
 }

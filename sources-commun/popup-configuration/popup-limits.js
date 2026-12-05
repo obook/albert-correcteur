@@ -26,10 +26,10 @@ const limitsSection = document.getElementById("limits-section");
 const limitsInfo = document.getElementById("limits-info");
 
 const LIMIT_LABELS = {
-  rpm: "Requêtes / minute",
-  rpd: "Requêtes / jour",
-  tpm: "Tokens / minute",
-  tpd: "Tokens / jour",
+  get rpm() { return AlbertI18n.t("limites.rpm"); },
+  get rpd() { return AlbertI18n.t("limites.rpd"); },
+  get tpm() { return AlbertI18n.t("limites.tpm"); },
+  get tpd() { return AlbertI18n.t("limites.tpd"); },
 };
 
 /**
@@ -39,8 +39,10 @@ const LIMIT_LABELS = {
  * @returns {string}
  */
 function formatLimitValue(value) {
-  if (value === null || value === undefined) return "illimité";
-  return value.toLocaleString("fr-FR");
+  if (value === null || value === undefined) {
+    return AlbertI18n.t("limites.illimite");
+  }
+  return value.toLocaleString(AlbertI18n.langue);
 }
 
 /**
@@ -193,15 +195,15 @@ async function fetchAndShowLimits() {
       /* /v1/me est propre à Albert : un endpoint compatible OpenAI
          répond 404 sans que rien ne soit en panne. */
       showLimitsMessage(response.status === 404
-        ? "Cet endpoint ne publie pas les limites du compte."
-        : `Limites indisponibles (HTTP ${response.status}).`);
+        ? AlbertI18n.t("limites.nonPubliees")
+        : AlbertI18n.t("limites.indisponiblesHttp", { statut: response.status }));
       return;
     }
 
     const data = await response.json();
     const rawLimits = data.limits || [];
     if (rawLimits.length === 0) {
-      showLimitsMessage("Aucune limite déclarée pour ce compte.");
+      showLimitsMessage(AlbertI18n.t("limites.aucune"));
       return;
     }
 
@@ -221,8 +223,8 @@ async function fetchAndShowLimits() {
     const titre = document.createElement("div");
     titre.className = "tier-section-title";
     titre.textContent = parModele
-      ? "Plafonds de ce modèle"
-      : "Plus bas plafond du compte, modèle non rattaché";
+      ? AlbertI18n.t("limites.plafondsModele")
+      : AlbertI18n.t("limites.plusBas");
     limitsInfo.appendChild(titre);
 
     for (const [type, value] of Object.entries(merged)) {
@@ -253,7 +255,7 @@ async function fetchAndShowLimits() {
       if (usage) {
         const usageTitle = document.createElement("div");
         usageTitle.className = "tier-section-title";
-        usageTitle.textContent = "Usage du jour pour ce modèle";
+        usageTitle.textContent = AlbertI18n.t("limites.usage");
         limitsInfo.appendChild(usageTitle);
 
         const usageRow = document.createElement("div");
@@ -280,6 +282,6 @@ async function fetchAndShowLimits() {
        ne suffit pas, la règle UA [hidden] est en !important. */
     limitsSection.hidden = false;
   } catch (err) {
-    showLimitsMessage(`Limites indisponibles : ${err.message}`);
+    showLimitsMessage(AlbertI18n.t("limites.indisponibles", { detail: err.message }));
   }
 }

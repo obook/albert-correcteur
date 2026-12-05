@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <title>Albert Correcteur - Configuration</title>
+  <title data-i18n="popup.titrePage">Albert Correcteur - Configuration</title>
   <link rel="stylesheet" href="popup-theme.css">
   <link rel="stylesheet" href="popup.css">
   <script src="popup-theme.js"></script>
@@ -14,52 +14,52 @@
   </div>
 
   <form id="config-form" autocomplete="off">
-    <label for="api-base">URL de l'API</label>
+    <label for="api-base" data-i18n="popup.urlApi">URL de l'API</label>
     <!-- autocomplete="url" et non off : sans jeton explicite, Firefox prend
          ce champ pour l'identifiant associé au mot de passe qui suit et
          propose son gestionnaire d'identifiants. -->
     <input type="url" id="api-base" placeholder="https://albert.api.etalab.gouv.fr" autocomplete="url">
 
-    <label for="api-key">Clé de l'API</label>
+    <label for="api-key" data-i18n="popup.cleApi">Clé de l'API</label>
     <!-- new-password et non off : Firefox et Thunderbird ignorent
          autocomplete="off" sur un champ de mot de passe, et le
          gestionnaire d'identifiants écrasait la clé chargée depuis le
          stockage par un mot de passe enregistré. -->
     <input type="password" id="api-key" placeholder="sk-..." autocomplete="new-password">
 
-    <label for="model">Modèle</label>
+    <label for="model" data-i18n="popup.modele">Modèle</label>
     <div class="model-row">
       <img id="model-logo" class="model-logo" alt="" hidden>
       <select id="model">
-        <option value="">- Entrez la clé API puis rechargez -</option>
+        <option value="" data-i18n="popup.modeleVide">- Entrez la clé API puis rechargez -</option>
       </select>
-      <button type="button" id="refresh-models" title="Recharger les modèles">↻</button>
+      <button type="button" id="refresh-models" title="Recharger les modèles" data-i18n-title="popup.recharger">↻</button>
     </div>
 
-    <button type="submit" id="save-btn">Enregistrer</button>
+    <button type="submit" id="save-btn" data-i18n="popup.enregistrer">Enregistrer</button>
     <div id="status" class="status"></div>
   </form>
 
   <details id="limits-section" class="limits-section" hidden>
-    <summary>Limites du compte</summary>
+    <summary data-i18n="popup.limites">Limites du compte</summary>
     <div id="limits-info" class="limits-info"></div>
   </details>
 
   <div class="footer">
-    <a href="#" id="open-settings">Paramètres</a>
+    <a href="#" id="open-settings" data-i18n="popup.parametres">Paramètres</a>
     <span class="footer-sep">·</span>
-    <a href="https://ia.numerique.gouv.fr/outils-ia/albert-api/" target="_blank">Obtenir une clé API</a>
+    <a href="https://ia.numerique.gouv.fr/outils-ia/albert-api/" target="_blank" data-i18n="popup.obtenirCle">Obtenir une clé API</a>
     <span class="footer-sep">·</span>
-    <a href="https://github.com/obook/albert-correcteur" target="_blank">Code source</a>
+    <a href="https://github.com/obook/albert-correcteur" target="_blank" data-i18n="popup.codeSource">Code source</a>
   </div>
   <div class="credits">
-    Développé par Olivier Booklage - <a href="https://github.com/obook/albert-correcteur" target="_blank">github.com</a>
+    <span data-i18n="popup.auteur">Développé par Olivier Booklage - </span><a href="https://github.com/obook/albert-correcteur" target="_blank">github.com</a>
   </div>
 
   <div class="donate">
-    <div class="donate-title">☕ Soutenir le développement</div>
-    <img src="qrcode.png" alt="QR code PayPal pour soutenir Albert Correcteur" class="donate-qr">
-    <p class="donate-help">
+    <div class="donate-title" data-i18n="popup.soutenir">☕ Soutenir le développement</div>
+    <img src="qrcode.png" alt="QR code PayPal pour soutenir Albert Correcteur" class="donate-qr" data-i18n-alt="popup.qrcode">
+    <p class="donate-help" data-i18n="popup.don">
       Albert Correcteur est un logiciel libre et gratuit. Si l'extension vous est utile,
       vous pouvez scanner le QR code avec votre téléphone pour faire un don via PayPal.
     </p>
