@@ -18,12 +18,9 @@
 
 "use strict";
 
-/* openweight-large : recommandé tant qu'une amélioration durable de la
-   détection sur medium et small n'est pas trouvée. Sur ces deux derniers
-   modèles, le prompt étoffé ne suffit pas à compenser les faiblesses
-   constatées en pratique ; le large reste fiable au prix d'un quota tpd
-   EXP plus serré (1,28 M). */
-const RECOMMENDED_MODEL = "openweight-large";
+/* openweight-medium : nettement plus rapide que le large et assez fiable
+   pour la correction courante. */
+const RECOMMENDED_MODEL = "openweight-medium";
 
 /* Temps de réponse typiques d'une correction courte, relevés le
    2026-11-18 via llm-proxy. Ils varient avec la charge d'Albert. */

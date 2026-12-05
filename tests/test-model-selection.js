@@ -178,7 +178,7 @@ test("Modèle enregistré indisponible : repli sur le recommandé", () => {
 });
 
 test("Recommandé absent de la liste : aucune présélection", () => {
-  const modeles = ["openweight-medium", "openweight-small"];
+  const modeles = ["openweight-large", "openweight-small"];
   const options = construireOptions(modeles, "");
   assert.strictEqual(options.filter((o) => o.selected).length, 0);
 });
