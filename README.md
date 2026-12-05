@@ -60,7 +60,7 @@
 
 ### <img src="images/firefox.png" width="18" alt="Firefox"> Firefox
 
-1. Télécharger le `.xpi` signé par Mozilla depuis les [Releases GitHub](https://github.com/obook/albert-correcteur/releases)
+1. Télécharger `albert-correcteur-firefox-signe_X.Y.Z.xpi` depuis les [Releases GitHub](https://github.com/obook/albert-correcteur/releases)
 2. Dans Firefox : `about:addons` → roue dentée → "Installer un module depuis un fichier"
 3. Sélectionner le fichier `.xpi`
 

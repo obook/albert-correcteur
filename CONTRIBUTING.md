@@ -167,6 +167,23 @@ Les numéros de version et les releases sont gérés par le mainteneur via la
 chaîne d'intégration continue (`.github/workflows/release.yml`) ; il n'est pas nécessaire de
 modifier le champ `version` des fichiers `manifest.json` dans une contribution.
 
+## Fichiers d'une release
+
+| Fichier | Contenu |
+|---------|---------|
+| `albert-correcteur-chromium_X.Y.Z.zip` | Chromium en mode développeur ; l'envoi au Chrome Web Store reste manuel |
+| `albert-correcteur-firefox-signe_X.Y.Z.xpi` | Firefox, signé par Mozilla ; ajouté par `signature.yml` dès qu'il est signé |
+| `albert-correcteur-thunderbird-non-signe_X.Y.Z.xpi` | Thunderbird, qui n'exige pas de signature |
+| `SHA256SUMS` | Empreintes des trois paquets |
+
+GitHub ajoute lui-même les deux archives "Source code".
+
+- Un seul fichier par cible, sans copie sous un second nom.
+- Le nom d'un `.xpi` dit s'il est signé. Aucun `.xpi` Firefox non signé sur
+  une release.
+- `updates.json` pointe vers ces fichiers. Changer un nom demande de
+  reprendre `release.yml`, `signature.yml` et `pages.yml`.
+
 ## Contraintes à respecter
 
 Ces principes fondent le projet et conditionnent l'acceptation d'une
