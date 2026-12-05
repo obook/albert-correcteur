@@ -46,8 +46,10 @@ const API_TIMEOUT_MS = 300000;
 /* Page d'état publiée par l'équipe Albert (pannes, maintenances). */
 const ALBERT_STATUS_URL = "https://albert.status.etalab.gouv.fr/";
 
-const ALBERT_INJOIGNABLE = "Albert est injoignable (panne ou maintenance). "
-  + `État du service : ${ALBERT_STATUS_URL}`;
+/* Fonction et non constante : la langue peut changer après le chargement. */
+function albertInjoignable() {
+  return AlbertI18n.t("erreur.injoignable", { url: ALBERT_STATUS_URL });
+}
 
 /**
  * Traduit un statut HTTP d'erreur en message affichable.
@@ -61,16 +63,14 @@ const ALBERT_INJOIGNABLE = "Albert est injoignable (panne ou maintenance). "
  * @returns {string} Message destiné à l'utilisateur.
  */
 function messageErreurHttp(status, model) {
-  if (status === 502 || status === 503 || status === 504) return ALBERT_INJOIGNABLE;
+  if (status === 502 || status === 503 || status === 504) return albertInjoignable();
   if (status >= 500) {
-    return `Erreur d'Albert (${status}), peut-être une panne ou une maintenance. `
-      + `État du service : ${ALBERT_STATUS_URL}`;
+    return AlbertI18n.t("erreur.serveur", { statut: status, url: ALBERT_STATUS_URL });
   }
   if (status === 404) {
-    return `Le modèle ${model} est introuvable ou indisponible. `
-      + "Choisissez un autre modèle dans la configuration d'Albert.";
+    return AlbertI18n.t("erreur.modele", { modele: model });
   }
-  return `Erreur API (${status}). Voir la console du service worker pour le détail.`;
+  return AlbertI18n.t("erreur.api", { statut: status });
 }
 
 /**
@@ -80,15 +80,14 @@ function messageErreurHttp(status, model) {
  * @returns {string} Message destiné à l'utilisateur.
  */
 function messageErreurReseau(err) {
-  if (!err) return "Erreur inconnue.";
+  if (!err) return AlbertI18n.t("erreur.inconnue");
   if (err.name === "TimeoutError" || err.name === "AbortError") {
-    return "Délai dépassé : l'API Albert n'a pas répondu en "
-      + (API_TIMEOUT_MS / 1000) + " secondes.";
+    return AlbertI18n.t("erreur.delai", { secondes: API_TIMEOUT_MS / 1000 });
   }
   /* fetch signale une panne réseau par une TypeError : réseau coupé,
      ou Albert arrêté (maintenance). */
-  if (err.name === "TypeError") return ALBERT_INJOIGNABLE;
-  return err.message || "Erreur inconnue.";
+  if (err.name === "TypeError") return albertInjoignable();
+  return err.message || AlbertI18n.t("erreur.inconnue");
 }
 
 /**
@@ -192,8 +191,7 @@ async function checkText(text, mode, personaId, langue) {
      un modèle enregistré prouve que la configuration a été faite. */
   if (!config.model) {
     return {
-      error: "Albert n'est pas configuré. "
-        + "Cliquez sur l'icône Albert pour le configurer."
+      error: AlbertI18n.t("erreur.nonConfigure")
     };
   }
 
@@ -252,7 +250,7 @@ async function checkText(text, mode, personaId, langue) {
       }
       if (response.status === 401 || response.status === 403) {
         AlbertLog.error("checkText:", mode, "API", response.status, "-", detail.slice(0, 500));
-        return { error: `Clé API invalide ou non autorisée (${response.status}). Cliquez sur l'icône Albert pour vérifier la clé.` };
+        return { error: AlbertI18n.t("erreur.cle", { statut: response.status }) };
       }
       AlbertLog.error("checkText:", mode, "API", response.status, "-", detail.slice(0, 500));
       return { error: messageErreurHttp(response.status, effectiveModel) };
@@ -263,7 +261,7 @@ async function checkText(text, mode, personaId, langue) {
     const rawContent = data.choices?.[0]?.message?.content;
     if (typeof rawContent !== "string") {
       AlbertLog.error("checkText:", mode, "réponse API sans contenu, data=", data);
-      return { error: "Réponse API invalide : contenu manquant." };
+      return { error: AlbertI18n.t("erreur.sansContenu") };
     }
     let parsed;
     try {
@@ -271,11 +269,11 @@ async function checkText(text, mode, personaId, langue) {
     } catch (err) {
       AlbertLog.error("checkText:", mode, "JSON malformé:", err && err.message,
         "rawContent=", rawContent.slice(0, 500));
-      return { error: "Réponse API invalide : JSON malformé." };
+      return { error: AlbertI18n.t("erreur.json") };
     }
     if (!Array.isArray(parsed.corrections)) {
       AlbertLog.error("checkText:", mode, "corrections manquantes, parsed=", parsed);
-      return { error: "Réponse API invalide : corrections manquantes." };
+      return { error: AlbertI18n.t("erreur.sansCorrections") };
     }
     /* Recalibrer les offsets : certains modèles retournent un offset
        ou un length qui ne correspond pas exactement au champ "word".
@@ -339,7 +337,7 @@ async function checkText(text, mode, personaId, langue) {
 async function translateText(text, targetLang) {
   const config = await loadConfig();
   if (!config.model) {
-    return { error: "Albert n'est pas configuré." };
+    return { error: AlbertI18n.t("erreur.nonConfigureCourt") };
   }
 
   /* null sous le seuil : le "fr" par défaut ferait passer un texte
@@ -383,7 +381,7 @@ async function translateText(text, targetLang) {
       }
       if (response.status === 401 || response.status === 403) {
         AlbertLog.error("translateText: API", response.status, "-", detail.slice(0, 500));
-        return { error: `Clé API invalide ou non autorisée (${response.status}). Cliquez sur l'icône Albert pour vérifier la clé.` };
+        return { error: AlbertI18n.t("erreur.cle", { statut: response.status }) };
       }
       AlbertLog.error("translateText: API", response.status, "-", detail.slice(0, 500));
       return { error: messageErreurHttp(response.status, effectiveModel) };
@@ -394,7 +392,7 @@ async function translateText(text, targetLang) {
     const rawContent = data.choices?.[0]?.message?.content;
     if (typeof rawContent !== "string") {
       AlbertLog.error("translateText: réponse API sans contenu, data=", data);
-      return { error: "Réponse API invalide : contenu manquant." };
+      return { error: AlbertI18n.t("erreur.sansContenu") };
     }
     let parsed;
     try {
@@ -402,11 +400,11 @@ async function translateText(text, targetLang) {
     } catch (err) {
       AlbertLog.error("translateText: JSON malformé:", err && err.message,
         "rawContent=", rawContent.slice(0, 500));
-      return { error: "Réponse API invalide : JSON malformé." };
+      return { error: AlbertI18n.t("erreur.json") };
     }
     if (typeof parsed.translation !== "string") {
       AlbertLog.error("translateText: traduction manquante, parsed=", parsed);
-      return { error: "Réponse API invalide : traduction manquante." };
+      return { error: AlbertI18n.t("erreur.sansTraduction") };
     }
     return {
       translation: parsed.translation,

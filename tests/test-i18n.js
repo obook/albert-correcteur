@@ -289,6 +289,31 @@ async function main() {
       .includes("langueInterface"));
   });
 
+  await test("Le script de fond attend la langue avant de répondre", async () => {
+    let liberer;
+    const appels = [];
+    let ecouteur;
+    vm.runInNewContext(lire("sources-commun/service/service-dispatch.js"), {
+      AlbertI18n: { pret: new Promise((r) => { liberer = r; }) },
+      checkText: async () => { appels.push("check"); return {}; },
+      translateText: async () => { appels.push("translate"); return {}; },
+      browser: { runtime: { onMessage: {
+        addListener: (f) => { ecouteur = f; },
+      } } },
+    });
+    const reponses = [];
+    for (const type of ["check", "translate"]) {
+      assert.strictEqual(
+        ecouteur({ type }, null, () => reponses.push(type)), true);
+    }
+    await new Promise((r) => setImmediate(r));
+    assert.deepStrictEqual(appels, []);
+    liberer();
+    await new Promise((r) => setImmediate(r));
+    assert.deepStrictEqual(appels, ["check", "translate"]);
+    assert.deepStrictEqual(reponses, ["check", "translate"]);
+  });
+
   console.log(`\n${reussis} test(s) réussi(s), ${echoues} échec(s)\n`);
   process.exit(echoues === 0 ? 0 : 1);
 }

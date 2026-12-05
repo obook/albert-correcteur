@@ -22,30 +22,47 @@
 
 /* --- Menus contextuels --- */
 
-browser.menus.create({
-  id: "albert-reformulate",
-  title: "Reformuler avec Albert",
-  contexts: ["compose_body"],
-});
-
-for (const persona of PERSONAS) {
-  browser.menus.create({
-    id: "albert-reformulate-" + persona.id,
-    parentId: "albert-reformulate",
-    title: persona.label,
-    contexts: ["compose_body"],
-  });
+/* Les titres suivent la langue de l'interface. Le sous-menu de
+   reformulation a une entrée par persona (util/personas.js). */
+function titresDesMenus() {
+  return [
+    ["albert-reformulate", AlbertI18n.t("menu.reformuler")],
+    ...PERSONAS.map((p) => ["albert-reformulate-" + p.id, p.label]),
+    ["albert-translate", AlbertI18n.t("menu.traduire")],
+  ];
 }
 
-browser.menus.create({
-  id: "albert-translate",
-  title: "Traduire avec Albert",
-  contexts: ["compose_body", "selection"],
+function renommerMenus() {
+  for (const [id, title] of titresDesMenus()) {
+    browser.menus.update(id, { title })
+      .catch((err) => AlbertLog.warn("Menu non renommé :", err && err.message));
+  }
+}
+
+AlbertI18n.pret.then(() => {
+  for (const [id, title] of titresDesMenus()) {
+    const reformulation = id.startsWith("albert-reformulate");
+    browser.menus.create({
+      id,
+      title,
+      contexts: reformulation ? ["compose_body"] : ["compose_body", "selection"],
+      ...(id.startsWith("albert-reformulate-")
+        ? { parentId: "albert-reformulate" } : {}),
+    });
+  }
+  /* Sous Chromium les menus survivent au service worker : la création
+     échoue alors, et seul le renommage met les titres à jour. */
+  renommerMenus();
+});
+
+browser.storage.onChanged.addListener((changements) => {
+  if (changements.langueInterface) renommerMenus();
 });
 
 const REFORMULATE_PREFIX = "albert-reformulate-";
 
 browser.menus.onClicked.addListener(async (info, tab) => {
+  await AlbertI18n.pret;
   const text = info.selectionText;
   if (!text || text.trim().length < 3) return;
 

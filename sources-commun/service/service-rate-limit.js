@@ -72,14 +72,13 @@ function formatRateLimitMessage(limitType, retryAfter, isDailyLimit) {
        protège le découplage voulu plus bas (isDailyLimit ne dépend pas
        du libellé) : si les deux jeux de marqueurs divergent un jour, le
        message reste lisible au lieu de devenir « Quota  épuisé. ». */
-    const quota = limitType || "journalier";
-    return `Quota ${quota} épuisé. Réinitialisation à minuit UTC `
-      + `(≈ ${hh}:${mm} heure locale).`;
+    const quota = limitType || AlbertI18n.t("quota.journalier");
+    return AlbertI18n.t("quota.epuise", { quota, heure: `${hh}:${mm}` });
   }
   if (limitType) {
-    return `Limite ${limitType} dépassée. Pause de ${retryAfter}s.`;
+    return AlbertI18n.t("quota.limite", { type: limitType, secondes: retryAfter });
   }
-  return `Limite de débit dépassée. Pause de ${retryAfter}s.`;
+  return AlbertI18n.t("quota.debit", { secondes: retryAfter });
 }
 
 /**
@@ -115,13 +114,13 @@ function parseRateLimit429(response, detail) {
     || lower.includes("requests per day")
     || lower.includes("tokens per day");
   if (lower.includes("rpm") || lower.includes("requests per minute")) {
-    limitType = "requêtes/minute (rpm)";
+    limitType = AlbertI18n.t("quota.rpm");
   } else if (lower.includes("rpd") || lower.includes("requests per day")) {
-    limitType = "requêtes/jour (rpd)";
+    limitType = AlbertI18n.t("quota.rpd");
   } else if (lower.includes("tpm") || lower.includes("tokens per minute")) {
-    limitType = "tokens/minute (tpm)";
+    limitType = AlbertI18n.t("quota.tpm");
   } else if (lower.includes("tpd") || lower.includes("tokens per day")) {
-    limitType = "tokens/jour (tpd)";
+    limitType = AlbertI18n.t("quota.tpd");
   }
 
   /* Limite à la minute : extraire le débit autorisé pour un délai sûr. */

@@ -11,6 +11,7 @@
 const assert = require("assert");
 const fs = require("fs");
 const path = require("path");
+require("./aide-i18n");
 const vm = require("vm");
 
 const personasPath = path.join(
@@ -29,7 +30,7 @@ const exposed = src + `
 globalThis.DEFAULT_PERSONA_ID = DEFAULT_PERSONA_ID;
 globalThis.getPersonaById = getPersonaById;
 `;
-const ctx = vm.createContext({});
+const ctx = vm.createContext({ AlbertI18n: globalThis.AlbertI18n });
 vm.runInContext(exposed, ctx);
 const { PERSONAS, DEFAULT_PERSONA_ID, getPersonaById } = ctx;
 

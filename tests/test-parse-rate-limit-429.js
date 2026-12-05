@@ -17,6 +17,7 @@
 const assert = require("assert");
 const fs = require("fs");
 const path = require("path");
+require("./aide-i18n");
 
 /* Le module s'exécute dans un service worker et n'exporte rien : on
    l'évalue et on récupère les symboles nécessaires aux tests. */
