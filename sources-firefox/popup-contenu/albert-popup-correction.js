@@ -45,11 +45,11 @@ Albert.showPopup = function (el, correction, markEl) {
   const popup = document.createElement("div");
   popup.className = "albert-popup" + (themeClass ? " " + themeClass : "");
   popup.setAttribute("role", "dialog");
-  popup.setAttribute("aria-label", "Correction orthographique");
+  popup.setAttribute("aria-label", AlbertI18n.t("correction.titre"));
   popup.setAttribute("aria-modal", "true");
   const h2 = document.createElement("h2");
   h2.className = "albert-sr-only";
-  h2.textContent = "Correction orthographique";
+  h2.textContent = AlbertI18n.t("correction.titre");
   popup.appendChild(h2);
 
   /* --- Header --- */
@@ -61,7 +61,9 @@ Albert.showPopup = function (el, correction, markEl) {
 
   const modeBtn = document.createElement("button");
   modeBtn.className = "albert-popup-mode-btn";
-  modeBtn.textContent = Albert.mode === "correction" ? "Correcteur" : "Reformuler";
+  modeBtn.textContent = Albert.mode === "correction"
+    ? AlbertI18n.t("correction.correcteur")
+    : AlbertI18n.t("correction.reformuler");
   const chevron = document.createElement("span");
   chevron.className = "albert-popup-chevron";
   chevron.textContent = "▾";
@@ -73,8 +75,8 @@ Albert.showPopup = function (el, correction, markEl) {
   modeMenu.style.display = "none";
 
   const modes = [
-    { id: "correction", label: "Correcteur" },
-    { id: "reformulation", label: "Reformuler" },
+    { id: "correction", label: AlbertI18n.t("correction.correcteur") },
+    { id: "reformulation", label: AlbertI18n.t("correction.reformuler") },
   ];
   modes.forEach((m) => {
     const item = document.createElement("div");
@@ -124,11 +126,12 @@ Albert.showPopup = function (el, correction, markEl) {
      choix du champ ; un autre champ repart lui aussi sur le défaut. */
   const langueSelect = document.createElement("select");
   langueSelect.className = "albert-popup-langue-select";
-  langueSelect.setAttribute("aria-label", "Langue de correction");
+  langueSelect.setAttribute("aria-label", AlbertI18n.t("correction.langue"));
   const libelleDefaut = Albert.langueDefaut === "auto"
-    ? "automatique"
+    ? AlbertI18n.t("correction.defautAuto")
     : Albert.nomLangue(Albert.langueDefaut);
-  const entreesLangue = [["defaut", "Défaut : " + libelleDefaut]]
+  const entreesLangue = [["defaut",
+    AlbertI18n.t("correction.defaut", { langue: libelleDefaut })]]
     .concat(Object.entries(Albert.LANG_LABELS));
   for (const [code, libelle] of entreesLangue) {
     langueSelect.add(new Option(libelle, code));
@@ -158,12 +161,12 @@ Albert.showPopup = function (el, correction, markEl) {
 
   const msg = document.createElement("div");
   msg.className = "albert-popup-message";
-  msg.textContent = correction.message || "Erreur détectée";
+  msg.textContent = correction.message || AlbertI18n.t("correction.erreurDetectee");
   msgRow.appendChild(msg);
 
   const ignoreBtn = document.createElement("button");
   ignoreBtn.className = "albert-popup-ignore-rule";
-  ignoreBtn.title = "Désactiver la règle partout";
+  ignoreBtn.title = AlbertI18n.t("correction.desactiver");
   ignoreBtn.textContent = "⊘";
   ignoreBtn.addEventListener("click", async (e) => {
     e.stopPropagation();
@@ -187,7 +190,9 @@ Albert.showPopup = function (el, correction, markEl) {
   const original = text.slice(correction.offset, correction.offset + correction.length);
   const extract = document.createElement("div");
   extract.className = "albert-popup-extract";
-  extract.textContent = `Essayez "${(correction.suggestions && correction.suggestions[0]) || original}"`;
+  extract.textContent = AlbertI18n.t("correction.essayez", {
+    mot: (correction.suggestions && correction.suggestions[0]) || original,
+  });
   body.appendChild(extract);
 
   /* Boutons de suggestion */
@@ -207,7 +212,7 @@ Albert.showPopup = function (el, correction, markEl) {
 
   const dismiss = document.createElement("button");
   dismiss.className = "albert-popup-dismiss";
-  dismiss.textContent = "Ignorer";
+  dismiss.textContent = AlbertI18n.t("correction.ignorer");
   dismiss.addEventListener("click", () => Albert.closePopup());
   sugBox.appendChild(dismiss);
 
@@ -221,7 +226,7 @@ Albert.showPopup = function (el, correction, markEl) {
 
     const prevBtn = document.createElement("button");
     prevBtn.className = "albert-popup-nav albert-popup-nav-prev";
-    prevBtn.textContent = "← Précédent";
+    prevBtn.textContent = AlbertI18n.t("correction.precedent");
     prevBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       Albert.navigateError(el, -1);
@@ -230,7 +235,7 @@ Albert.showPopup = function (el, correction, markEl) {
 
     const nextBtn = document.createElement("button");
     nextBtn.className = "albert-popup-nav albert-popup-nav-next";
-    nextBtn.textContent = "Suivant →";
+    nextBtn.textContent = AlbertI18n.t("correction.suivant");
     nextBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       Albert.navigateError(el, 1);

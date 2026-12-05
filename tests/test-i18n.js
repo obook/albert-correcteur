@@ -314,6 +314,41 @@ async function main() {
     assert.deepStrictEqual(reponses, ["check", "translate"]);
   });
 
+  await test("Popups, badges et annonces : aucun texte en dur", () => {
+    const permis = new Set(["Albert", "Albert Correcteur", "Albert : ",
+      "Albert Correcteur : "]);
+    const emplois = [
+      /(?:\.(?:textContent|title|alt)\s*=(?!=)|setAttribute\(\s*"(?:aria-label|title)",|showToast\(|annoncer\(|\blabel:|\berror:)([^;]*)/g,
+      /\breturn\s+((?:"[A-ZÉ][^"]* [^"]*"|`(?:[A-ZÉ]| \()[^`]*`))/g,
+    ];
+    const dossiers = ["sources-commun/popup-contenu",
+      "sources-commun/notification", "sources-commun/util/lang-names.js",
+      "sources-firefox"];
+    const fichiers = dossiers.flatMap((d) => d.endsWith(".js")
+      ? [path.join(RACINE, d)] : sources(path.join(RACINE, d)))
+      .filter((f) => f.endsWith(".js") && !f.includes("service-menus"));
+    const restes = [];
+    for (const fichier of fichiers) {
+      const code = fs.readFileSync(fichier, "utf8")
+        .replace(/\/\*[\s\S]*?\*\//g, "");
+      for (const motif of emplois) {
+        for (const m of code.matchAll(motif)) {
+          const expression = m[1]
+            .replace(/AlbertI18n\.tn?\(\s*"[\w.-]+"/g, "")
+            .replace(/Albert\.(log|warn|error)\([^)]*/g, "");
+          for (const texte of expression.match(/"[^"\n]*"|`[^`]*`/g) || []) {
+            const brut = texte.slice(1, -1).replace(/\$\{[^}]*\}/g, "");
+            if (/[A-Za-zÀ-ÿ]{3,}/.test(brut) && !permis.has(brut)
+              && !/^[a-z0-9_.-]+$/.test(brut) && !brut.startsWith("albert-")) {
+              restes.push(path.basename(fichier) + " : " + brut);
+            }
+          }
+        }
+      }
+    }
+    assert.deepStrictEqual(restes, []);
+  });
+
   console.log(`\n${reussis} test(s) réussi(s), ${echoues} échec(s)\n`);
   process.exit(echoues === 0 ? 0 : 1);
 }

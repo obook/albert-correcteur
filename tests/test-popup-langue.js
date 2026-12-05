@@ -38,8 +38,9 @@ const PAGE = `<!doctype html><meta charset="utf-8">
 <script>
 window.envois = [];
 window.browser = {
+  i18n: { getUILanguage: () => "fr" },
   storage: { local: { get: async () => ({}), set: async () => {},
-    remove: async () => {} } },
+    remove: async () => {} }, onChanged: { addListener() {} } },
   runtime: { sendMessage: async (m) => {
     envois.push(m.targetLang);
     return { translation: "ok" };
@@ -52,6 +53,8 @@ window.Albert = {
   trapFocus() {}, restoreFocus() {}, showToast() {},
 };
 </script>
+<script src="${source("util", "i18n.js")}"></script>
+<script src="${source("util", "i18n", "fr.js")}"></script>
 <script src="${source("popup-contenu", "popup-layout.js")}"></script>
 <script src="${source("popup-contenu", "popup-traduction.js")}"></script>
 <script>Albert.showTranslationPopup("bonjour");</script>`;

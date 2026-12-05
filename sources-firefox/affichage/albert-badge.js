@@ -49,9 +49,9 @@ Albert.ensureBadge = function (el) {
 
   const badge = document.createElement("div");
   badge.className = "albert-badge albert-has-errors";
-  badge.title = "Albert Correcteur : cliquez pour vérifier";
+  badge.title = AlbertI18n.t("badge.cliquer");
   badge.setAttribute("role", "button");
-  badge.setAttribute("aria-label", "Albert Correcteur : cliquez pour vérifier");
+  badge.setAttribute("aria-label", AlbertI18n.t("badge.cliquer"));
   badge.setAttribute("tabindex", "0");
 
   const img = document.createElement("img");

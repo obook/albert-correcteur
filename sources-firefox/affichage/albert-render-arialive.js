@@ -56,10 +56,10 @@ Albert._announceErrors = function (count, lang) {
   const nouvelle = !(Albert._ariaLive && Albert._ariaLive.isConnected);
   Albert._ensureAriaLive();
   const langLabel = Albert.nomLangue(lang);
+  const entreParentheses = langLabel ? ` (${langLabel})` : "";
   const texte = count === 0
-    ? "Albert : aucune erreur détectée" + (langLabel ? ` (${langLabel})` : "")
-    : `Albert : ${count} erreur${count > 1 ? "s" : ""}`
-      + ` détectée${count > 1 ? "s" : ""}` + (langLabel ? ` (${langLabel})` : "");
+    ? AlbertI18n.t("annonce.aucune", { langue: entreParentheses })
+    : AlbertI18n.tn("annonce.erreurs", count, { langue: entreParentheses });
   /* Un lecteur d'écran ignore une zone insérée avec son texte : la
      première annonce attend que la zone vide soit en place. */
   const zone = Albert._ariaLive;

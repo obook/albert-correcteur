@@ -34,11 +34,11 @@ Albert.showReformulationPopup = function (originalText, suggestions, personaLabe
   const popup = document.createElement("div");
   popup.className = "albert-popup" + (themeClass ? " " + themeClass : "");
   popup.setAttribute("role", "dialog");
-  popup.setAttribute("aria-label", "Reformulation");
+  popup.setAttribute("aria-label", AlbertI18n.t("reformulation.titre"));
   popup.setAttribute("aria-modal", "true");
   const h2 = document.createElement("h2");
   h2.className = "albert-sr-only";
-  h2.textContent = "Reformulation";
+  h2.textContent = AlbertI18n.t("reformulation.titre");
   popup.appendChild(h2);
 
   /* Header */
@@ -47,8 +47,8 @@ Albert.showReformulationPopup = function (originalText, suggestions, personaLabe
   const title = document.createElement("span");
   title.className = "albert-popup-mode-btn";
   title.textContent = personaLabel
-    ? "Reformuler : " + personaLabel
-    : "Reformuler";
+    ? AlbertI18n.t("reformulation.reformuler", { persona: personaLabel })
+    : AlbertI18n.t("correction.reformuler");
   title.style.cursor = "default";
   headerLeft.appendChild(title);
 
@@ -96,9 +96,7 @@ Albert.showReformulationPopup = function (originalText, suggestions, personaLabe
   if (totalSuggestions === 0) {
     const msg = document.createElement("div");
     msg.className = "albert-popup-message";
-    msg.textContent = "Aucune reformulation proposée. Le modèle a "
-      + "estimé que le texte ne nécessitait pas de modification, ou "
-      + "n'a pas su l'adapter au persona choisi.";
+    msg.textContent = AlbertI18n.t("reformulation.aucune");
     body.appendChild(msg);
   }
 
@@ -155,7 +153,7 @@ Albert.applyReformulation = function (originalText, replacement) {
     if (idx === -1) {
       /* Le champ a changé pendant la reformulation : remplacer la plage
          sauvegardée écraserait du texte sans rapport. */
-      Albert.showToast("Reformulation impossible : le texte a changé.", 3000);
+      Albert.showToast(AlbertI18n.t("toast.reformulationImpossible"), 3000);
     } else {
       Albert.remplacerDansChamp(el, idx, idx + originalText.length, replacement);
     }

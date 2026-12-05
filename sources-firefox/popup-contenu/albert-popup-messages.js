@@ -22,7 +22,7 @@ browser.runtime.onMessage.addListener((message) => {
     window.top !== window ? "(iframe " + location.href + ")" : "");
 
   if (message.type === "reformulateLoading") {
-    Albert.showToast("Reformulation en cours\u2026", 300000);
+    Albert.showToast(AlbertI18n.t("toast.reformulationEnCours"), 300000);
     return;
   }
 
@@ -47,7 +47,7 @@ browser.runtime.onMessage.addListener((message) => {
     const saved = Albert.savedSelection;
     const fullText = saved ? saved.text : window.getSelection().toString();
     if (!fullText || fullText.trim().length < 3) {
-      Albert.showToast("Sélectionnez du texte à traduire.", 3000);
+      Albert.showToast(AlbertI18n.t("toast.selectionnez"), 3000);
       return;
     }
     const textToTranslate = fullText.length > 2000 ? fullText.slice(0, 2000) : fullText;

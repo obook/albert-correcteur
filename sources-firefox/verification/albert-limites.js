@@ -95,12 +95,13 @@ Albert.checkRateLimit = function () {
   /* Vérifier rpm (requêtes par minute) avec fenêtre glissante */
   if (limits.rpm && Albert.requestWindow.total() >= limits.rpm) {
     const waitSec = Math.ceil(Albert.requestWindow.secondsUntilNextSlot());
-    return `Limite requêtes/minute (rpm) atteinte : ${limits.rpm} max. Pause ${waitSec}s.`;
+    return AlbertI18n.t("limites.rpmAtteinte",
+      { max: limits.rpm, secondes: waitSec });
   }
 
   /* Vérifier rpd (requêtes par jour) */
   if (limits.rpd && Albert.requestCountToday >= limits.rpd) {
-    return `Limite requêtes/jour (rpd) atteinte : ${limits.rpd} max. Réessayez demain.`;
+    return AlbertI18n.t("limites.rpdAtteinte", { max: limits.rpd });
   }
 
   return null;

@@ -159,7 +159,7 @@ Albert._applyInTextarea = function (el, correction, suggestion, state) {
   const realOffset = Albert.findRealOffset(el.value, correction, state.checkedText || el.value);
   if (realOffset === -1) {
     Albert.applyingCorrection = false;
-    Albert.showToast("Correction impossible : le texte a changé.", 3000);
+    Albert.showToast(AlbertI18n.t("toast.correctionImpossible"), 3000);
     return -1;
   }
   const wordLen = (correction.word || "").length || correction.length;
@@ -178,7 +178,7 @@ Albert._applyInContentEditable = async function (el, correction, suggestion, sta
 
   if (realOffset === -1) {
     Albert.applyingCorrection = false;
-    Albert.showToast("Correction impossible : le texte a changé.", 3000);
+    Albert.showToast(AlbertI18n.t("toast.correctionImpossible"), 3000);
   }
   return realOffset;
 };

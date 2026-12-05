@@ -62,9 +62,9 @@ Albert.renderCorrections = function (el) {
       img.src = hasErrors ? Albert.ICON_ERROR_URL : Albert.ICON_OK_URL;
     }
     const resultat = hasErrors
-      ? `${state.corrections.length} erreur${state.corrections.length > 1 ? "s" : ""}`
-        + ` trouvée${state.corrections.length > 1 ? "s" : ""}${langSuffix}`
-      : `Albert Correcteur : aucune erreur${langSuffix}`;
+      ? AlbertI18n.tn("badge.erreurs", state.corrections.length,
+        { suffixe: langSuffix })
+      : AlbertI18n.t("badge.aucuneErreur", { suffixe: langSuffix });
     const title = resultat + Albert.texteDuree(state.duree);
     state.badge.title = title;
     state.badge.setAttribute("aria-label", title);

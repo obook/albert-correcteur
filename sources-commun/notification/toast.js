@@ -71,7 +71,7 @@ Albert.showToast = function (message, durationMs) {
   const boutonFermer = document.createElement("button");
   boutonFermer.className = "albert-toast-close";
   boutonFermer.textContent = "✕";
-  boutonFermer.setAttribute("aria-label", "Fermer");
+  boutonFermer.setAttribute("aria-label", AlbertI18n.t("commun.fermer"));
   boutonFermer.addEventListener("click", () => fermerToast(toast));
   toast.appendChild(boutonFermer);
 

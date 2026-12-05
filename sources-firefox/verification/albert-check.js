@@ -40,7 +40,7 @@ Albert.markBadgeApiError = function (el, message) {
   if (!state.badge) return;
   state.badge.classList.remove("albert-loading", "albert-rate-limited");
   state.badge.classList.add("albert-api-error");
-  state.badge.title = `Albert indisponible : ${message}\nCliquez pour réessayer.`;
+  state.badge.title = AlbertI18n.t("badge.indisponible", { message });
   state.badge.setAttribute("aria-label", state.badge.title);
   const img = state.badge.querySelector("img");
   if (img) img.src = Albert.ICON_URL;
@@ -53,9 +53,9 @@ Albert.clearBadgeApiError = function (el) {
   state.lastError = null;
   if (!state.badge) return;
   state.badge.classList.remove("albert-api-error");
-  state.badge.title = "Albert Correcteur : cliquez pour vérifier";
+  state.badge.title = AlbertI18n.t("badge.cliquer");
   state.badge.setAttribute(
-    "aria-label", "Albert Correcteur : cliquez pour vérifier"
+    "aria-label", AlbertI18n.t("badge.cliquer")
   );
 };
 
@@ -192,7 +192,7 @@ Albert._triggerCheckInterne = async function (el, state, text) {
         /* Panne API persistante (clé invalide, 5xx, réseau, modèle introuvable...) :
            afficher un état d'erreur explicite sur le badge et un toast. */
         Albert.markBadgeApiError(el, response.error);
-        Albert.showToast(`Albert : ${response.error}`, 15000);
+        Albert.showToast(AlbertI18n.t("toast.albert", { message: response.error }), 15000);
       }
       return;
     }
@@ -239,7 +239,9 @@ Albert._triggerCheckInterne = async function (el, state, text) {
     if (err.name !== "AbortError") {
       console.error("[Albert]", err);
       Albert.markBadgeApiError(el, err.message || "Erreur interne");
-      Albert.showToast(`Albert : ${err.message || "Erreur interne"}`, 15000);
+      Albert.showToast(AlbertI18n.t("toast.albert", {
+        message: err.message || AlbertI18n.t("toast.erreurInterne"),
+      }), 15000);
     }
   } finally {
     if (state.abortController === controller) {
