@@ -32,3 +32,16 @@ puces sans case sont des constats, il n'y a rien à y exécuter.
   - [ ] Ramener les offsets vers le champ dans `albert-check.js`, en vérifiant l'interaction avec le chemin incrémental.
   - [ ] Vérifier sur un vrai Zimbra que les marqueurs sont bien ceux attendus : ils n'ont été observés que dans la documentation, pas sur une instance.
 
+
+- [ ] **R04.** Renommer le projet "Auguste Correcteur" et passer en 1.0.0.
+  - Faisable sur les trois cibles sans perte de réglages ni de mise à jour (étude du 06/12/2026), à condition de garder les identifiants gecko, l'élément du Chrome Web Store et `update_url`.
+  - Dépôt GitHub à garder : [un renommage redirige tout sauf les sites Pages](https://docs.github.com/en/repositories/creating-and-managing-repositories/renaming-a-repository), le site et la page de confidentialité liée au Store disparaîtraient. La documentation ne dit rien de `raw.githubusercontent.com`, où se lisent les mises à jour.
+  - Impact faible pour Thunderbird et Firefox. Chrome demande une fiche, des captures et une page de confidentialité à jour, un nouvel examen et un envoi à la main.
+  - Environ 70 occurrences de "Albert Correcteur", dont 28 dans les dictionnaires. "Albert" seul désigne aussi l'API de la DINUM, qui garde son nom ; une quinzaine de textes par langue désignent l'outil.
+  - Les noms internes (`Albert.`, classes CSS, fichiers `albert-*`) restent. Renommer les fichiers d'une release est facultatif et demande de reprendre `release.yml`, `signature.yml` et `pages.yml`.
+  - Environ une demi-journée de travail, plus l'examen du Store.
+  - [ ] Publier d'abord une 0.9.16, pour éprouver les nouveaux workflows.
+  - [ ] Décider si l'extension parle en "Auguste" ("Reformuler avec Auguste").
+  - [ ] Décider des noms de fichiers, de l'icône (à changer si c'est le logo d'Albert) et de la mention "expérimentale".
+  - [ ] Chercher la marque à l'INPI. Une recherche web n'a trouvé aucune extension de ce nom.
+  - [ ] Vérifier le nom affiché dans la fiche AMO.
