@@ -3,9 +3,9 @@
     "albert-correcteur@ac-bordeaux.fr": {
       "updates": [
         {
-          "version": "0.9.14",
-          "update_link": "https://github.com/obook/albert-correcteur/releases/download/v0.9.14/albert-correcteur-firefox_0.9.14.xpi",
-          "update_hash": "sha256:162e618bb1835cd00d846da2a0096adb54cb3f3738afda807f2efaa4834cc0dd"
+          "version": "0.9.15",
+          "update_link": "https://github.com/obook/albert-correcteur/releases/download/v0.9.15/albert-correcteur-firefox_0.9.15.xpi",
+          "update_hash": "sha256:9c64b08b963f030c77d240f35c0430ceb88873f68717c65c4fcffaca24299d31"
         }
       ]
     },
