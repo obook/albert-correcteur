@@ -12,7 +12,8 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
   dans leur nom.
 
 ### Corrigé
-- La publication s'arrête si le .xpi Firefox n'est pas signé.
+- Le .xpi Firefox n'est ajouté à la release qu'une fois signé par
+  Mozilla, automatiquement.
 
 ## [0.9.15] - 2026-12-05
 

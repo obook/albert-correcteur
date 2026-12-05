@@ -52,116 +52,57 @@ jobs:
           mv thunderbird-release/albert-correcteur-thunderbird-non-signe.xpi "albert-correcteur-thunderbird-non-signe_${VERSION}.xpi"
           mv chromium-release/albert-correcteur-chromium.zip "albert-correcteur-chromium_${VERSION}.zip"
 
-      # Si la version existe déjà sur AMO (erreur 409), le .xpi signé est
-      # récupéré via l'API.
-      - name: Signature Mozilla (Firefox)
+      # L'examen de Mozilla peut dépasser la durée d'un run : on envoie
+      # seulement, signature.yml ajoute le fichier signé à la release.
+      - name: Envoi à Mozilla (Firefox)
         run: |
           VERSION="${TAG#v}"
-          XPI_NAME="albert-correcteur-firefox_${VERSION}.xpi"
-          ADDON_ID="albert-correcteur@ac-bordeaux.fr"
           mkdir -p .build-firefox
           unzip -q "albert-correcteur-firefox-non-signe_${VERSION}.xpi" -d .build-firefox
           npx --yes web-ext@7.11.0 sign --source-dir=.build-firefox/ --channel=unlisted \
             --api-key="${WEB_EXT_API_KEY}" --api-secret="${WEB_EXT_API_SECRET}" || true
           rm -rf .build-firefox
-          SIGNED_XPI=$(ls web-ext-artifacts/*.xpi 2>/dev/null || true)
-          if [ -n "$SIGNED_XPI" ]; then
-            cp "${SIGNED_XPI}" "${XPI_NAME}"
-            echo "Extension signée -> ${XPI_NAME}"
-          else
-            echo "Pas de .xpi signé en local, récupération depuis AMO"
-            JWT=$(node -e "
-              const crypto = require('crypto');
-              const h = Buffer.from(JSON.stringify({alg:'HS256',typ:'JWT'})).toString('base64url');
-              const now = Math.floor(Date.now()/1000);
-              const p = Buffer.from(JSON.stringify({
-                iss: process.env.WEB_EXT_API_KEY,
-                jti: crypto.randomUUID(),
-                iat: now,
-                exp: now + 300
-              })).toString('base64url');
-              const s = crypto.createHmac('sha256', process.env.WEB_EXT_API_SECRET)
-                .update(h+'.'+p).digest('base64url');
-              console.log(h+'.'+p+'.'+s);
-            ")
-            ENCODED_ID=$(printf '%s' "$ADDON_ID" | sed 's/@/%40/g')
-            DOWNLOAD_URL=$(curl -sf -H "Authorization: JWT ${JWT}" \
-              "https://addons.mozilla.org/api/v5/addons/addon/${ENCODED_ID}/versions/?filter=all_with_unlisted" \
-              | jq -r --arg v "$VERSION" '.results[] | select(.version == $v) | .file.url // empty')
-            if [ -n "$DOWNLOAD_URL" ]; then
-              curl -sfL -o "${XPI_NAME}" -H "Authorization: JWT ${JWT}" "${DOWNLOAD_URL}"
-              echo "Extension récupérée depuis AMO -> ${XPI_NAME}"
-            else
-              echo "ERREUR: impossible de récupérer le .xpi signé depuis AMO"
-              exit 1
-            fi
-          fi
-          # AMO sert le fichier non signé tant que l'examen est en cours.
-          unzip -Z1 "${XPI_NAME}" | grep -qx 'META-INF/mozilla.rsa' \
-            || { echo "ERREUR: ${XPI_NAME} n'est pas signé"; exit 1; }
 
       - name: Release GitHub
         run: |
           VERSION="${TAG#v}"
-          sha256sum "albert-correcteur-firefox_${VERSION}.xpi" \
-            "albert-correcteur-thunderbird-non-signe_${VERSION}.xpi" \
+          sha256sum "albert-correcteur-thunderbird-non-signe_${VERSION}.xpi" \
             "albert-correcteur-chromium_${VERSION}.zip" > SHA256SUMS
           # Copies sans numéro de version : le site les lie par
           # releases/latest/download/<nom>, stable d'une version à l'autre.
-          cp "albert-correcteur-firefox_${VERSION}.xpi" albert-correcteur-firefox.xpi
           cp "albert-correcteur-thunderbird-non-signe_${VERSION}.xpi" albert-correcteur-thunderbird-non-signe.xpi
+          sed 's/^- Firefox :.*/- Firefox : en attente de la signature Mozilla/' \
+            RELEASE_NOTES.md > notes.md
           gh release delete "${TAG}" --yes || true
           gh release create "${TAG}" \
             --title "Albert Correcteur ${TAG}" \
-            --notes-file RELEASE_NOTES.md \
-            "albert-correcteur-firefox_${VERSION}.xpi" \
+            --notes-file notes.md \
+            --latest=false \
             "albert-correcteur-thunderbird-non-signe_${VERSION}.xpi" \
             "albert-correcteur-chromium_${VERSION}.zip" \
-            albert-correcteur-firefox.xpi \
             albert-correcteur-thunderbird-non-signe.xpi \
             SHA256SUMS
 
+      # Entrée Thunderbird seule : celle de Firefox attend le fichier signé.
       - name: Mise à jour de updates.json
         run: |
           VERSION="${TAG#v}"
-          BASE="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}"
-          FF="albert-correcteur-firefox_${VERSION}.xpi"
           TB="albert-correcteur-thunderbird-non-signe_${VERSION}.xpi"
-          FF_HASH="sha256:$(sha256sum "${FF}" | awk '{print $1}')"
-          TB_HASH="sha256:$(sha256sum "${TB}" | awk '{print $1}')"
+          LINK="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/${TB}"
+          HASH="sha256:$(sha256sum "${TB}" | awk '{print $1}')"
           git fetch origin main
           git checkout -f main
-          cat > updates.json << ENDJSON
-          {
-            "addons": {
-              "albert-correcteur@ac-bordeaux.fr": {
-                "updates": [
-                  {
-                    "version": "${VERSION}",
-                    "update_link": "${BASE}/${FF}",
-                    "update_hash": "${FF_HASH}"
-                  }
-                ]
-              },
-              "albert-correcteur-thunderbird@ac-bordeaux.fr": {
-                "updates": [
-                  {
-                    "version": "${VERSION}",
-                    "update_link": "${BASE}/${TB}",
-                    "update_hash": "${TB_HASH}"
-                  }
-                ]
-              }
-            }
-          }
-          ENDJSON
+          jq --arg v "$VERSION" --arg l "$LINK" --arg h "$HASH" \
+            '.addons["albert-correcteur-thunderbird@ac-bordeaux.fr"].updates
+              = [{version: $v, update_link: $l, update_hash: $h}]' \
+            updates.json > updates.tmp
+          mv updates.tmp updates.json
           git config user.email "ci@albert-correcteur"
           git config user.name "CI Albert Correcteur"
           git add updates.json
           git diff --cached --quiet && echo "updates.json déjà à jour" \
             || (git commit -m "CI - mise à jour updates.json -> v${VERSION}" && git push origin main)
 
-      # Le site sert le .xpi Thunderbird de la dernière release : le
-      # republier maintenant que celle-ci existe.
-      - name: Republier le site
-        run: gh workflow run pages.yml --ref main
+      # Ajoute le .xpi Firefox s'il est déjà signé, puis republie le site.
+      - name: Récupérer la signature Firefox
+        run: gh workflow run signature.yml --ref main

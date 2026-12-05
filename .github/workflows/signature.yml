@@ -1,0 +1,92 @@
+name: signature
+
+# Ajoute à la dernière release le .xpi Firefox dès que Mozilla l'a signé.
+# L'examen peut durer plus qu'un run : on repasse toutes les heures.
+# Secrets requis : WEB_EXT_API_KEY et WEB_EXT_API_SECRET.
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: signature
+
+jobs:
+  signature:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      WEB_EXT_API_KEY: ${{ secrets.WEB_EXT_API_KEY }}
+      WEB_EXT_API_SECRET: ${{ secrets.WEB_EXT_API_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Récupérer le .xpi signé
+        run: |
+          TAG=$(gh release list --limit 1 --json tagName -q '.[0].tagName')
+          VERSION="${TAG#v}"
+          ID="albert-correcteur@ac-bordeaux.fr"
+          XPI="albert-correcteur-firefox_${VERSION}.xpi"
+          if gh release view "$TAG" --json assets -q '.assets[].name' | grep -qx "$XPI" \
+            && jq -e --arg id "$ID" --arg v "$VERSION" \
+              '.addons[$id].updates[0].version == $v' updates.json >/dev/null; then
+            echo "$TAG a déjà son .xpi signé"
+            exit 0
+          fi
+          JWT=$(node -e "
+            const crypto = require('crypto');
+            const h = Buffer.from(JSON.stringify({alg:'HS256',typ:'JWT'})).toString('base64url');
+            const now = Math.floor(Date.now()/1000);
+            const p = Buffer.from(JSON.stringify({
+              iss: process.env.WEB_EXT_API_KEY,
+              jti: crypto.randomUUID(),
+              iat: now,
+              exp: now + 300
+            })).toString('base64url');
+            const s = crypto.createHmac('sha256', process.env.WEB_EXT_API_SECRET)
+              .update(h+'.'+p).digest('base64url');
+            console.log(h+'.'+p+'.'+s);
+          ")
+          URL=$(curl -sf -H "Authorization: JWT ${JWT}" \
+            "https://addons.mozilla.org/api/v5/addons/addon/${ID/@/%40}/versions/?filter=all_with_unlisted" \
+            | jq -r --arg v "$VERSION" '.results[] | select(.version == $v) | .file.url // empty')
+          [ -n "$URL" ] || { echo "ERREUR: $VERSION introuvable sur AMO"; exit 1; }
+          curl -sfL -o "$XPI" -H "Authorization: JWT ${JWT}" "$URL"
+          # AMO sert le fichier non signé tant que l'examen est en cours.
+          if ! unzip -Z1 "$XPI" | grep -qx 'META-INF/mozilla.rsa'; then
+            echo "::notice::$VERSION attend encore la signature de Mozilla"
+            exit 0
+          fi
+          unzip -p "$XPI" manifest.json | jq -e --arg id "$ID" --arg v "$VERSION" \
+            '.version == $v and .browser_specific_settings.gecko.id == $id' >/dev/null
+
+          cp "$XPI" albert-correcteur-firefox.xpi
+          gh release download "$TAG" --pattern SHA256SUMS --clobber
+          sed -i "/ ${XPI}\$/d" SHA256SUMS
+          sha256sum "$XPI" >> SHA256SUMS
+          gh release upload "$TAG" "$XPI" albert-correcteur-firefox.xpi SHA256SUMS --clobber
+          gh release view "$TAG" --json body -q .body \
+            | sed 's/^- Firefox :.*/- Firefox : extension signée par Mozilla (.xpi)/' > notes.md
+          # La release ne devient "latest", celle que le site propose, que
+          # complète.
+          gh release edit "$TAG" --notes-file notes.md --latest
+
+          HASH="sha256:$(sha256sum "$XPI" | awk '{print $1}')"
+          LINK="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/${XPI}"
+          jq --arg id "$ID" --arg v "$VERSION" --arg l "$LINK" --arg h "$HASH" \
+            '.addons[$id].updates = [{version: $v, update_link: $l, update_hash: $h}]' \
+            updates.json > updates.tmp
+          mv updates.tmp updates.json
+          git config user.email "ci@albert-correcteur"
+          git config user.name "CI Albert Correcteur"
+          git add updates.json
+          git diff --cached --quiet \
+            || (git commit -m "CI - .xpi Firefox signé -> v${VERSION}" && git push origin main)
+          gh workflow run pages.yml --ref main
