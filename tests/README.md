@@ -1,6 +1,6 @@
 # Tests unitaires
 
-Tests automatisés pour Albert Correcteur. Aucune dépendance externe : les tests n'utilisent que `assert` (Node.js natif).
+Tests automatisés pour Albert Correcteur. Aucune dépendance externe : les tests n'utilisent que `assert` (Node.js natif). `test-popup-langue.js` demande en plus Firefox et Node 22 ; sans eux il est ignoré, sauf en CI où il échoue.
 
 ## Lancer les tests
 
@@ -22,6 +22,7 @@ node tests/test-detect-language.js
 | `test-parse-rate-limit-429.js` | 25 | Lecture du Retry-After (en-tête HTTP, champ JSON `retry_after`, message texte), limite journalière alignée sur minuit UTC, type de limite (rpm/rpd/tpm/tpd), message affiché |
 | `test-prompt-templates.js` | 18 | Fichiers prompts (correction, reformulation, traduction), placeholders, substitution des langues |
 | `test-detect-language.js` | 16 | Détection de langue (FR/EN/ES/DE), repli sur le français, casse, ponctuation, mélanges |
+| `test-popup-langue.js` | 3 | Popup de traduction cliquée dans Firefox : choix de la langue, déplacement par le bandeau |
 | `test-pluriel.js` | 16 | Pluralisation française : règles en -eu, -au, -al et leurs exceptions |
 | `test-model-selection.js` | 15 | Identifiant préféré d'un modèle, libellé du sélecteur, présélection du modèle recommandé |
 | `test-debounce-rpm.js` | 13 | Calcul du debounce adaptatif depuis le rpm du compte |
