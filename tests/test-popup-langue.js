@@ -39,7 +39,9 @@ const PAGE = `<!doctype html><meta charset="utf-8">
 window.envois = [];
 window.browser = {
   i18n: { getUILanguage: () => "fr" },
-  storage: { local: { get: async () => ({}), set: async () => {},
+  storage: { local: { get: async (cle) =>
+      cle === "langueInterface" ? { langueInterface: "en" } : {},
+    set: async () => {},
     remove: async () => {} }, onChanged: { addListener() {} } },
   runtime: { sendMessage: async (m) => {
     envois.push(m.targetLang);
@@ -55,9 +57,11 @@ window.Albert = {
 </script>
 <script src="${source("util", "i18n.js")}"></script>
 <script src="${source("util", "i18n", "fr.js")}"></script>
+<script src="${source("util", "i18n", "en.js")}"></script>
 <script src="${source("popup-contenu", "popup-layout.js")}"></script>
 <script src="${source("popup-contenu", "popup-traduction.js")}"></script>
-<script>Albert.showTranslationPopup("bonjour");</script>`;
+<script>AlbertI18n.pret.then(() => Albert.showTranslationPopup("bonjour"));
+</script>`;
 
 let reussis = 0;
 let echoues = 0;
@@ -162,6 +166,12 @@ async function derouler(envoyer, adressePage) {
     await lire("envois"), ["en", "es"]);
   verifier("le choix referme la liste",
     await lire("document.querySelector('[role=listbox]').hidden"), true);
+
+  verifier("le réglage en anglais traduit la popup et la déclare",
+    await lire(`[document.querySelector(".albert-popup-traduction").lang,
+      document.querySelector(".albert-popup-suggestion").textContent,
+      document.querySelector(".albert-popup-translation-result").lang]`),
+    ["en", "Copy", "es"]);
 
   const avant = await centre(".albert-popup-traduction");
   const prise = await centre(".albert-popup-icon");

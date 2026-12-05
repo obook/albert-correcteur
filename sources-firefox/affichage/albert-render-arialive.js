@@ -63,6 +63,7 @@ Albert._announceErrors = function (count, lang) {
   /* Un lecteur d'écran ignore une zone insérée avec son texte : la
      première annonce attend que la zone vide soit en place. */
   const zone = Albert._ariaLive;
+  zone.lang = AlbertI18n.langue;
   if (nouvelle) setTimeout(() => { zone.textContent = texte; }, 100);
   else zone.textContent = texte;
 };

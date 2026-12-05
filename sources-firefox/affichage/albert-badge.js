@@ -50,6 +50,7 @@ Albert.ensureBadge = function (el) {
   const badge = document.createElement("div");
   badge.className = "albert-badge albert-has-errors";
   badge.title = AlbertI18n.t("badge.cliquer");
+  badge.lang = AlbertI18n.langue;
   badge.setAttribute("role", "button");
   badge.setAttribute("aria-label", AlbertI18n.t("badge.cliquer"));
   badge.setAttribute("tabindex", "0");

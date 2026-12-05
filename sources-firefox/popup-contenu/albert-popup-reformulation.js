@@ -22,7 +22,8 @@
 
 "use strict";
 
-Albert.showReformulationPopup = function (originalText, suggestions, personaLabel) {
+Albert.showReformulationPopup = function (originalText, suggestions,
+  personaLabel, langueTexte = "fr") {
   Albert.log("showReformulationPopup:", suggestions.length, "suggestions",
     "persona=" + (personaLabel || "(aucun)"),
     "originalText.length=" + originalText.length);
@@ -34,6 +35,7 @@ Albert.showReformulationPopup = function (originalText, suggestions, personaLabe
   const popup = document.createElement("div");
   popup.className = "albert-popup" + (themeClass ? " " + themeClass : "");
   popup.setAttribute("role", "dialog");
+  popup.lang = AlbertI18n.langue;
   popup.setAttribute("aria-label", AlbertI18n.t("reformulation.titre"));
   popup.setAttribute("aria-modal", "true");
   const h2 = document.createElement("h2");
@@ -72,6 +74,7 @@ Albert.showReformulationPopup = function (originalText, suggestions, personaLabe
       const msg = document.createElement("div");
       msg.className = "albert-popup-message";
       msg.textContent = s.message;
+      msg.lang = langueTexte;
       block.appendChild(msg);
     }
 
@@ -82,6 +85,7 @@ Albert.showReformulationPopup = function (originalText, suggestions, personaLabe
       const btn = document.createElement("button");
       btn.className = "albert-popup-suggestion";
       btn.textContent = sug;
+      btn.lang = langueTexte;
       btn.addEventListener("click", () => {
         Albert.applyReformulation(originalText, sug);
         Albert.closePopup();

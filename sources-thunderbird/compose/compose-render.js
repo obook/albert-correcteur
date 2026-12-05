@@ -30,6 +30,7 @@ Albert.ensureAriaLive = function () {
 
 Albert.announce = function (message) {
   const live = Albert.ensureAriaLive();
+  live.lang = AlbertI18n.langue;
   live.textContent = "";
   setTimeout(() => { live.textContent = message; }, 100);
 };

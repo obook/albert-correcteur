@@ -129,6 +129,7 @@ Albert.showTranslationPopup = function (texte) {
   popup.className = "albert-popup albert-popup-traduction"
     + (theme ? " " + theme : "");
   popup.setAttribute("role", "dialog");
+  popup.lang = AlbertI18n.langue;
   popup.setAttribute("aria-label", AlbertI18n.t("traduction.titre"));
   popup.setAttribute("aria-modal", "true");
 

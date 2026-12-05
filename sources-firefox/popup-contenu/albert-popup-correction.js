@@ -45,6 +45,7 @@ Albert.showPopup = function (el, correction, markEl) {
   const popup = document.createElement("div");
   popup.className = "albert-popup" + (themeClass ? " " + themeClass : "");
   popup.setAttribute("role", "dialog");
+  popup.lang = AlbertI18n.langue;
   popup.setAttribute("aria-label", AlbertI18n.t("correction.titre"));
   popup.setAttribute("aria-modal", "true");
   const h2 = document.createElement("h2");
@@ -162,6 +163,8 @@ Albert.showPopup = function (el, correction, markEl) {
   const msg = document.createElement("div");
   msg.className = "albert-popup-message";
   msg.textContent = correction.message || AlbertI18n.t("correction.erreurDetectee");
+  const langueTexte = state.lang || "fr";
+  if (correction.message) msg.lang = correction.local ? "fr" : langueTexte;
   msgRow.appendChild(msg);
 
   const ignoreBtn = document.createElement("button");
@@ -190,9 +193,9 @@ Albert.showPopup = function (el, correction, markEl) {
   const original = text.slice(correction.offset, correction.offset + correction.length);
   const extract = document.createElement("div");
   extract.className = "albert-popup-extract";
-  extract.textContent = AlbertI18n.t("correction.essayez", {
-    mot: (correction.suggestions && correction.suggestions[0]) || original,
-  });
+  Albert.ecrireAvecExtrait(extract, "correction.essayez", "mot",
+    (correction.suggestions && correction.suggestions[0]) || original,
+    langueTexte);
   body.appendChild(extract);
 
   /* Boutons de suggestion */
@@ -203,6 +206,7 @@ Albert.showPopup = function (el, correction, markEl) {
     const btn = document.createElement("button");
     btn.className = "albert-popup-suggestion";
     btn.textContent = sug;
+    btn.lang = langueTexte;
     btn.addEventListener("click", () => {
       Albert.applySuggestion(el, correction, sug);
       Albert.closePopup();

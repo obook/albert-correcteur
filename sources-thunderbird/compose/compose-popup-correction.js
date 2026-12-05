@@ -34,6 +34,7 @@ Albert.showCorrectionPopup = function (correction, markEl) {
   const popup = document.createElement("div");
   popup.className = "albert-popup" + (theme ? " " + theme : "");
   popup.setAttribute("role", "dialog");
+  popup.lang = AlbertI18n.langue;
   popup.setAttribute("aria-label", AlbertI18n.t("compose.suggeree"));
   popup.setAttribute("aria-modal", "true");
   const h2 = document.createElement("h2");
@@ -89,6 +90,8 @@ Albert.showCorrectionPopup = function (correction, markEl) {
   const msg = document.createElement("div");
   msg.className = "albert-popup-message";
   msg.textContent = correction.message || AlbertI18n.t("correction.erreurDetectee");
+  const langueTexte = Albert.composeState.lang || "fr";
+  if (correction.message) msg.lang = correction.local ? "fr" : langueTexte;
   msgRow.appendChild(msg);
 
   const ignoreBtn = document.createElement("button");
@@ -113,8 +116,8 @@ Albert.showCorrectionPopup = function (correction, markEl) {
   if (correction.suggestions && correction.suggestions.length) {
     const extract = document.createElement("div");
     extract.className = "albert-popup-extract";
-    extract.textContent = AlbertI18n.t("correction.essayez",
-      { mot: correction.suggestions[0] });
+    Albert.ecrireAvecExtrait(extract, "correction.essayez", "mot",
+      correction.suggestions[0], langueTexte);
     body.appendChild(extract);
   }
 
@@ -126,6 +129,7 @@ Albert.showCorrectionPopup = function (correction, markEl) {
       const btn = document.createElement("button");
       btn.className = "albert-popup-suggestion";
       btn.textContent = sug;
+      btn.lang = langueTexte;
       btn.addEventListener("click", (e) => {
         e.stopPropagation();
         Albert.applySuggestion(correction, sug);

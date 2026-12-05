@@ -349,6 +349,16 @@ async function main() {
     assert.deepStrictEqual(restes, []);
   });
 
+  await test("Les corrections locales sont marquées", () => {
+    const contexte = vm.createContext({});
+    vm.runInContext(lire("sources-commun/verification/regles-locales.js")
+      + "\n;globalThis.fusion = mergeCorrections;", contexte);
+    const resultat = plat(contexte.fusion(
+      [{ offset: 0, length: 2 }], [{ offset: 5, length: 2 }]));
+    assert.deepStrictEqual(resultat.map((c) => Boolean(c.local)),
+      [false, true]);
+  });
+
   console.log(`\n${reussis} test(s) réussi(s), ${echoues} échec(s)\n`);
   process.exit(echoues === 0 ? 0 : 1);
 }

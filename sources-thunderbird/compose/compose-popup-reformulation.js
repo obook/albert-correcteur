@@ -72,6 +72,7 @@ Albert.showReformulationPopup = function (originalText, result, personaLabel) {
   const popup = document.createElement("div");
   popup.className = "albert-popup" + (theme ? " " + theme : "");
   popup.setAttribute("role", "dialog");
+  popup.lang = AlbertI18n.langue;
   popup.setAttribute("aria-label", AlbertI18n.t("reformulation.titre"));
   popup.setAttribute("aria-modal", "true");
   const h2 = document.createElement("h2");
@@ -94,7 +95,9 @@ Albert.showReformulationPopup = function (originalText, result, personaLabel) {
 
   const origDiv = document.createElement("div");
   origDiv.className = "albert-popup-message";
-  origDiv.textContent = AlbertI18n.t("compose.original", { texte: originalText });
+  const langueTexte = (result && result.lang) || "fr";
+  Albert.ecrireAvecExtrait(origDiv, "compose.original", "texte",
+    originalText, langueTexte);
   popup.appendChild(origDiv);
 
   const corrections = (result && result.corrections) || [];
@@ -116,6 +119,7 @@ Albert.showReformulationPopup = function (originalText, result, personaLabel) {
         const msg = document.createElement("div");
         msg.className = "albert-popup-message";
         msg.textContent = c.message;
+        msg.lang = langueTexte;
         block.appendChild(msg);
       }
 
@@ -125,6 +129,7 @@ Albert.showReformulationPopup = function (originalText, result, personaLabel) {
         const btn = document.createElement("button");
         btn.className = "albert-popup-suggestion";
         btn.textContent = sug;
+        btn.lang = langueTexte;
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
           Albert.replaceSelection(sug);

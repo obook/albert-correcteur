@@ -40,7 +40,8 @@ browser.runtime.onMessage.addListener((message) => {
         + "le clic sur une suggestion ne pourra pas remplacer le texte. "
         + "L'\u00e9v\u00e9nement contextmenu n'a peut-\u00eatre pas \u00e9t\u00e9 capt\u00e9 dans ce cadre.");
     }
-    Albert.showReformulationPopup(message.originalText, suggestions, message.personaLabel);
+    Albert.showReformulationPopup(message.originalText, suggestions,
+      message.personaLabel, message.result.lang);
   }
 
   if (message.type === "translateGetSelection") {

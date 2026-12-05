@@ -67,6 +67,7 @@ Albert.renderCorrections = function (el) {
       : AlbertI18n.t("badge.aucuneErreur", { suffixe: langSuffix });
     const title = resultat + Albert.texteDuree(state.duree);
     state.badge.title = title;
+    state.badge.lang = AlbertI18n.langue;
     state.badge.setAttribute("aria-label", title);
   }
 
