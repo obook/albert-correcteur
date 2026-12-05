@@ -29,7 +29,7 @@
 
 /* Numéro de version à côté du nom, lu dans le manifest de la cible. */
 document.getElementById("titre").textContent +=
-  " " + browser.runtime.getManifest().version;
+  " v" + browser.runtime.getManifest().version;
 
 const form = document.getElementById("config-form");
 const apiKeyInput = document.getElementById("api-key");
