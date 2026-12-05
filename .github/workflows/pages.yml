@@ -34,6 +34,17 @@ jobs:
           gh release download --repo "$GITHUB_REPOSITORY"
           --pattern 'albert-correcteur-thunderbird-non-signe_*.xpi'
           --output site/albert-correcteur-thunderbird-non-signe.xpi
+      # Le nom du .xpi Firefox signé porte la version : le lien du bouton
+      # est écrit ici, vers la dernière release.
+      - name: Lien vers le dernier .xpi Firefox
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          URL=$(gh release view --repo "$GITHUB_REPOSITORY" --json assets \
+            -q '.assets[] | select(.name | startswith("albert-correcteur-firefox-signe_")) | .url')
+          [ -n "$URL" ] || { echo "ERREUR: aucun .xpi Firefox signé"; exit 1; }
+          sed -i "s|href=\"https://github.com/obook/albert-correcteur/releases/latest\"|href=\"${URL}\"|" site/index.html
+          grep -qF "href=\"${URL}\"" site/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
