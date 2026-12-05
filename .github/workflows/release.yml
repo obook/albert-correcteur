@@ -68,9 +68,6 @@ jobs:
           VERSION="${TAG#v}"
           sha256sum "albert-correcteur-thunderbird-non-signe_${VERSION}.xpi" \
             "albert-correcteur-chromium_${VERSION}.zip" > SHA256SUMS
-          # Copies sans numéro de version : le site les lie par
-          # releases/latest/download/<nom>, stable d'une version à l'autre.
-          cp "albert-correcteur-thunderbird-non-signe_${VERSION}.xpi" albert-correcteur-thunderbird-non-signe.xpi
           sed 's/^- Firefox :.*/- Firefox : en attente de la signature Mozilla/' \
             RELEASE_NOTES.md > notes.md
           gh release delete "${TAG}" --yes || true
@@ -80,7 +77,6 @@ jobs:
             --latest=false \
             "albert-correcteur-thunderbird-non-signe_${VERSION}.xpi" \
             "albert-correcteur-chromium_${VERSION}.zip" \
-            albert-correcteur-thunderbird-non-signe.xpi \
             SHA256SUMS
 
       # Entrée Thunderbird seule : celle de Firefox attend le fichier signé.
