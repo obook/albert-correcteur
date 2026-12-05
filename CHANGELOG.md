@@ -10,8 +10,8 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 ### Modifié
 - Le modèle recommandé et présélectionné est openweight-medium, plus
   rapide que le large. Un modèle déjà enregistré est conservé.
-- Les .xpi non signés, dont celui de Thunderbird, portent "-non-signe"
-  dans leur nom.
+- Les .xpi disent dans leur nom s'ils sont signés : "-signe" pour
+  Firefox, "-non-signe" pour les autres. Un seul fichier chacun.
 - Le titre de la fenêtre de réglage affiche la version précédée d'un "v".
 
 ### Corrigé

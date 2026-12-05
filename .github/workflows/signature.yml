@@ -33,7 +33,7 @@ jobs:
           TAG=$(gh release list --limit 1 --json tagName -q '.[0].tagName')
           VERSION="${TAG#v}"
           ID="albert-correcteur@ac-bordeaux.fr"
-          XPI="albert-correcteur-firefox_${VERSION}.xpi"
+          XPI="albert-correcteur-firefox-signe_${VERSION}.xpi"
           if gh release view "$TAG" --json assets -q '.assets[].name' | grep -qx "$XPI" \
             && jq -e --arg id "$ID" --arg v "$VERSION" \
               '.addons[$id].updates[0].version == $v' updates.json >/dev/null; then
@@ -58,20 +58,21 @@ jobs:
             "https://addons.mozilla.org/api/v5/addons/addon/${ID/@/%40}/versions/?filter=all_with_unlisted" \
             | jq -r --arg v "$VERSION" '.results[] | select(.version == $v) | .file.url // empty')
           [ -n "$URL" ] || { echo "ERREUR: $VERSION introuvable sur AMO"; exit 1; }
-          curl -sfL -o "$XPI" -H "Authorization: JWT ${JWT}" "$URL"
+          curl -sfL -o amo.xpi -H "Authorization: JWT ${JWT}" "$URL"
           # AMO sert le fichier non signé tant que l'examen est en cours.
-          if ! unzip -Z1 "$XPI" | grep -qx 'META-INF/mozilla.rsa'; then
+          if ! unzip -Z1 amo.xpi | grep -qx 'META-INF/mozilla.rsa'; then
             echo "::notice::$VERSION attend encore la signature de Mozilla"
             exit 0
           fi
-          unzip -p "$XPI" manifest.json | jq -e --arg id "$ID" --arg v "$VERSION" \
+          unzip -p amo.xpi manifest.json | jq -e --arg id "$ID" --arg v "$VERSION" \
             '.version == $v and .browser_specific_settings.gecko.id == $id' >/dev/null
 
-          cp "$XPI" albert-correcteur-firefox.xpi
+          # Le nom ne dit "signe" qu'après ces contrôles.
+          mv amo.xpi "$XPI"
           gh release download "$TAG" --pattern SHA256SUMS --clobber
           sed -i "/ ${XPI}\$/d" SHA256SUMS
           sha256sum "$XPI" >> SHA256SUMS
-          gh release upload "$TAG" "$XPI" albert-correcteur-firefox.xpi SHA256SUMS --clobber
+          gh release upload "$TAG" "$XPI" SHA256SUMS --clobber
           gh release view "$TAG" --json body -q .body \
             | sed 's/^- Firefox :.*/- Firefox : extension signée par Mozilla (.xpi)/' > notes.md
           # La release ne devient "latest", celle que le site propose, que
