@@ -53,7 +53,10 @@ Albert.initPopupDrag = function (popup, handle) {
      parviennent directement, même quand la page (Pronote) bloque la
      propagation de mousemove et mouseup avant le document. */
   zone.addEventListener("pointerdown", (e) => {
-    if (e.button !== 0 || e.target.closest("button, select, input")) return;
+    /* La liste de langue de la traduction est faite de <li> : captés,
+       leur clic partait au bandeau et le choix restait sans effet. */
+    if (e.button !== 0
+      || e.target.closest("button, select, input, [role=listbox]")) return;
     e.preventDefault();
     zone.setPointerCapture(e.pointerId);
     startX = e.clientX;
