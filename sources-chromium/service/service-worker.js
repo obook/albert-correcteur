@@ -26,6 +26,11 @@
 
 importScripts(
   "../lib/browser-shim.js",
+  "../util/i18n.js",
+  "../util/i18n/fr.js",
+  "../util/i18n/en.js",
+  "../util/i18n/es.js",
+  "../util/i18n/de.js",
 
   "../util/blancs.js",
   "../util/model-aliases.js",

@@ -27,6 +27,11 @@
 "use strict";
 
 const COMPOSE_JS = [
+  "util/i18n.js",
+  "util/i18n/fr.js",
+  "util/i18n/en.js",
+  "util/i18n/es.js",
+  "util/i18n/de.js",
   "compose/compose-state.js",
   /* Après compose-state.js : celui-ci remplace l'objet Albert en entier
      et effacerait les fonctions publiées ici. */
