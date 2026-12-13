@@ -4,7 +4,7 @@
  * Une seule fonction exposée au reste du service worker :
  *
  *   - fetchLimits()
- *       Interroge /v1/me pour obtenir les quotas (rpm, rpd, tpm,
+ *       Interroge /v1/limits (sinon /v1/me) pour obtenir les quotas (rpm, rpd, tpm,
  *       tpd) du modèle configuré, rattachés par [[limitsForModel]].
  *       Quand le rattachement échoue, la valeur la plus restrictive
  *       tous routeurs confondus est conservée. Cache 10 minutes.
@@ -69,16 +69,11 @@ async function fetchLimits() {
   if (!config.apiKey && config.apiBase === DEFAULT_API_BASE) return null;
 
   try {
-    const response = await fetch(`${config.apiBase}/v1/me`, {
-      headers: enteteApi(config),
-      /* Sans délai maximal, une API qui ne répond pas bloque tout ce
-         qui attend les limites, dont l'initialisation du compose. */
-      signal: AbortSignal.timeout(LIMITS_TIMEOUT_MS),
-    });
-    if (!response.ok) return cachedLimits;
-
-    const data = await response.json();
-    const rawLimits = data.limits || [];
+    /* Sans délai maximal, une API qui ne répond pas bloque tout ce
+       qui attend les limites, dont l'initialisation du compose. */
+    const { status, limits: rawLimits } = await lireLimitesCompte(config.apiBase,
+      enteteApi(config), AbortSignal.timeout(LIMITS_TIMEOUT_MS));
+    if (status !== 200) return cachedLimits;
 
     /* Les plafonds du modèle appelé plutôt que le plus bas du compte :
        le minimum est celui d'un modèle que l'extension n'appelle

@@ -79,6 +79,10 @@ function normalizeModelId(id) {
  * @returns {{rpm, rpd, tpm, tpd}|null} null si le rattachement échoue.
  */
 function limitsForModel(limits, models, modelId) {
+  /* /v1/limits (Albert 0.9.6) nomme le modèle de chaque plafond : pas
+     besoin de deviner par le rang. */
+  if ((limits || []).some((l) => l.model)) return limitsParNom(limits, models, modelId);
+
   const routeurs = new Map();
   for (const l of limits || []) {
     if (!routeurs.has(l.router_id)) routeurs.set(l.router_id, {});
@@ -99,6 +103,51 @@ function limitsForModel(limits, models, modelId) {
       && normalizeModelId(nom).toLowerCase() === cherche));
 
   return rang < 0 ? null : routeurs.get(rangs[rang]);
+}
+
+/* Plafonds d'un modèle dans les entrées de /v1/limits, cherché sous tous
+   ses noms : la configuration retient l'alias, l'API nomme le modèle par
+   l'id de /v1/models, un proxy sert le sien. */
+function limitsParNom(limits, models, modelId) {
+  const cherche = normalizeModelId(modelId || "").toLowerCase();
+  if (!cherche) return null;
+  const memeNom = (nom) => typeof nom === "string"
+    && normalizeModelId(nom).toLowerCase() === cherche;
+  const modele = (models || []).find((m) => [m.id]
+    .concat(Array.isArray(m.aliases) ? m.aliases : []).some(memeNom));
+
+  const plafonds = {};
+  for (const l of limits) {
+    if (memeNom(l.model) || (modele && l.model === modele.id)) plafonds[l.type] = l.value;
+  }
+  return Object.keys(plafonds).length ? plafonds : null;
+}
+
+/**
+ * Lit les plafonds du compte, à plat : [{ router_id, model, type, value }].
+ *
+ * Albert 0.9.6 les publie sur /v1/limits, modèle par modèle, et ne les
+ * met plus dans /v1/me. Les versions antérieures et llm-proxy, qui ne
+ * relaie pas /v1/limits, les donnent encore sur /v1/me, sans nom de
+ * modèle : repli sur cette route.
+ *
+ * @returns {Promise<{status: number, limits: Array}>} status 200 si l'une
+ *   des deux routes a répondu, sinon le statut de /v1/me.
+ */
+async function lireLimitesCompte(apiBase, headers, signal) {
+  const reponse = await fetch(`${apiBase}/v1/limits`, { headers, signal });
+  if (reponse.ok) {
+    const { data } = await reponse.json();
+    return {
+      status: 200,
+      limits: (data || []).flatMap((m) => (m.limits || []).map((l) => ({
+        router_id: m.router_id, model: m.model, type: l.type, value: l.value,
+      }))),
+    };
+  }
+  const repli = await fetch(`${apiBase}/v1/me`, { headers, signal });
+  if (!repli.ok) return { status: repli.status, limits: [] };
+  return { status: 200, limits: (await repli.json()).limits || [] };
 }
 
 /**
@@ -127,6 +176,7 @@ function limitsMinimum(rawLimits) {
    partagent déjà la portée globale : rien à publier. */
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
-    normalizeModelId, limitsForModel, limitsMinimum, DEFAULT_API_BASE,
+    normalizeModelId, limitsForModel, limitsMinimum, lireLimitesCompte,
+    DEFAULT_API_BASE,
   };
 }

@@ -7,6 +7,13 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Corrigé
+- Les limites du compte s'affichent de nouveau. Depuis la version 0.9.6 de
+  son API, Albert les publie sur `/v1/limits` et non plus sur `/v1/me` :
+  la fenêtre de réglage annonçait "Aucune limite déclarée" et le délai de
+  vérification retombait sur sa valeur par défaut. `/v1/me` reste lu en
+  repli, pour llm-proxy et les versions antérieures d'Albert.
+
 ## [0.9.16] - 2026-12-13
 
 ### Ajouté

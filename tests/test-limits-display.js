@@ -126,6 +126,37 @@ async function main() {
       "les lignes de quota doivent être ajoutées");
   });
 
+  await test("Albert 0.9.6 : plafonds lus sur /v1/limits", async () => {
+    const { fetchAndShowLimits, elements } = chargerPopupLimits({
+      "/v1/limits": {
+        body: {
+          data: [{
+            router_id: 9, model: "gpt-oss-120b",
+            limits: [
+              { type: "rpm", value: 50, remaining: 49 },
+              { type: "rpd", value: 5000, remaining: 4900 },
+            ],
+          }],
+        },
+      },
+      "/v1/me": { body: { id: 1, email: "x" } },
+      "/v1/models": {
+        body: { data: [{ id: "gpt-oss-120b", created: 1, aliases: ["openweight-large"] }] },
+      },
+      "/v1/usage": { body: { data: [] } },
+    });
+    elements["api-key"].value = "sk-test";
+    elements["model"].value = "openweight-large";
+
+    await fetchAndShowLimits();
+
+    assert.strictEqual(elements["limits-section"].hidden, false);
+    const textes = elements["limits-info"].enfants.map((e) => e.textContent
+      || (e.enfants || []).map((x) => x.textContent).join(" "));
+    assert.ok(textes.some((t) => t === AlbertI18n.t("limites.plafondsModele")),
+      "les plafonds doivent être ceux du modèle choisi : " + textes.join(" | "));
+  });
+
   await test("Motif affiché si /v1/me échoue", async () => {
     const { fetchAndShowLimits, elements } = chargerPopupLimits({
       "/v1/me": { ok: false, status: 401, body: {} },

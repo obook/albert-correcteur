@@ -124,5 +124,32 @@ test("Listes vides ou modèle vide : aucune déduction", () => {
   assert.strictEqual(limitsForModel(LIMITES, MODELES, ""), null);
 });
 
+/* /v1/limits (Albert 0.9.6) nomme le modèle par l'id de /v1/models. */
+const LIMITES_NOMMEES = [
+  { router_id: 9, model: "gpt-oss-120b", type: "rpm", value: 50 },
+  { router_id: 9, model: "gpt-oss-120b", type: "tpd", value: null },
+  { router_id: 4, model: "gemma-4-31b-it", type: "rpm", value: 100 },
+];
+const MODELES_096 = [
+  { id: "gemma-4-31b-it", created: 1, aliases: ["openweight-medium"] },
+  { id: "gpt-oss-120b", created: 2, aliases: ["openweight-large"] },
+];
+
+test("/v1/limits : rattachement par le nom, sans tenir compte du rang", () => {
+  assert.deepStrictEqual(
+    limitsForModel(LIMITES_NOMMEES, MODELES_096, "openweight-large"),
+    { rpm: 50, tpd: null }
+  );
+  assert.deepStrictEqual(
+    limitsForModel(LIMITES_NOMMEES, MODELES_096, "gemma-4-31b-it"), { rpm: 100 }
+  );
+});
+
+test("/v1/limits : modèle sans plafond publié, aucune déduction", () => {
+  assert.strictEqual(
+    limitsForModel(LIMITES_NOMMEES, MODELES_096, "openweight-small"), null
+  );
+});
+
 console.log(`\n${passed} passé(s), ${failed} échoué(s)`);
 process.exit(failed > 0 ? 1 : 0);
