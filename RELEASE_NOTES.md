@@ -1,9 +1,8 @@
-## Albert Correcteur v0.9.16
+## Albert Correcteur v0.9.17
 
-- L'interface existe en français, anglais, espagnol et allemand. Elle suit la langue du navigateur.
-- La fenêtre de réglage affiche le nombre de fautes corrigées, de textes reformulés et de textes traduits, ainsi qu'une estimation du temps de relecture gagné. Ces compteurs restent sur l'appareil. On les remet à zéro dans les paramètres.
-- Le modèle proposé par défaut est openweight-medium, plus rapide que le large.
-- Les consignes de reformulation et de traduction écartent d'autres tics de texte généré : virgule avant "et", tiret long, changement de guillemets.
+La fenêtre de réglage affichait "Aucune limite déclarée pour ce compte." et le délai de vérification ne suivait plus le quota du compte. Depuis la version 0.9.6 de son API, Albert publie les limites à un autre endroit : l'extension les y lit.
+
+Derrière llm-proxy, les limites restent absentes tant que le proxy ne relaie pas ce nouvel endroit.
 
 ### Téléchargements
 
