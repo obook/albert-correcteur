@@ -14,6 +14,14 @@ Ou un seul fichier :
 node tests/test-detect-language.js
 ```
 
+## Contrat de l'API d'Albert
+
+```bash
+node tests/contrat-api-albert.js
+```
+
+Les suites simulent les réponses d'Albert et restent au vert quand Albert change son format. Ce script lit le schéma public de l'API (`openapi.json`, sans clé) et vérifie les routes et les champs que le code utilise. Il passe par le réseau : `run-all.sh` ne le lance pas, la CI le lance chaque lundi (`contrat-api.yml`).
+
 ## Suites de tests
 
 | Fichier | Tests | Ce qui est vérifié |

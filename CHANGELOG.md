@@ -7,6 +7,12 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Ajouté
+- Test de contrat de l'API d'Albert, lancé chaque lundi par la CI : il lit
+  le schéma public et vérifie les routes et les champs dont l'extension
+  dépend. Les tests unitaires, qui simulent Albert, n'avaient pas vu le
+  déplacement des limites vers `/v1/limits`.
+
 ## [0.9.17] - 2026-12-13
 
 ### Corrigé
