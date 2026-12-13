@@ -105,6 +105,7 @@ Albert.applySuggestion = function (correction, suggestion) {
       }
     }
 
+    Albert.compterUsage("fautes");
     const state = Albert.composeState;
     if (state && state.corrections) {
       /* correction est une copie enrichie d'un index (compose-overlay.js),

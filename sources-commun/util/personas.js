@@ -49,7 +49,7 @@ const PERSONAS = [
     id: "formel",
     get label() { return AlbertI18n.t("persona.formel"); },
     description: "Courriers officiels, demandes institutionnelles.",
-    tone: "Registre formel et institutionnel. Vouvoiement systématique. Formules d'usage classiques (Madame, Monsieur ; Je vous prie d'agréer...). Phrases construites, lexique soutenu, aucune familiarité. Préserver la position hiérarchique sans servilité ni excès.",
+    tone: "Registre formel et institutionnel. Vouvoiement systématique. Formules d'usage classiques (Madame, Monsieur ; Je vous prie d'agréer...). Phrases construites, lexique soutenu mais précis, sans formule pompeuse ni mot rare, aucune familiarité. Préserver la position hiérarchique sans servilité ni excès.",
     example: "Madame, Monsieur, je sollicite par la présente un entretien afin d'évoquer l'avancement du projet en cours. Je vous prie d'agréer, Madame, Monsieur, l'expression de mes salutations distinguées.",
   },
   {
@@ -63,7 +63,7 @@ const PERSONAS = [
     id: "pedagogique",
     get label() { return AlbertI18n.t("persona.pedagogique"); },
     description: "Adresse à un élève, langage simple et encourageant.",
-    tone: "Registre simple, encourageant et motivant. Tutoiement. Phrases courtes et directes. Valoriser l'effort et la progression. Vocabulaire adapté à un public collège-lycée, sans jargon scolaire ou administratif.",
+    tone: "Registre simple, encourageant et motivant. Tutoiement. Phrases simples et directes, reliées entre elles plutôt que hachées. Valoriser l'effort et la progression. Vocabulaire adapté à un public collège-lycée, sans jargon scolaire ou administratif.",
     example: "Salut, je te propose qu'on prenne un moment ensemble cette semaine pour parler du projet. Tu choisis le créneau qui t'arrange.",
   },
   {

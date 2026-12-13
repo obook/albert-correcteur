@@ -50,6 +50,7 @@
   - Détection automatique de la langue source
   - Traduction automatique à l'ouverture dans la dernière langue choisie
   - Bouton "Copier" pour récupérer le résultat
+- Compteurs d'usage dans le popup de configuration : fautes corrigées, textes reformulés et traduits, temps de relecture économisé (estimation), remise à zéro dans les paramètres
 
 ## Prérequis
 
@@ -101,6 +102,7 @@ Voir [ARCHITECTURE.md](ARCHITECTURE.md) pour l'arborescence, les flux et les dé
 - Aucun appel réseau du code de l'extension en dehors du serveur API Albert configuré par l'utilisateur
 - Seul le contrôle de mise à jour, fait par Firefox et Thunderbird eux-mêmes, interroge `raw.githubusercontent.com` (`updates.json`), puis GitHub pour télécharger le `.xpi` : ni texte saisi ni clé API n'y sont envoyés
 - Détection de langue locale : réalisée côté client sans appel externe
+- Compteurs d'usage stockés uniquement dans le stockage local du navigateur, jamais transmis
 - Polices système uniquement (`-apple-system`, `Segoe UI`, etc.)
 - Les données saisies ne transitent que vers le serveur API Albert choisi
 

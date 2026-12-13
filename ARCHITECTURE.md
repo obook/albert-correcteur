@@ -44,6 +44,7 @@ albert-correcteur/
       citations.js                        <- Repérage du texte cité, écarté de la vérification
       lang-names.js                       <- Noms affichables des langues (fr, en, es, de)
       popup-focus.js                      <- Piège de focus des popups (RGAA)
+      stats.js                            <- Compteurs d'usage locaux (Albert.compterUsage)
 
     notification/                         <- Messages temporaires
       toast.js                            <- Toast partagé (icône seulement si ICON_URL défini)
@@ -71,7 +72,8 @@ albert-correcteur/
       popup-status.js                     <- Messages de statut
       popup-models.js                     <- Chargement des modèles
       popup-limits.js                     <- Limites du compte
-      popup-settings.*                    <- Page paramètres (thème, dictionnaire)
+      popup-stats.js                      <- Compteurs d'usage et temps gagné
+      popup-settings.*                    <- Page paramètres (thème, dictionnaire, compteurs)
 
   sources-firefox/                        <- Code spécifique Firefox
     manifest.json                         <- Manifeste Firefox (Manifest V2)

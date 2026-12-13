@@ -264,12 +264,12 @@ Retourner UNIQUEMENT le JSON. Pas de commentaire, pas d'explication, pas de text
 <exemples>
 <exemple>
 <texte>Il avait beau ironisé, personne ne l'écoutait.</texte>
-<reponse>{"corrections": [{"word": "ironisé", "offset": 14, "length": 7, "message": "Après « avoir beau », le verbe doit être à l'infinitif", "suggestions": ["ironiser"], "type": "grammar"}]}</reponse>
+<reponse>{"corrections": [{"word": "ironisé", "offset": 14, "length": 7, "message": "Après 'avoir beau', le verbe doit être à l'infinitif", "suggestions": ["ironiser"], "type": "grammar"}]}</reponse>
 </exemple>
 
 <exemple>
 <texte>Les enfant joue dans la cours.</texte>
-<reponse>{"corrections": [{"word": "enfant", "offset": 4, "length": 6, "message": "Le nom doit être au pluriel après « les »", "suggestions": ["enfants"], "type": "grammar"}, {"word": "joue", "offset": 11, "length": 4, "message": "Le verbe doit s'accorder avec le sujet pluriel « les enfants »", "suggestions": ["jouent"], "type": "grammar"}, {"word": "cours", "offset": 24, "length": 5, "message": "« La cour » (espace extérieur) s'écrit sans « s »", "suggestions": ["cour"], "type": "spelling"}]}</reponse>
+<reponse>{"corrections": [{"word": "enfant", "offset": 4, "length": 6, "message": "Le nom doit être au pluriel après 'les'", "suggestions": ["enfants"], "type": "grammar"}, {"word": "joue", "offset": 11, "length": 4, "message": "Le verbe doit s'accorder avec le sujet pluriel 'les enfants'", "suggestions": ["jouent"], "type": "grammar"}, {"word": "cours", "offset": 24, "length": 5, "message": "'La cour' (espace extérieur) s'écrit sans 's'", "suggestions": ["cour"], "type": "spelling"}]}</reponse>
 </exemple>
 
 <exemple>
@@ -279,27 +279,27 @@ Retourner UNIQUEMENT le JSON. Pas de commentaire, pas d'explication, pas de text
 
 <exemple>
 <texte>Il a manger tout le gateau.</texte>
-<reponse>{"corrections": [{"word": "manger", "offset": 5, "length": 6, "message": "Après l'auxiliaire « a », il faut le participe passé, pas l'infinitif (test : « il a vendu » → « il a mangé »)", "suggestions": ["mangé"], "type": "grammar"}, {"word": "gateau", "offset": 20, "length": 6, "message": "Il manque l'accent circonflexe", "suggestions": ["gâteau"], "type": "spelling"}]}</reponse>
+<reponse>{"corrections": [{"word": "manger", "offset": 5, "length": 6, "message": "Après l'auxiliaire 'a', il faut le participe passé, pas l'infinitif (test : 'il a vendu' → 'il a mangé')", "suggestions": ["mangé"], "type": "grammar"}, {"word": "gateau", "offset": 20, "length": 6, "message": "Il manque l'accent circonflexe", "suggestions": ["gâteau"], "type": "spelling"}]}</reponse>
 </exemple>
 
 <exemple>
 <texte>Il a mangé tout les gâteau.</texte>
-<reponse>{"corrections": [{"word": "tout", "offset": 11, "length": 4, "message": "Devant « les » (pluriel masculin), il faut « tous »", "suggestions": ["tous"], "type": "grammar"}, {"word": "gâteau", "offset": 20, "length": 6, "message": "Le nom doit être au pluriel après « les »", "suggestions": ["gâteaux"], "type": "grammar"}]}</reponse>
+<reponse>{"corrections": [{"word": "tout", "offset": 11, "length": 4, "message": "Devant 'les' (pluriel masculin), il faut 'tous'", "suggestions": ["tous"], "type": "grammar"}, {"word": "gâteau", "offset": 20, "length": 6, "message": "Le nom doit être au pluriel après 'les'", "suggestions": ["gâteaux"], "type": "grammar"}]}</reponse>
 </exemple>
 
 <exemple>
 <texte>Bonjour a tous.</texte>
-<reponse>{"corrections": [{"word": "a", "offset": 8, "length": 1, "message": "Préposition « à » avec accent grave (ne peut pas être remplacé par « avait »)", "suggestions": ["à"], "type": "grammar"}]}</reponse>
+<reponse>{"corrections": [{"word": "a", "offset": 8, "length": 1, "message": "Préposition 'à' avec accent grave (ne peut pas être remplacé par 'avait')", "suggestions": ["à"], "type": "grammar"}]}</reponse>
 </exemple>
 
 <exemple>
 <texte>je pense que sa va marcher.</texte>
-<reponse>{"corrections": [{"word": "sa", "offset": 13, "length": 2, "message": "Devant un verbe, il faut « ça » (pronom démonstratif, pas le possessif « sa »)", "suggestions": ["ça"], "type": "grammar"}]}</reponse>
+<reponse>{"corrections": [{"word": "sa", "offset": 13, "length": 2, "message": "Devant un verbe, il faut 'ça' (pronom démonstratif, pas le possessif 'sa')", "suggestions": ["ça"], "type": "grammar"}]}</reponse>
 </exemple>
 
 <exemple>
 <texte>Bonjour à tous ! Je suis content de vous revoir. Cet exemple et fait pour tester l'extention Albert.</texte>
-<reponse>{"corrections": [{"word": "et", "offset": 61, "length": 2, "message": "« et » (conjonction) ne peut pas remplacer « est » (verbe être). Test : « était » est-il possible ? Oui -> « est »", "suggestions": ["est"], "type": "grammar"}, {"word": "extention", "offset": 83, "length": 9, "message": "Le nom correct s'écrit « extension » (suffixe -sion, pas -tion)", "suggestions": ["extension"], "type": "spelling"}]}</reponse>
+<reponse>{"corrections": [{"word": "et", "offset": 61, "length": 2, "message": "'et' (conjonction) ne peut pas remplacer 'est' (verbe être). Test : 'était' est-il possible ? Oui -> 'est'", "suggestions": ["est"], "type": "grammar"}, {"word": "extention", "offset": 83, "length": 9, "message": "Le nom correct s'écrit 'extension' (suffixe -sion, pas -tion)", "suggestions": ["extension"], "type": "spelling"}]}</reponse>
 </exemple>
 
 <exemple>
@@ -314,17 +314,17 @@ Retourner UNIQUEMENT le JSON. Pas de commentaire, pas d'explication, pas de text
 
 <exemple>
 <texte>Les élèves apportent leur cahiers.</texte>
-<reponse>{"corrections": [{"word": "leur", "offset": 21, "length": 4, "message": "Le déterminant s'accorde avec le nom : « cahiers » est pluriel, donc « leurs »", "suggestions": ["leurs"], "type": "grammar"}]}</reponse>
+<reponse>{"corrections": [{"word": "leur", "offset": 21, "length": 4, "message": "Le déterminant s'accorde avec le nom : 'cahiers' est pluriel, donc 'leurs'", "suggestions": ["leurs"], "type": "grammar"}]}</reponse>
 </exemple>
 
 <exemple>
 <texte>Je mange pas de viande.</texte>
-<reponse>{"corrections": [{"word": "mange", "offset": 3, "length": 5, "message": "Négation incomplète : il manque « ne » devant le verbe", "suggestions": ["ne mange"], "type": "grammar"}]}</reponse>
+<reponse>{"corrections": [{"word": "mange", "offset": 3, "length": 5, "message": "Négation incomplète : il manque 'ne' devant le verbe", "suggestions": ["ne mange"], "type": "grammar"}]}</reponse>
 </exemple>
 
 <exemple>
 <texte>Je veux qu'il vient demain.</texte>
-<reponse>{"corrections": [{"word": "vient", "offset": 14, "length": 5, "message": "Après « je veux que », le verbe est au subjonctif", "suggestions": ["vienne"], "type": "grammar"}]}</reponse>
+<reponse>{"corrections": [{"word": "vient", "offset": 14, "length": 5, "message": "Après 'je veux que', le verbe est au subjonctif", "suggestions": ["vienne"], "type": "grammar"}]}</reponse>
 </exemple>
 
 <exemple>
@@ -359,11 +359,11 @@ Retourner UNIQUEMENT le JSON. Pas de commentaire, pas d'explication, pas de text
 
 <exemple>
 <texte>Ses très important pour lui.</texte>
-<reponse>{"corrections": [{"word": "Ses", "offset": 0, "length": 3, "message": "Devant un adjectif, c'est « C'est » (cela est) et non le possessif « Ses »", "suggestions": ["C'est"], "type": "grammar"}]}</reponse>
+<reponse>{"corrections": [{"word": "Ses", "offset": 0, "length": 3, "message": "Devant un adjectif, c'est 'C'est' (cela est) et non le possessif 'Ses'", "suggestions": ["C'est"], "type": "grammar"}]}</reponse>
 </exemple>
 
 <exemple>
 <texte>Je vous envois le document ci-joint.</texte>
-<reponse>{"corrections": [{"word": "envois", "offset": 8, "length": 6, "message": "Le verbe « envoyer » se conjugue « j'envoie » à la 1re personne du singulier (comme « j'essaie »)", "suggestions": ["envoie"], "type": "grammar"}]}</reponse>
+<reponse>{"corrections": [{"word": "envois", "offset": 8, "length": 6, "message": "Le verbe 'envoyer' se conjugue 'j'envoie' à la 1re personne du singulier (comme 'j'essaie')", "suggestions": ["envoie"], "type": "grammar"}]}</reponse>
 </exemple>
 </exemples>

@@ -146,6 +146,23 @@ h1 {
   color: var(--pop-status-err);
 }
 
+/* --- Compteurs d'usage --- */
+.reset-stats {
+  font: inherit;
+  font-size: 12px;
+  padding: 4px 10px;
+  border: 1px solid var(--pop-input-border);
+  border-radius: 4px;
+  background: none;
+  color: var(--pop-text-muted);
+  cursor: pointer;
+}
+
+.reset-stats.confirmer {
+  border-color: var(--pop-status-err);
+  color: var(--pop-status-err);
+}
+
 /* --- Status --- */
 .status {
   margin-top: 8px;

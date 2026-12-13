@@ -57,7 +57,7 @@ const REGLES_LOCALES = [
     ),
     length: 4,
     suggestions: ["tous"],
-    message: "Devant un déterminant pluriel, il faut « tous ».",
+    message: "Devant un déterminant pluriel, il faut 'tous'.",
     type: "grammar",
   },
   {
@@ -67,7 +67,7 @@ const REGLES_LOCALES = [
     ),
     length: 5,
     suggestions: ["toutes"],
-    message: "Devant un déterminant pluriel, il faut « toutes ».",
+    message: "Devant un déterminant pluriel, il faut 'toutes'.",
     type: "grammar",
   },
   {
@@ -77,7 +77,7 @@ const REGLES_LOCALES = [
     ),
     length: 2,
     suggestions: ["ça"],
-    message: "Devant un verbe, c'est « ça » (pronom démonstratif), pas le possessif « sa ».",
+    message: "Devant un verbe, c'est 'ça' (pronom démonstratif), pas le possessif 'sa'.",
     type: "grammar",
   },
 ];
