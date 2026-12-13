@@ -3,7 +3,7 @@
  *
  * Deux sections affichées dans le bloc "Limites du compte" :
  *
- *   1. Plafonds du modèle sélectionné (depuis /v1/me)
+ *   1. Plafonds du modèle sélectionné (depuis /v1/limits, sinon /v1/me)
  *      Quotas rpm/rpd/tpm/tpd, rattachés au modèle par
  *      [[limitsForModel]]. Si le rattachement échoue, la valeur la
  *      plus restrictive du compte est affichée, sous un titre qui le
@@ -188,20 +188,17 @@ async function fetchAndShowLimits() {
      Sans clé ni URL personnalisée, Albert répondrait 401. */
   if (!apiKey && apiBase === DEFAULT_API_BASE) return;
   try {
-    const response = await fetch(`${apiBase}/v1/me`, {
-      headers: apiKey ? { Authorization: `Bearer ${apiKey}` } : {},
-    });
-    if (!response.ok) {
-      /* /v1/me est propre à Albert : un endpoint compatible OpenAI
+    const { status, limits: rawLimits } = await lireLimitesCompte(apiBase,
+      apiKey ? { Authorization: `Bearer ${apiKey}` } : {});
+    if (status !== 200) {
+      /* Ces routes sont propres à Albert : un endpoint compatible OpenAI
          répond 404 sans que rien ne soit en panne. */
-      showLimitsMessage(response.status === 404
+      showLimitsMessage(status === 404
         ? AlbertI18n.t("limites.nonPubliees")
-        : AlbertI18n.t("limites.indisponiblesHttp", { statut: response.status }));
+        : AlbertI18n.t("limites.indisponiblesHttp", { statut: status }));
       return;
     }
 
-    const data = await response.json();
-    const rawLimits = data.limits || [];
     if (rawLimits.length === 0) {
       showLimitsMessage(AlbertI18n.t("limites.aucune"));
       return;
