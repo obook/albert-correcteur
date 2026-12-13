@@ -7,9 +7,15 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+## [0.9.16] - 2026-12-13
+
 ### Ajouté
 - L'interface existe en français, anglais, espagnol et allemand. Elle suit
   la langue du navigateur, avec le français par défaut.
+- La fenêtre de réglage montre ce que l'extension a apporté : fautes
+  corrigées, textes reformulés et traduits, avec une estimation du temps
+  de relecture économisé. Les compteurs restent sur l'appareil et se remettent
+  à zéro depuis les paramètres.
 
 ### Modifié
 - Le modèle recommandé et présélectionné est openweight-medium, plus

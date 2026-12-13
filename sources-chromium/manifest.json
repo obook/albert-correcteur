@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Albert Correcteur",
-  "version": "0.9.15",
+  "version": "0.9.16",
   "default_locale": "fr",
   "description": "__MSG_description__",
   "author": "Olivier Booklage",
