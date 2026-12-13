@@ -7,6 +7,8 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+## [0.9.17] - 2026-12-13
+
 ### Corrigé
 - Les limites du compte s'affichent de nouveau. Depuis la version 0.9.6 de
   son API, Albert les publie sur `/v1/limits` et non plus sur `/v1/me` :
