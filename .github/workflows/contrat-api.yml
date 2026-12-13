@@ -1,0 +1,23 @@
+name: contrat-api
+
+# Vérifie chaque lundi que l'API d'Albert sert encore les routes et les
+# champs dont l'extension dépend (tests/contrat-api-albert.js). Un échec
+# déclenche le courriel d'échec de GitHub.
+
+on:
+  schedule:
+    - cron: "23 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contrat:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tests/contrat-api-albert.js
