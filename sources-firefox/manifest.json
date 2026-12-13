@@ -81,6 +81,7 @@
         "util/i18n/de.js",
         "util/ui-root.js",
         "etat/albert-state.js",
+        "util/stats.js",
         "util/blancs.js",
         "etat/albert-fields.js",
         "etat/albert-paragraphes.js",

@@ -59,6 +59,7 @@ window.Albert = {
 <script src="${source("util", "i18n", "fr.js")}"></script>
 <script src="${source("util", "i18n", "en.js")}"></script>
 <script src="${source("popup-contenu", "popup-layout.js")}"></script>
+<script src="${source("util", "stats.js")}"></script>
 <script src="${source("popup-contenu", "popup-traduction.js")}"></script>
 <script>AlbertI18n.pret.then(() => Albert.showTranslationPopup("bonjour"));
 </script>`;

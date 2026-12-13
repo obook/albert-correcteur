@@ -205,6 +205,7 @@ Albert.replaceSelection = function (text) {
     const body = Albert.getComposeBody();
     if (body) body.normalize();
   }
+  Albert.compterUsage("reformulations");
 };
 
 /* La fermeture par Échap est centralisée dans compose-popup-utils.js. */

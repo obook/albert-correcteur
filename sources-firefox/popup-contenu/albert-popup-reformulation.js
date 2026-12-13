@@ -160,6 +160,7 @@ Albert.applyReformulation = function (originalText, replacement) {
       Albert.showToast(AlbertI18n.t("toast.reformulationImpossible"), 3000);
     } else {
       Albert.remplacerDansChamp(el, idx, idx + originalText.length, replacement);
+      Albert.compterUsage("reformulations");
     }
   } else if (saved && saved.type === "range") {
     const host = saved.host;
@@ -180,6 +181,7 @@ Albert.applyReformulation = function (originalText, replacement) {
       range.insertNode(document.createTextNode(replacement));
       sel.collapseToEnd();
     }
+    Albert.compterUsage("reformulations");
   }
 
   Albert.savedSelection = null;

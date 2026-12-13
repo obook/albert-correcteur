@@ -13,6 +13,16 @@
     <h1 id="titre">Albert Correcteur</h1>
   </div>
 
+  <div id="stats" class="stats" hidden>
+    <div class="stats-tuiles">
+      <div id="stats-fautes" class="stats-tuile"><strong></strong><span></span></div>
+      <div id="stats-reformulations" class="stats-tuile"><strong></strong><span></span></div>
+      <div id="stats-traductions" class="stats-tuile"><strong></strong><span></span></div>
+    </div>
+    <p id="stats-resume" class="stats-resume"></p>
+    <a href="#" id="stats-soutenir" class="stats-soutenir" data-i18n="popup.soutenir">☕ Soutenir le développement</a>
+  </div>
+
   <form id="config-form" autocomplete="off">
     <label for="api-base" data-i18n="popup.urlApi">URL de l'API</label>
     <!-- autocomplete="url" et non off : sans jeton explicite, Firefox prend
@@ -56,7 +66,7 @@
     <span data-i18n="popup.auteur">Développé par Olivier Booklage - </span><a href="https://github.com/obook/albert-correcteur" target="_blank">github.com</a>
   </div>
 
-  <div class="donate">
+  <div id="donate" class="donate">
     <div class="donate-title" data-i18n="popup.soutenir">☕ Soutenir le développement</div>
     <img src="qrcode.png" alt="QR code PayPal pour soutenir Albert Correcteur" class="donate-qr" data-i18n-alt="popup.qrcode">
     <p class="donate-help" data-i18n="popup.don">
@@ -74,6 +84,7 @@
   <script src="popup-status.js"></script>
   <script src="popup-models.js"></script>
   <script src="popup-limits.js"></script>
+  <script src="popup-stats.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

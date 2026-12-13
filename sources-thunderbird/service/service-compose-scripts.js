@@ -36,6 +36,7 @@ const COMPOSE_JS = [
   /* Après compose-state.js : celui-ci remplace l'objet Albert en entier
      et effacerait les fonctions publiées ici. */
   "util/blancs.js",
+  "util/stats.js",
   "compose/compose-utils.js",
   "util/ui-root.js",
   "util/inner-text.js",

@@ -7,6 +7,7 @@
  *   - De fixer la langue de correction par défaut (ou de la laisser deviner).
  *   - De consulter et gérer le dictionnaire personnel (mots ignorés
  *     par le correcteur).
+ *   - De remettre à zéro les compteurs d'usage (util/stats.js).
  *
  * Auteur : O. Booklage
  * Date : avril 2026
@@ -84,6 +85,32 @@ async function loadIgnoredWords() {
     tag.appendChild(removeBtn);
     ignoredWordsDiv.appendChild(tag);
   }
+}
+
+/* --- Compteurs d'usage --- */
+
+/* Confirmation en deux clics : confirm() est mal pris en charge dans
+   les popups d'extension. */
+const resetStatsBtn = document.getElementById("reset-stats");
+let resetStatsTimer = null;
+
+resetStatsBtn.addEventListener("click", async () => {
+  if (!resetStatsTimer) {
+    resetStatsBtn.textContent = AlbertI18n.t("reglages.statsConfirmer");
+    resetStatsBtn.classList.add("confirmer");
+    resetStatsTimer = setTimeout(annulerResetStats, 5000);
+    return;
+  }
+  annulerResetStats();
+  await browser.storage.local.remove("stats");
+  showStatus(AlbertI18n.t("reglages.statsRemis"));
+});
+
+function annulerResetStats() {
+  clearTimeout(resetStatsTimer);
+  resetStatsTimer = null;
+  resetStatsBtn.textContent = AlbertI18n.t("reglages.statsRaz");
+  resetStatsBtn.classList.remove("confirmer");
 }
 
 AlbertI18n.pret.then(() => {

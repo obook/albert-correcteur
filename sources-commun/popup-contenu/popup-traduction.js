@@ -112,6 +112,7 @@ Albert.doTranslate = async function (texte, langueCible, elements) {
       + " → " + Albert.nomLangue(langueCible, true);
   }
   resultat.textContent = reponse.translation;
+  Albert.compterUsage("traductions");
   resultat.setAttribute("lang", langueCible);
   resultat.style.display = "block";
   copie.style.display = "inline-block";

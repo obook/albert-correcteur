@@ -16,6 +16,7 @@
  *   - popup-status.js  (showStatus)
  *   - popup-models.js  (fetchModels, modelSelect)
  *   - popup-limits.js  (fetchAndShowLimits)
+ *   - popup-stats.js   (afficherStats)
  *
  * Auteur : O. Booklage
  * Date : avril 2026
@@ -39,6 +40,7 @@ const apiBaseInput = document.getElementById("api-base");
 
 AlbertI18n.pret.then(async () => {
   AlbertI18n.appliquer(document);
+  afficherStats();
   const result = await browser.storage.local.get(["apiKey", "apiBase", "model"]);
   if (result.apiKey) apiKeyInput.value = result.apiKey;
   apiBaseInput.value = result.apiBase || DEFAULT_API_BASE;

@@ -24,6 +24,58 @@ body {
   margin-bottom: 16px;
 }
 
+/* --- Compteurs d'usage (popup-stats.js) --- */
+.stats {
+  margin: -6px 0 14px;
+  padding: 10px;
+  background: var(--pop-section-bg);
+  border: 1px solid var(--pop-link-tint);
+  border-radius: 10px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--pop-text-dim);
+}
+
+.stats-tuiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.stats-tuile {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 4px;
+  background: var(--pop-bg);
+  border: 1px solid var(--pop-link-tint);
+  border-radius: 6px;
+}
+
+.stats-tuile strong {
+  font-size: 19px;
+  color: var(--pop-link);
+}
+
+.stats-tuile.zero {
+  opacity: 0.6;
+  cursor: help;
+}
+
+.stats-resume {
+  margin: 6px 0 2px;
+  cursor: help;
+}
+
+.stats-soutenir {
+  color: var(--pop-link);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.stats-soutenir:hover {
+  text-decoration: underline;
+}
+
 .logo {
   width: 32px;
   height: 32px;

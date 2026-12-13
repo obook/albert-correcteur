@@ -138,6 +138,7 @@ Albert.applySuggestion = async function (el, correction, suggestion) {
     realOffset = await Albert._applyInContentEditable(el, correction, suggestion, state);
   }
   if (realOffset === -1) return;
+  Albert.compterUsage("fautes");
 
   /* Retirer la correction appliquée et ajuster les offsets des suivantes */
   Albert._updateRemainingCorrections(state, correction, suggestion, realOffset);
