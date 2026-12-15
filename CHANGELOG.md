@@ -7,6 +7,16 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+## [0.9.18] - 2026-12-15
+
+### Corrigé
+- Un modèle qu'Albert ne propose plus est remplacé par openweight-medium.
+  L'extension vérifie la liste des modèles au démarrage, à l'installation
+  et quand Albert répond 404, puis refait l'appel. Avant, chaque correction
+  échouait tant qu'on ne réenregistrait pas la configuration.
+- Thunderbird : dans une réponse rédigée en texte brut, la citation n'est
+  plus envoyée à Albert ni soulignée.
+
 ### Ajouté
 - Test de contrat de l'API d'Albert, lancé chaque lundi par la CI : il lit
   le schéma public et vérifie les routes et les champs dont l'extension
