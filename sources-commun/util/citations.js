@@ -20,6 +20,7 @@
  *
  * Marqueurs reconnus :
  *   - blockquote[type=cite] : citation posée par le client de messagerie ;
+ *   - span[_moz_quote]      : citation en composition texte brut ;
  *   - moz-signature         : signature HTML ;
  *   - moz-txt-sig           : signature en composition texte brut ;
  *   - moz-forward-container : corps d'un message transféré ;
@@ -79,6 +80,11 @@ function motifCitation(el) {
   const attribut = (nom) => (el.getAttribute ? el.getAttribute(nom) : null);
 
   if (el.tagName === "BLOCKQUOTE" && attribut("type") === "cite") return "citation";
+  /* En texte brut, Thunderbird ne pose pas de blockquote : il range la
+     citation dans un span marqué _moz_quote (HTMLEditor::
+     InsertAsPlaintextQuotation). L'attribut disparaît à l'enregistrement
+     du message, mais il est bien là pendant la rédaction. */
+  if (attribut("_moz_quote") === "true") return "citation";
 
   const classes = " " + (el.className || "") + " ";
   for (const classe of CLASSES_CITATION) {
