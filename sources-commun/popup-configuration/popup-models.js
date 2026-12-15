@@ -18,9 +18,9 @@
 
 "use strict";
 
-/* openweight-medium : nettement plus rapide que le large et assez fiable
-   pour la correction courante. */
-const RECOMMENDED_MODEL = "openweight-medium";
+/* MODELE_CONSEILLE vient de util/model-aliases.js : le service worker
+   s'en sert aussi pour remplacer un modèle disparu. */
+const RECOMMENDED_MODEL = MODELE_CONSEILLE;
 
 /* Temps de réponse typiques d'une correction courte, relevés le
    2026-11-18 via llm-proxy. Ils varient avec la charge d'Albert. */

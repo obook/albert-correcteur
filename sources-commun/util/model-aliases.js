@@ -31,6 +31,11 @@
    le service worker et dans la popup de configuration. */
 const DEFAULT_API_BASE = "https://albert.api.etalab.gouv.fr";
 
+/* Modèle conseillé : présélectionné dans la popup et repli quand le
+   modèle enregistré disparaît d'Albert. openweight-medium est nettement
+   plus rapide que le large et assez fiable pour la correction courante. */
+const MODELE_CONSEILLE = "openweight-medium";
+
 /* Clés en minuscules pour permettre une recherche insensible à la casse. */
 const CANONICAL_TO_ALIAS = {
   "openai/gpt-oss-120b": "openweight-large",
@@ -55,6 +60,28 @@ function normalizeModelId(id) {
   if (lower in CANONICAL_TO_ALIAS) return CANONICAL_TO_ALIAS[lower];
   if (lower.startsWith("openweight-")) return lower;
   return id;
+}
+
+/**
+ * Modèle à enregistrer à la place d'un modèle qu'Albert ne sert plus.
+ *
+ * Un modèle retiré ou renommé sous son id canonique fait échouer toute
+ * correction, sans que la popup le dise tant qu'on ne l'ouvre pas. On
+ * bascule alors sur le modèle conseillé, mais seulement s'il figure dans
+ * la liste : un proxy local ne le sert pas, et son choix reste intact.
+ *
+ * @param {string} modele   - Modèle enregistré (alias ou id canonique).
+ * @param {Array}  entrees  - Champ `data` de /v1/models.
+ * @returns {?string} Le modèle conseillé, ou null s'il n'y a rien à changer.
+ */
+function modeleDeRemplacement(modele, entrees) {
+  if (!modele || !Array.isArray(entrees)) return null;
+  const noms = new Set(entrees.flatMap((m) => [m.id]
+    .concat(Array.isArray(m.aliases) ? m.aliases : [])
+    .filter((n) => typeof n === "string")
+    .map((n) => normalizeModelId(n).toLowerCase())));
+  if (!noms.has(MODELE_CONSEILLE)) return null;
+  return noms.has(normalizeModelId(modele).toLowerCase()) ? null : MODELE_CONSEILLE;
 }
 
 /**
@@ -177,6 +204,6 @@ function limitsMinimum(rawLimits) {
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     normalizeModelId, limitsForModel, limitsMinimum, lireLimitesCompte,
-    DEFAULT_API_BASE,
+    modeleDeRemplacement, DEFAULT_API_BASE, MODELE_CONSEILLE,
   };
 }

@@ -253,6 +253,11 @@ async function checkText(text, mode, personaId, langue) {
         return { error: AlbertI18n.t("erreur.cle", { statut: response.status }) };
       }
       AlbertLog.error("checkText:", mode, "API", response.status, "-", detail.slice(0, 500));
+      /* Modèle disparu : passer au modèle conseillé et refaire l'appel.
+         Pas de boucle possible, le modèle conseillé figure dans la liste. */
+      if (response.status === 404 && await remplacerModeleDisparu()) {
+        return checkText(text, mode, personaId, langue);
+      }
       return { error: messageErreurHttp(response.status, effectiveModel) };
     }
 
@@ -384,6 +389,9 @@ async function translateText(text, targetLang) {
         return { error: AlbertI18n.t("erreur.cle", { statut: response.status }) };
       }
       AlbertLog.error("translateText: API", response.status, "-", detail.slice(0, 500));
+      if (response.status === 404 && await remplacerModeleDisparu()) {
+        return translateText(text, targetLang);
+      }
       return { error: messageErreurHttp(response.status, effectiveModel) };
     }
 
