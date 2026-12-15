@@ -27,7 +27,7 @@ des paquets identiques. Windows ne fournissant pas de commande `zip`, il délèg
 albert-correcteur/
   sources-commun/                                <- Code partagé (toutes les cibles)
     service/                              <- Scripts de fond communs
-      service-config.js                   <- Chargement de la configuration (clé, modèle, URL)
+      service-config.js                   <- Configuration (clé, modèle, URL), remplacement d'un modèle disparu
       service-langue.js                   <- Détection de langue locale (RGPD)
       service-prompts.js                  <- Chargement et construction des prompts
       service-limites.js                  <- Cache des limites du compte (/v1/limits)
@@ -38,7 +38,7 @@ albert-correcteur/
       rolling-window.js                   <- Classe Albert.RollingWindow (fenêtre glissante 60 s)
 
     util/                                 <- Utilitaires partagés
-      model-aliases.js                    <- Table canonique -> alias, DEFAULT_API_BASE
+      model-aliases.js                    <- Table canonique -> alias, DEFAULT_API_BASE, MODELE_CONSEILLE
       personas.js                         <- Personas de reformulation
       inner-text.js                       <- Correspondance offsets innerText <-> nœuds texte
       citations.js                        <- Repérage du texte cité, écarté de la vérification
@@ -203,7 +203,7 @@ Les 5 fichiers de `sources-commun/service/` sont communs aux deux extensions. Ch
 
 | Ordre | Module | Répertoire | Rôle |
 |-------|--------|------------|------|
-| 1 | `service-config.js` | `sources-commun/service/` | Chargement de la configuration |
+| 1 | `service-config.js` | `sources-commun/service/` | Chargement de la configuration, remplacement d'un modèle disparu |
 | 2 | `service-langue.js` | `sources-commun/service/` | Détection de langue locale (RGPD) |
 | 3 | `service-prompts.js` | `sources-commun/service/` | Chargement et construction des prompts |
 | 4 | `service-limites.js` | `sources-commun/service/` | Cache et récupération des limites du compte |
@@ -288,6 +288,8 @@ Les 5 fichiers de `sources-commun/service/` sont communs aux deux extensions. Ch
   compose/compose-check.js (triggerCheck)
          |
          +-- Annule la requête précédente si le texte a changé
+         +-- util/citations.js : écarte citation et signature
+         |     (blockquote[type=cite] en HTML, span[_moz_quote] en texte brut)
          |
          v
   service/service-api.js (checkText) [code partagé]
@@ -415,6 +417,16 @@ Les 5 fichiers de `sources-commun/service/` sont communs aux deux extensions. Ch
          +-- Toast avec type de limite + délai à attendre
          +-- selectEffectiveModel() : retourne le modèle de fallback si actif
 ```
+
+### Modèle disparu
+
+Si Albert retire le modèle enregistré, ou renomme son id canonique, chaque
+appel répond 404. `remplacerModeleDisparu()` (`service-config.js`) lit alors
+`/v1/models` et enregistre `MODELE_CONSEILLE` (openweight-medium) à la place,
+à condition qu'il figure dans la liste : derrière un proxy local qui ne le
+sert pas, rien ne change. La vérification a lieu à `runtime.onStartup`, à
+`runtime.onInstalled` et sur un 404 de `/v1/chat/completions`, après lequel
+`checkText` ou `translateText` refait l'appel une fois.
 
 ### Récupération des alias et de l'usage journalier
 
