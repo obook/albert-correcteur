@@ -1,8 +1,7 @@
-## Albert Correcteur v0.9.17
+## Albert Correcteur v0.9.18
 
-La fenêtre de réglage affichait "Aucune limite déclarée pour ce compte." et le délai de vérification ne suivait plus le quota du compte. Depuis la version 0.9.6 de son API, Albert publie les limites à un autre endroit : l'extension les y lit.
-
-Derrière llm-proxy, les limites restent absentes tant que le proxy ne relaie pas ce nouvel endroit.
+- Quand Albert retire le modèle choisi, l'extension passe d'elle-même sur openweight-medium. Avant, les corrections échouaient jusqu'à ce qu'on réenregistre la configuration.
+- Thunderbird : dans une réponse rédigée en texte brut, la citation n'est plus corrigée.
 
 ### Téléchargements
 

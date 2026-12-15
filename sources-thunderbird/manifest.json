@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Albert Correcteur",
-  "version": "0.9.17",
+  "version": "0.9.18",
   "default_locale": "fr",
   "description": "__MSG_descriptionThunderbird__",
   "author": "Olivier Booklage",
