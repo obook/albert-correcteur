@@ -171,6 +171,25 @@ test("un blockquote sans type=cite est du texte rédigé, pas une citation", () 
   assert.strictEqual(soumis, "Bloc colle depuis une page web.");
 });
 
+test("texte brut : le span _moz_quote est écarté", () => {
+  /* Forme que prend une réponse rédigée en texte brut : la citation est
+     un span posé par l'éditeur de Thunderbird, sans blockquote. */
+  const racine = element("BODY", [
+    element("DIV", [
+      texte("Ma reponse en texte brut."),
+      texte("Le 15/12/2026, Untel a ecrit :"),
+    ], { className: "moz-cite-prefix" }),
+    element("SPAN", [texte("> Texte cite du message.")], { _moz_quote: "true" }),
+  ]);
+  racine.innerText = "Ma reponse en texte brut."
+    + "Le 15/12/2026, Untel a ecrit :\n> Texte cite du message.";
+  for (const enfant of racine.childNodes) enfant.parentNode = racine;
+
+  const { texte: soumis } = texteHorsCitation(racine);
+  assert.ok(soumis.startsWith("Ma reponse en texte brut."), soumis);
+  assert.ok(soumis.indexOf("Texte cite") === -1, "citation soumise : " + soumis);
+});
+
 test("Zimbra : le bloc data-marker est écarté", () => {
   const { texte: soumis } = texteHorsCitation(reponseZimbra());
   assert.strictEqual(soumis, "Ma reponse Zimbra.");
