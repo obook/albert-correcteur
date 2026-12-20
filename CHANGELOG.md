@@ -7,6 +7,8 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+## [0.9.19] - 2026-12-20
+
 ### Ajouté
 - La taille du texte se règle dans les paramètres, de 90 à 200 %, avec les
   boutons - et + et un bouton Réinitialiser. Le choix est enregistré et

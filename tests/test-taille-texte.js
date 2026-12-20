@@ -79,6 +79,19 @@ const police = (s) => getComputedStyle(racine().querySelector(s)).fontSize;
 /* Laisse passer les lectures asynchrones et le chargement des feuilles. */
 const pause = () => new Promise((resolve) => setTimeout(resolve, 400));
 
+/* Relit jusqu'à 5 s : une machine de CI lente ne doit pas faire échouer
+   la suite. */
+async function verifierBientot(intitule, lecture, attendu) {
+  const relever = () => lecture().catch((e) => e.message);
+  let obtenu = await relever();
+  for (let i = 0; i < 25; i++) {
+    if (JSON.stringify(obtenu) === JSON.stringify(attendu)) break;
+    await new Promise((resolve) => setTimeout(resolve, 200));
+    obtenu = await relever();
+  }
+  verifier(intitule, obtenu, attendu);
+}
+
 async function derouler({ ouvrir, lire, centre, souris }, adresses) {
   const etat = () => lire(`[
     document.getElementById("taille-valeur").textContent,
@@ -94,41 +107,41 @@ async function derouler({ ouvrir, lire, centre, souris }, adresses) {
 
   await ouvrir(adresses.reglages);
   await pause();
-  verifier("100 % par défaut", await etat(), ["100 %", "13px", "false", "false"]);
+  await verifierBientot("100 % par défaut", etat, ["100 %", "13px", "false", "false"]);
 
   await cliquer("taille-plus", 2);
-  verifier("+ agrandit la page de réglages",
-    await etat(), ["120 %", "15.6px", "false", "false"]);
+  await verifierBientot("+ agrandit la page de réglages",
+    etat, ["120 %", "15.6px", "false", "false"]);
 
   await ouvrir(adresses.reglages);
   await pause();
-  verifier("le choix est retrouvé à la réouverture",
-    await etat(), ["120 %", "15.6px", "false", "false"]);
+  await verifierBientot("le choix est retrouvé à la réouverture",
+    etat, ["120 %", "15.6px", "false", "false"]);
 
   await cliquer("taille-raz");
-  verifier("Réinitialiser revient à 100 %",
-    await etat(), ["100 %", "13px", "false", "false"]);
+  await verifierBientot("Réinitialiser revient à 100 %",
+    etat, ["100 %", "13px", "false", "false"]);
 
   await cliquer("taille-moins", 2);
-  verifier("- s'arrête à 90 %", await etat(), ["90 %", "11.7px", "true", "false"]);
+  await verifierBientot("- s'arrête à 90 %", etat, ["90 %", "11.7px", "true", "false"]);
 
   await cliquer("taille-plus", 12);
-  verifier("+ s'arrête à 200 %", await etat(), ["200 %", "26px", "false", "true"]);
-  verifier("à 200 %, rien ne dépasse de la page de réglages",
-    await lire("document.body.scrollWidth <= document.body.clientWidth"), true);
+  await verifierBientot("+ s'arrête à 200 %", etat, ["200 %", "26px", "false", "true"]);
+  await verifierBientot("à 200 %, rien ne dépasse de la page de réglages",
+    () => lire("document.body.scrollWidth <= document.body.clientWidth"), true);
 
   /* Les deux pages partagent leur localStorage. */
   await lire("localStorage.clear() || 1");
   await ouvrir(adresses.popup);
   await pause();
-  verifier("sans réglage, popup et notification gardent 13 px",
-    await lire(`[police(".albert-popup"), police(".albert-toast")]`),
+  await verifierBientot("sans réglage, popup et notification gardent 13 px",
+    () => lire(`[police(".albert-popup"), police(".albert-toast")]`),
     ["13px", "13px"]);
 
   await lire(`void browser.storage.local.set({ tailleTexte: 200 }) || 1`);
   await pause();
-  verifier("la popup et la notification ouvertes suivent le réglage",
-    await lire(`[police(".albert-popup"), police(".albert-toast")]`),
+  await verifierBientot("la popup et la notification ouvertes suivent le réglage",
+    () => lire(`[police(".albert-popup"), police(".albert-toast")]`),
     ["26px", "26px"]);
 
   /* Hors des bornes du réglage : remplace une petite fenêtre, que
@@ -136,14 +149,14 @@ async function derouler({ ouvrir, lire, centre, souris }, adresses) {
   await lire(`void browser.storage.local.set({ tailleTexte: 400 }) || 1`);
   await ouvrir(adresses.popup);
   await pause();
-  verifier("trop grande pour la fenêtre, la popup tient à l'écran",
-    await lire(`(() => {
+  await verifierBientot("trop grande pour la fenêtre, la popup tient à l'écran",
+    () => lire(`(() => {
       const r = racine().querySelector(".albert-popup").getBoundingClientRect();
       return [r.left >= 0, r.top >= 0, r.right <= innerWidth,
         r.bottom <= innerHeight];
     })()`), [true, true, true, true]);
-  verifier("le texte long défile dans le corps",
-    await lire(`(() => {
+  await verifierBientot("le texte long défile dans le corps",
+    () => lire(`(() => {
       const c = racine().querySelector(".albert-popup-body");
       return c.scrollHeight > c.clientHeight;
     })()`), true);

@@ -1,7 +1,8 @@
-## Albert Correcteur v0.9.18
+## Albert Correcteur v0.9.19
 
-- Quand Albert retire le modèle choisi, l'extension passe d'elle-même sur openweight-medium. Avant, les corrections échouaient jusqu'à ce qu'on réenregistre la configuration.
-- Thunderbird : dans une réponse rédigée en texte brut, la citation n'est plus corrigée.
+- La taille du texte se règle dans les paramètres, de 90 à 200 %. Elle s'applique à la fenêtre de réglage, aux popups et aux notifications.
+- Une popup plus haute que la fenêtre défile au lieu d'être coupée.
+- Chrome : l'icône de la barre d'outils passe en version claire quand le navigateur est en mode sombre.
 
 ### Téléchargements
 
