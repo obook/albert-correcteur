@@ -1,10 +1,10 @@
-# Déclaration d'accessibilité - Albert Correcteur
+# Déclaration d'accessibilité - Auguste
 
 **Date de mise à jour :** 2026-06-07
 
 ## État de conformité
 
-L'extension Albert Correcteur est en **conformité partielle** avec le RGAA 4.1 (Référentiel général d'amélioration de l'accessibilité), niveau AA.
+L'extension Auguste est en **conformité partielle** avec le RGAA 4.1 (Référentiel général d'amélioration de l'accessibilité), niveau AA.
 
 ## Technologies utilisées
 
@@ -26,7 +26,7 @@ L'extension Albert Correcteur est en **conformité partielle** avec le RGAA 4.1 
 
 | Critère | Statut | Détail |
 |---------|--------|--------|
-| 1.1 Images porteuses d'information avec alternative | Conforme | `alt="Albert"` sur le logo, `aria-hidden="true"` sur les icônes décoratives |
+| 1.1 Images porteuses d'information avec alternative | Conforme | `alt="Auguste"` sur le logo, `aria-hidden="true"` sur les icônes décoratives |
 | 1.2 Images décoratives sans alternative | Conforme | Poignée de déplacement masquée via `aria-hidden` |
 
 ### Couleurs (thème 3)

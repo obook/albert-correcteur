@@ -248,7 +248,7 @@ async function main() {
 
   await test("Pages de réglages : aucun texte hors dictionnaire", () => {
     /* Noms propres et symboles. */
-    const permis = new Set(["Albert Correcteur", "Albert", "sk-...",
+    const permis = new Set(["Auguste", "sk-...",
       "github.com", "↻", "←", "·", "-", "+", "https://albert.api.etalab.gouv.fr"]);
     const restes = [];
     for (const page of ["popup.html", "popup-settings.html"]) {
@@ -307,8 +307,7 @@ async function main() {
   });
 
   await test("Popups, badges et annonces : aucun texte en dur", () => {
-    const permis = new Set(["Albert", "Albert Correcteur", "Albert : ",
-      "Albert Correcteur : "]);
+    const permis = new Set(["Auguste", "Auguste : "]);
     const emplois = [
       /(?:\.(?:textContent|title|alt)\s*=(?!=)|setAttribute\(\s*"(?:aria-label|title)",|showToast\(|annoncer\(|announce\(|titreBadge\(|markBadgeApiError\([^,]*,|\blabel:|\berror:|\bmessage:|\bconst msg\s*=)([^;]*)/g,
       /\breturn\s+((?:"[A-ZÉ][^"]* [^"]*"|`(?:[A-ZÉ]| \()[^`]*`))/g,

@@ -56,8 +56,11 @@ albert-correcteur/
       traduction.txt                      <- Prompt Traduire ({{LANG_SOURCE}}, {{LANG_CIBLE}})
 
     icons/                                <- Icônes
-      icon.svg                            <- SVG normal (rouge/bleu)
-      icon-error.svg                      <- SVG erreurs (deux branches rouges)
+      icon.svg                            <- Logo : branche bleue et coche rouge
+      icon-clair.svg                      <- Logo pour les barres sombres
+      icon-attente.svg                    <- Badge : gris, texte pas encore vérifié
+      icon-ok.svg                         <- Badge : coche verte, aucune faute
+      icon-error.svg                      <- Badge : croix rouge, fautes trouvées
       icon-48/96/128.png                  <- PNG pour le manifest (AMO)
 
     css/                                  <- Styles partagés
@@ -325,7 +328,7 @@ Les 5 fichiers de `sources-commun/service/` sont communs aux deux extensions. Ch
 ### Flux de reformulation (menu contextuel)
 
 ```
-  Utilisateur sélectionne du texte dans un champ -> clic droit -> "Reformuler avec Albert"
+  Utilisateur sélectionne du texte dans un champ -> clic droit -> "Reformuler avec Auguste"
          |
          v
   popup-contenu/albert-popup-common.js (sauvegarde la sélection)
@@ -350,7 +353,7 @@ Les 5 fichiers de `sources-commun/service/` sont communs aux deux extensions. Ch
 ### Flux de traduction (menu contextuel)
 
 ```
-  Utilisateur sélectionne du texte -> clic droit -> "Traduire avec Albert"
+  Utilisateur sélectionne du texte -> clic droit -> "Traduire avec Auguste"
          |
          v
   popup-contenu/albert-popup-common.js (sauvegarde la sélection)
@@ -522,9 +525,10 @@ Le badge n'apparaît qu'au premier focus sur un champ.
 
 | Classe CSS | Icône | Signification |
 |------------|-------|---------------|
-| `albert-loading` | Normale en rotation | Vérification en cours |
-| `albert-has-errors` | Deux branches rouges (`icon-error.svg`) | Erreurs trouvées |
-| `albert-no-errors` | Normale rouge/bleue (`icon.svg`) | Aucune erreur |
+| aucune | Grise (`icon-attente.svg`) | Texte pas encore vérifié |
+| `albert-loading` | Deux points tournants | Vérification en cours |
+| `albert-has-errors` | Croix rouge (`icon-error.svg`) | Erreurs trouvées |
+| `albert-no-errors` | Coche verte (`icon-ok.svg`) | Aucune erreur |
 | `albert-rate-limited` | Grisée | Limite API atteinte |
 
 ### Prompts

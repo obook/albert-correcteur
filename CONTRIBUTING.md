@@ -1,8 +1,8 @@
-# Contribuer à Albert Correcteur
+# Contribuer à Auguste
 
-Merci de l'intérêt que vous portez à ce projet. Cette extension est
-expérimentale et toute contribution est la bienvenue : signalement de bogue,
-proposition de fonctionnalité, correction de documentation ou de code.
+Merci de l'intérêt que vous portez à ce projet. Toute contribution est la
+bienvenue : signalement de bogue, proposition de fonctionnalité, correction de
+documentation ou de code.
 
 Ce document décrit la manière de contribuer. Pour comprendre l'organisation
 interne du code, consultez d'abord [ARCHITECTURE.md](ARCHITECTURE.md).
@@ -142,7 +142,7 @@ Types courants : `feat`, `fix`, `chore`, `docs`, `refactor`, `ci`, `test`.
 Exemples tirés de l'historique :
 
 ```
-fix(thunderbird): Empêcher l'inclusion du badge Albert dans le courriel envoyé
+fix(thunderbird): Empêcher l'inclusion du badge Auguste dans le courriel envoyé
 feat: Sélection intelligente des modèles, badge initial rouge
 chore: bump version 0.3.4 -> 0.3.5
 ```

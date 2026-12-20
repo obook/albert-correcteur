@@ -78,18 +78,8 @@ a:focus-visible, button:focus-visible {
   letter-spacing: -0.01em;
 }
 
-/* Mention discrète mais toujours visible : l'extension est expérimentale. */
-.experimental {
-  margin-left: auto;
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--encre-doux);
-  border: 1px solid var(--trait);
-  border-radius: 3px;
-  padding: 2px 8px;
-}
 .version {
+  margin-left: auto;
   font-size: 14px;
   color: var(--encre-doux);
   font-variant-numeric: tabular-nums;
@@ -221,16 +211,21 @@ h1 {
   opacity: 0.6;
 }
 .badge-logo { display: block; width: 100%; height: 100%; }
-.badge-haut { fill: var(--rouge); }
-.badge-bas { fill: var(--bleu); }
+.badge-branche { fill: var(--bleu); }
+.badge-signe {
+  fill: none;
+  stroke: var(--rouge);
+  stroke-width: 6.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
-/* Pastille verte du logo au repos, cachée pendant la vérification. */
-.badge-ok { display: none; }
-.badge.ok .badge-ok { display: inline; }
+/* Coche verte au repos, rouge pendant la vérification. */
+.badge.ok .badge-signe { stroke: #1FA463; }
 
 /* Radar de la vérification : deux points qui tournent autour du logo,
    comme dans l'extension. Il s'arrête quand il n'y a plus rien à
-   signaler, le logo reprend alors sa pastille verte. */
+   signaler, le logo reprend alors sa coche verte. */
 .radar {
   position: absolute;
   top: -5px;
@@ -478,7 +473,7 @@ footer p { margin: 0; }
    sur son logo au repos. */
 @media (prefers-reduced-motion: reduce) {
   .radar { display: none; }
-  .badge-ok { display: inline; }
+  .badge-signe { stroke: #1FA463; }
 }
 
 @media (max-width: 34rem) {
@@ -487,8 +482,5 @@ footer p { margin: 0; }
      deux fois plus haute, la réserve du body suit. */
   body { padding-bottom: 96px; }
   .barre-auteur .licence { margin-left: 0; }
-  /* Trop étroit pour trois mentions : la version reste lisible sur la
-     page des releases, la mention "expérimental" est plus utile ici. */
-  .version { display: none; }
   .marque { white-space: nowrap; }
 }

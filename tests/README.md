@@ -1,6 +1,6 @@
 # Tests unitaires
 
-Tests automatisés pour Albert Correcteur. Aucune dépendance externe : les tests n'utilisent que `assert` (Node.js natif). `test-popup-langue.js` et `test-taille-texte.js` demandent en plus Firefox et Node 22 (pilotage dans `aide-firefox.js`) ; sans eux ils sont ignorés, sauf en CI où ils échouent.
+Tests automatisés pour Auguste. Aucune dépendance externe : les tests n'utilisent que `assert` (Node.js natif). `test-popup-langue.js` et `test-taille-texte.js` demandent en plus Firefox et Node 22 (pilotage dans `aide-firefox.js`) ; sans eux ils sont ignorés, sauf en CI où ils échouent.
 
 ## Lancer les tests
 

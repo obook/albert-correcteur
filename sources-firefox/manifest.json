@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
-  "name": "Albert Correcteur",
-  "version": "0.9.19",
+  "name": "Auguste - Correcteur avec l'IA Albert",
+  "version": "1.0.0",
   "default_locale": "fr",
   "description": "__MSG_description__",
   "author": "Olivier Booklage",
@@ -39,7 +39,7 @@
       { "light": "icons/icon-clair.svg", "dark": "icons/icon.svg", "size": 32 }
     ],
     "default_popup": "popup-configuration/popup.html",
-    "default_title": "Albert Correcteur"
+    "default_title": "Auguste"
   },
   "options_ui": {
     "page": "popup-configuration/popup-settings.html",

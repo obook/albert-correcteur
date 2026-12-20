@@ -59,7 +59,7 @@ Albert.showToast = function (message, durationMs) {
   if (Albert.ICON_URL) {
     const icone = document.createElement("img");
     icone.src = Albert.ICON_URL;
-    icone.alt = "Albert";
+    icone.alt = "Auguste";
     icone.className = "albert-toast-icon";
     toast.appendChild(icone);
   }

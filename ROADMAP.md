@@ -1,4 +1,4 @@
-# Roadmap Albert Correcteur
+# Roadmap Auguste
 
 Idées à venir, numérotées `R..`. Les nouvelles s'ajoutent en bas avec le
 prochain numéro libre.
@@ -25,26 +25,3 @@ puces sans case sont des constats, il n'y a rien à y exécuter.
   - [ ] Brancher le filtre dans `Albert.getTextContent()` (`sources-firefox/etat/albert-utils.js`), pour les seuls champs éditables riches.
   - [ ] Ramener les offsets vers le champ dans `albert-check.js`, en vérifiant l'interaction avec le chemin incrémental.
   - [ ] Vérifier sur un vrai Zimbra que les marqueurs sont bien ceux attendus : ils n'ont été observés que dans la documentation, pas sur une instance.
-
-- [ ] **R04.** Renommer le projet "Auguste" et passer en 1.0.0, après la 0.9.19.
-  - Noms retenus le 20/12/2026 :
-    - titre principal "Auguste", sous-titre "Le correcteur avec l'IA Albert" ;
-    - "Auguste - Correcteur avec l'IA Albert" dans les stores et la liste des extensions, qui n'ont qu'un champ pour le nom ;
-    - dans la description, "Corrige, reformule et traduit vos textes" et "Extension indépendante, non éditée par la DINUM" ;
-    - "Auguste" dans l'interface ("Reformuler avec Auguste"), "Albert" restant pour l'API : clé, modèles, limites ;
-    - "anciennement Albert Correcteur" dans la description et les notes de version pendant quelques mois.
-  - Faisable sur les trois cibles sans perte de réglages ni de mise à jour (étude du 06/12/2026), à condition de garder les identifiants gecko, l'élément du Chrome Web Store et `update_url`.
-  - Dépôt GitHub à garder : [un renommage redirige tout sauf les sites Pages](https://docs.github.com/en/repositories/creating-and-managing-repositories/renaming-a-repository), le site et la page de confidentialité liée au Store disparaîtraient. La documentation ne dit rien de `raw.githubusercontent.com`, où se lisent les mises à jour.
-  - Impact faible pour Thunderbird et Firefox. Chrome demande une fiche, des captures et une page de confidentialité à jour, un nouvel examen et un envoi à la main.
-  - Environ 70 occurrences de "Albert Correcteur", dont 28 dans les dictionnaires. "Albert" seul désigne aussi l'API de la DINUM, qui garde son nom ; une quinzaine de textes par langue désignent l'outil.
-  - Les noms internes (`Albert.`, classes CSS, fichiers `albert-*`) restent. Renommer les fichiers d'une release est facultatif et demande de reprendre `release.yml`, `signature.yml` et `pages.yml`.
-  - Environ une demi-journée de travail, plus l'examen du Store.
-  - [x] Publier d'abord une 0.9.16, pour éprouver les nouveaux workflows. Publiée le 13/12/2026.
-  - [x] Décider si l'extension parle en "Auguste". Oui, décidé le 20/12/2026.
-  - [ ] Décider des noms de fichiers, de l'icône (à changer si c'est le logo d'Albert) et de la mention "expérimentale".
-  - [x] Chercher "Auguste" à l'INPI. Fait le 20/12/2026 par TMview, sans recherche des noms proches à l'oreille :
-    - la [marque française 4772108 "Auguste"](https://www.tmdn.org/tmview/#/tmview/detail/FR500000004772108) (AUGUSTE SAS, Lyon, 2021) est enregistrée et couvre en classe 42 la conception, la maintenance et la location de logiciels ;
-    - [auguste.io](https://auguste.io/) est un assistant IA français qui rédige des posts pour les entreprises (Auguste Tech) ; aucune marque trouvée à son nom ;
-    - le sous-titre ne lève pas le risque, "Auguste" restant l'élément distinctif.
-  - [ ] Avant la 1.0.0, obtenir l'accord du titulaire de la marque ou l'avis d'un conseil en propriété industrielle, sinon changer de nom.
-  - [ ] Vérifier le nom affiché dans la fiche AMO.

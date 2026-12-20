@@ -24,6 +24,11 @@ body {
   margin-bottom: 16px;
 }
 
+.sous-titre {
+  font-size: calc(12px * var(--albert-police, 1));
+  color: var(--pop-text-muted);
+}
+
 /* --- Compteurs d'usage (popup-stats.js) --- */
 .stats {
   margin: -6px 0 14px;

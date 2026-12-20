@@ -5,8 +5,8 @@
  * Il déclare les entrées de menu et traite les clics.
  *
  * Menus contextuels (browser.menus) :
- *    - "Reformuler avec Albert" (contexte : compose_body).
- *    - "Traduire avec Albert" (contexte : compose_body + selection).
+ *    - "Reformuler avec Auguste" (contexte : compose_body).
+ *    - "Traduire avec Auguste" (contexte : compose_body + selection).
  *      Dans le compose → envoie au compose script.
  *      En lecture de mail → envoie au script d'affichage.
  *

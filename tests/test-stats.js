@@ -138,7 +138,7 @@ async function test(nom, fn) {
     assert.deepStrictEqual(lire("traductions"), ["1", "texte traduit"]);
     assert.deepStrictEqual(lire("reformulations"), ["0", "texte reformulé"]);
     assert.deepStrictEqual(tuile("reformulations").classList.liste, ["zero"]);
-    assert.match(tuile("reformulations").title, /"Reformuler avec Albert"/);
+    assert.match(tuile("reformulations").title, /"Reformuler avec Auguste"/);
     assert.strictEqual(elements["stats-resume"].textContent.replace(/\s/g, " "),
       "≈ 3 h 29 min de relecture économisée depuis le 3 sept. 2026");
   });

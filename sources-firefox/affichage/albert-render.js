@@ -12,7 +12,7 @@
  *   - albert-render-overlay.js  (renderOverlay)
  *   - albert-render-arialive.js (_announceErrors)
  *   - albert-badge.js           (mise à jour des classes du badge)
- *   - albert-state.js           (ICON_URL, ICON_ERROR_URL)
+ *   - albert-state.js           (ICON_OK_URL, ICON_ERROR_URL)
  *
  * Auteur : O. Booklage
  * Date : avril 2026
