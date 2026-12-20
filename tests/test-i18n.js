@@ -249,7 +249,7 @@ async function main() {
   await test("Pages de réglages : aucun texte hors dictionnaire", () => {
     /* Noms propres et symboles. */
     const permis = new Set(["Albert Correcteur", "Albert", "sk-...",
-      "github.com", "↻", "←", "·", "https://albert.api.etalab.gouv.fr"]);
+      "github.com", "↻", "←", "·", "-", "+", "https://albert.api.etalab.gouv.fr"]);
     const restes = [];
     for (const page of ["popup.html", "popup-settings.html"]) {
       const html = lire("sources-commun/popup-configuration/" + page)

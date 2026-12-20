@@ -1,3 +1,6 @@
+/* --albert-police : taille du texte choisie dans les paramètres, posée
+   par util/ui-root.js. */
+
 /* --- Popup de suggestion (thème sombre - par défaut) --- */
 .albert-popup {
   position: fixed;
@@ -6,13 +9,16 @@
   border: 1px solid #3a3a4a;
   border-radius: 8px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
-  max-width: 380px;
+  max-width: min(calc(380px * var(--albert-police, 1)), calc(100vw - 20px));
   min-width: 240px;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 13px;
+  font-size: calc(13px * var(--albert-police, 1));
   color: #e0e0e0;
   line-height: 1.4;
-  overflow: hidden;
+  /* La reformulation de Thunderbird n'a pas de corps séparé : c'est la
+     popup entière qui défile si elle dépasse la fenêtre. */
+  max-height: calc(100vh - 20px);
+  overflow: hidden auto;
 }
 
 /* --- Header --- */
@@ -59,7 +65,7 @@
   background: none;
   border: none;
   color: #e0e0e0;
-  font-size: 13px;
+  font-size: calc(13px * var(--albert-police, 1));
   font-family: inherit;
   cursor: pointer;
   padding: 2px 6px;
@@ -81,7 +87,7 @@
 }
 
 .albert-popup-chevron {
-  font-size: 10px;
+  font-size: calc(10px * var(--albert-police, 1));
   opacity: 0.7;
 }
 
@@ -105,7 +111,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 13px;
+  font-size: calc(13px * var(--albert-police, 1));
 }
 
 .albert-popup-mode-item:hover {
@@ -118,14 +124,14 @@
 
 .albert-popup-check {
   color: #6cb6ff;
-  font-size: 14px;
+  font-size: calc(14px * var(--albert-police, 1));
 }
 
 /* Poignée de déplacement */
 .albert-popup-handle {
   cursor: grab;
   color: #888;
-  font-size: 16px;
+  font-size: calc(16px * var(--albert-police, 1));
   padding: 0 4px;
   user-select: none;
   letter-spacing: 2px;
@@ -140,7 +146,7 @@
   background: none;
   border: none;
   color: #888;
-  font-size: 14px;
+  font-size: calc(14px * var(--albert-police, 1));
   cursor: pointer;
   padding: 2px 4px;
   border-radius: 4px;
@@ -155,6 +161,10 @@
 /* --- Corps --- */
 .albert-popup-body {
   padding: 10px 14px;
+  /* Texte long ou agrandi : le corps défile, le bandeau et les boutons
+     du pied restent à l'écran. 8em couvre leur hauteur. */
+  max-height: calc(100vh - 8em);
+  overflow-y: auto;
 }
 
 .albert-popup-msg-row {
@@ -174,7 +184,7 @@
   background: none;
   border: none;
   color: #888;
-  font-size: 16px;
+  font-size: calc(16px * var(--albert-police, 1));
   cursor: pointer;
   padding: 2px;
   border-radius: 4px;
@@ -189,7 +199,7 @@
 
 .albert-popup-extract {
   color: #aaa;
-  font-size: 12px;
+  font-size: calc(12px * var(--albert-police, 1));
   margin-bottom: 10px;
 }
 
@@ -207,7 +217,7 @@
   border-radius: 4px;
   padding: 5px 12px;
   cursor: pointer;
-  font-size: 13px;
+  font-size: calc(13px * var(--albert-police, 1));
   font-family: inherit;
   transition: background 0.15s;
 }
@@ -224,7 +234,7 @@
   border-radius: 4px;
   padding: 5px 12px;
   cursor: pointer;
-  font-size: 12px;
+  font-size: calc(12px * var(--albert-police, 1));
   font-family: inherit;
 }
 
@@ -247,7 +257,7 @@
   background: none;
   border: none;
   color: #6cb6ff;
-  font-size: 13px;
+  font-size: calc(13px * var(--albert-police, 1));
   cursor: pointer;
   padding: 2px 6px;
   border-radius: 4px;
@@ -281,7 +291,7 @@
   background: #272738;
   color: #e0e0e0;
   cursor: pointer;
-  font-size: 12px;
+  font-size: calc(12px * var(--albert-police, 1));
   font-family: inherit;
 }
 
@@ -326,7 +336,7 @@
 .albert-popup-langue-liste [role="option"] {
   padding: 4px 10px;
   color: #e0e0e0;
-  font-size: 12px;
+  font-size: calc(12px * var(--albert-police, 1));
   white-space: nowrap;
   cursor: pointer;
 }
@@ -384,7 +394,7 @@
   background: #272738;
   border-radius: 4px;
   color: #e0e0e0;
-  font-size: 13px;
+  font-size: calc(13px * var(--albert-police, 1));
   line-height: 1.5;
   user-select: text;
   margin-bottom: 8px;

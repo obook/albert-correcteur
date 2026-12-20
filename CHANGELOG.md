@@ -7,6 +7,12 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Ajouté
+- La taille du texte se règle dans les paramètres, de 90 à 200 %, avec les
+  boutons - et + et un bouton Réinitialiser. Le choix est enregistré et
+  s'applique à la fenêtre de réglage, aux popups et aux notifications, sans
+  recharger les pages ouvertes. Une popup plus haute que la fenêtre défile.
+
 ## [0.9.18] - 2026-12-15
 
 ### Corrigé

@@ -35,6 +35,17 @@
   </div>
 
   <div class="setting">
+    <label id="taille-libelle" data-i18n="reglages.taille">Taille du texte</label>
+    <p class="setting-desc" data-i18n="reglages.tailleAide">S'applique à toutes les fenêtres d'Albert, pas au texte des sites.</p>
+    <div class="taille-texte" role="group" aria-labelledby="taille-libelle">
+      <button type="button" id="taille-moins" aria-label="Réduire le texte" data-i18n-aria-label="reglages.tailleMoins">-</button>
+      <output id="taille-valeur"></output>
+      <button type="button" id="taille-plus" aria-label="Agrandir le texte" data-i18n-aria-label="reglages.taillePlus">+</button>
+      <button type="button" id="taille-raz" data-i18n="reglages.tailleRaz">Réinitialiser</button>
+    </div>
+  </div>
+
+  <div class="setting">
     <label for="langue" data-i18n="reglages.langueCorrection">Langue de correction par défaut</label>
     <p class="setting-desc" data-i18n="reglages.langueCorrectionAide">En automatique, la langue est devinée sur le texte. Modifiable au cas par cas depuis la popup de correction.</p>
     <select id="langue">

@@ -1,9 +1,11 @@
 /*
- * popup-settings.js - Page des paramètres (thème, langue, dictionnaire personnel).
+ * popup-settings.js - Page des paramètres (thème, taille du texte, langue,
+ * dictionnaire personnel).
  *
  * Cette page est accessible depuis le lien "Paramètres" de la popup
  * de configuration principale (popup.html). Elle permet :
  *   - De choisir le thème des popups (sombre, clair, système).
+ *   - De régler la taille du texte affiché par l'extension.
  *   - De fixer la langue de correction par défaut (ou de la laisser deviner).
  *   - De consulter et gérer le dictionnaire personnel (mots ignorés
  *     par le correcteur).
@@ -41,6 +43,47 @@ themeRadios.forEach((radio) => {
     showStatus(AlbertI18n.t("reglages.themeEnregistre"));
   });
 });
+
+/* --- Taille du texte --- */
+
+/* En pourcentage. La page s'agrandit d'elle-même : popup-theme.js
+   applique la valeur dès qu'elle est enregistrée. */
+const TAILLE_MIN = 90;
+const TAILLE_MAX = 200;
+const TAILLE_PAS = 10;
+const TAILLE_DEFAUT = 100;
+
+const tailleValeur = document.getElementById("taille-valeur");
+const tailleMoins = document.getElementById("taille-moins");
+const taillePlus = document.getElementById("taille-plus");
+let taille = TAILLE_DEFAUT;
+
+function afficherTaille() {
+  tailleValeur.textContent = taille + " %";
+  /* aria-disabled et non disabled, qui ferait perdre le focus au
+     clavier en arrivant à la borne. */
+  tailleMoins.setAttribute("aria-disabled", String(taille <= TAILLE_MIN));
+  taillePlus.setAttribute("aria-disabled", String(taille >= TAILLE_MAX));
+}
+
+async function reglerTaille(voulue) {
+  const bornee = Math.min(TAILLE_MAX, Math.max(TAILLE_MIN, voulue));
+  if (bornee === taille) return;
+  taille = bornee;
+  afficherTaille();
+  await browser.storage.local.set({ tailleTexte: taille });
+  showStatus(AlbertI18n.t("reglages.tailleEnregistree"));
+}
+
+browser.storage.local.get("tailleTexte").then((result) => {
+  taille = result.tailleTexte || TAILLE_DEFAUT;
+  afficherTaille();
+});
+
+tailleMoins.addEventListener("click", () => reglerTaille(taille - TAILLE_PAS));
+taillePlus.addEventListener("click", () => reglerTaille(taille + TAILLE_PAS));
+document.getElementById("taille-raz")
+  .addEventListener("click", () => reglerTaille(TAILLE_DEFAUT));
 
 /* --- Langue de correction par défaut --- */
 

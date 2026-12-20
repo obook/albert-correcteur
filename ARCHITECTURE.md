@@ -73,7 +73,7 @@ albert-correcteur/
       popup-models.js                     <- Chargement des modèles
       popup-limits.js                     <- Limites du compte
       popup-stats.js                      <- Compteurs d'usage et temps gagné
-      popup-settings.*                    <- Page paramètres (thème, dictionnaire, compteurs)
+      popup-settings.*                    <- Page paramètres (thème, taille du texte, dictionnaire, compteurs)
 
   sources-firefox/                        <- Code spécifique Firefox
     manifest.json                         <- Manifeste Firefox (Manifest V2)

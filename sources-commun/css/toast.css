@@ -14,9 +14,9 @@
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
   padding: 10px 14px;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: 13px;
+  font-size: calc(13px * var(--albert-police, 1));
   line-height: 1.4;
-  max-width: 360px;
+  max-width: min(calc(360px * var(--albert-police, 1)), calc(100vw - 32px));
   opacity: 0;
   transform: translateX(100%);
   transition: opacity 0.3s, transform 0.3s;
@@ -43,7 +43,7 @@
   background: none;
   border: none;
   color: #888;
-  font-size: 14px;
+  font-size: calc(14px * var(--albert-police, 1));
   cursor: pointer;
   padding: 2px 4px;
   border-radius: 4px;
