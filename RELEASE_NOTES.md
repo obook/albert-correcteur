@@ -1,9 +1,9 @@
-## Auguste v1.0.0
+## Auguste v1.0.1
 
-Albert Correcteur s'appelle maintenant Auguste. Vos réglages et votre clé sont conservés, il n'y a rien à refaire.
+Correctif pour x.com : Auguste ne faisait plus rien dans le champ de rédaction depuis le changement d'interface du site.
 
-- Nouveau logo, avec une coche à la place de la branche gauche.
-- Dans les champs, le badge est gris avant la vérification, puis montre une croix rouge s'il y a des fautes ou une coche verte sinon.
+- x.com : le champ de rédaction est de nouveau pris en charge.
+- Le nom de l'extension est maintenant "Auguste" dans Chrome, Firefox et Thunderbird.
 
 ### Téléchargements
 

@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Auguste",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "default_locale": "fr",
   "description": "__MSG_description__",
   "author": "Olivier Booklage",
