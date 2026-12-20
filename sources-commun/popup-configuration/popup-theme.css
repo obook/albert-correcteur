@@ -84,7 +84,7 @@ select {
   padding: 7px 10px;
   border: 1px solid var(--pop-input-border);
   border-radius: 4px;
-  font-size: 13px;
+  font-size: calc(13px * var(--albert-police, 1));
   font-family: inherit;
   background: var(--pop-input-bg);
   color: var(--pop-text);

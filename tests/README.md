@@ -1,6 +1,6 @@
 # Tests unitaires
 
-Tests automatisés pour Albert Correcteur. Aucune dépendance externe : les tests n'utilisent que `assert` (Node.js natif). `test-popup-langue.js` demande en plus Firefox et Node 22 ; sans eux il est ignoré, sauf en CI où il échoue.
+Tests automatisés pour Albert Correcteur. Aucune dépendance externe : les tests n'utilisent que `assert` (Node.js natif). `test-popup-langue.js` et `test-taille-texte.js` demandent en plus Firefox et Node 22 (pilotage dans `aide-firefox.js`) ; sans eux ils sont ignorés, sauf en CI où ils échouent.
 
 ## Lancer les tests
 
@@ -27,6 +27,7 @@ Les suites simulent les réponses d'Albert et restent au vert quand Albert chang
 | Fichier | Tests | Ce qui est vérifié |
 |---------|-------|--------------------|
 | `test-structure.js` | 62 | Arborescence du projet, manifest.json (permissions, icônes, scripts), dossiers métier, fichiers supprimés, licence |
+| `test-taille-texte.js` | 11 | Réglage de la taille du texte dans Firefox : bornes, mémorisation, popup et notification, défilement |
 | `test-parse-rate-limit-429.js` | 25 | Lecture du Retry-After (en-tête HTTP, champ JSON `retry_after`, message texte), limite journalière alignée sur minuit UTC, type de limite (rpm/rpd/tpm/tpd), message affiché |
 | `test-prompt-templates.js` | 18 | Fichiers prompts (correction, reformulation, traduction), placeholders, substitution des langues |
 | `test-detect-language.js` | 16 | Détection de langue (FR/EN/ES/DE), repli sur le français, casse, ponctuation, mélanges |

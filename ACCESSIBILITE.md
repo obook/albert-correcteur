@@ -66,6 +66,7 @@ L'extension Albert Correcteur est en **conformité partielle** avec le RGAA 4.1 
 
 | Critère | Statut | Détail |
 |---------|--------|--------|
+| 10.4 Texte lisible agrandi à 200 % | Conforme | Taille du texte réglable de 90 à 200 % dans les paramètres |
 | 10.7 Piège de focus dans les fenêtres modales | Conforme | Tab/Maj+Tab restent dans la popup, focus restauré à la fermeture |
 
 ### Langue (thème 8)

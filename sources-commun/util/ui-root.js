@@ -34,6 +34,30 @@
 
 window.Albert = window.Albert || {};
 
+/* Taille du texte choisie dans les paramètres, en pourcentage. Les
+   feuilles de style la lisent dans la variable --albert-police, que le
+   shadow DOM laisse passer. Gardée hors de window.Albert, que l'état
+   des compose scripts remplace après ce fichier. */
+let tailleTexteUi = 100;
+
+function retenirTailleTexte(taille) {
+  tailleTexteUi = taille || 100;
+  const conteneur = document.querySelector("albert-ui");
+  if (conteneur) {
+    conteneur.style.setProperty("--albert-police", tailleTexteUi / 100);
+  }
+}
+
+browser.storage.local.get("tailleTexte").then((r) => {
+  retenirTailleTexte(r.tailleTexte);
+});
+
+browser.storage.onChanged.addListener((changements) => {
+  if (changements.tailleTexte) {
+    retenirTailleTexte(changements.tailleTexte.newValue);
+  }
+});
+
 /**
  * Renvoie le conteneur d'interface, en le créant au premier appel.
  *
@@ -65,6 +89,9 @@ window.Albert.uiRoot = function (doc = document) {
     conteneur.contentEditable = "false";
     doc.documentElement.appendChild(conteneur);
   }
+  /* À chaque appel : le conteneur d'un cadre parent ne reçoit pas les
+     changements suivis par ce script. */
+  conteneur.style.setProperty("--albert-police", tailleTexteUi / 100);
 
   /* Isolation par shadow DOM là où la liste des feuilles est fournie
      (Firefox et Chromium). Les sites aux CSS agressives ne peuvent plus
