@@ -16,7 +16,8 @@
  * Le reste du code commun peut alors continuer d'utiliser "browser.*" tel quel,
  * sans dépendance externe.
  *
- * L'ordre ci-dessous reproduit exactement background.scripts du manifest Firefox.
+ * L'ordre ci-dessous reproduit exactement background.scripts du manifest Firefox,
+ * plus service-icone.js, propre à Chromium.
  *
  * Limite MV3 connue (non bloquante) : le service worker est arrêté après ~30 s
  * d'inactivité, ce qui vide les caches en mémoire. Ils sont simplement re-remplis
@@ -45,5 +46,6 @@ importScripts(
   "../verification/regles-locales.js",
   "service-api.js",
   "service-dispatch.js",
-  "service-menus.js"
+  "service-menus.js",
+  "service-icone.js"
 );

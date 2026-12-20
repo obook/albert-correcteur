@@ -7,6 +7,10 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Corrigé
+- Chrome : l'icône de la barre d'outils passe en version claire quand le
+  navigateur est en mode sombre, comme sous Firefox et Thunderbird.
+
 ## [0.9.18] - 2026-12-15
 
 ### Corrigé
