@@ -13,6 +13,8 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
   de 28 px. Le seuil de hauteur ne vaut plus pour les textarea.
 
 ### Modifié
+- L'extension s'appelle "Auguste" dans Chrome, Firefox et Thunderbird, au lieu
+  de "Auguste - Correcteur avec l'IA Albert".
 - Les fichiers des releases s'appellent `auguste-*` au lieu de
   `albert-correcteur-*`.
 
