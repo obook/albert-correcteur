@@ -7,6 +7,8 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+## [1.0.1] - 2026-12-20
+
 ### Corrigé
 - Sur x.com, le champ de rédaction n'était plus reconnu : c'est devenu un
   textarea qui ne mesure que 20 px de haut tant qu'il est vide, sous le seuil
