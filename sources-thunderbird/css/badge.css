@@ -14,7 +14,12 @@
    manquante. Une feuille de style injectée par l'extension atteint ses
    propres ressources sans difficulté. */
 .albert-badge {
-  background: url("../icons/icon-error.svg") center / contain no-repeat;
+  background: url("../icons/icon-attente.svg") center / contain no-repeat;
+}
+
+.albert-badge.albert-has-errors,
+.albert-badge.albert-error {
+  background-image: url("../icons/icon-error.svg");
 }
 
 .albert-badge.albert-ok {

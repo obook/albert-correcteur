@@ -30,7 +30,7 @@
   - **Orange** : grammaire
   - **Bleu** : style
 - Popup de suggestion avec explication et correction en un clic (fermeture par Échap ou clic en dehors)
-- Animation de rotation du logo pendant la vérification
+- Badge à trois états : gris avant vérification, croix rouge s'il y a des fautes, coche verte sinon ; deux points tournent pendant la vérification
 - Indication visuelle d'une panne API (badge ambre cliquable pour relancer la vérification, message explicite en bulle d'aide)
 - Auto-fallback de modèle après deux 429 consécutifs (large -> medium -> small pendant 60 s)
 - Résolution des alias serveur via `/v1/models` pour aligner les requêtes sur les identifiants canoniques des modèles
@@ -156,7 +156,7 @@ Olivier Booklage (Académie de Bordeaux)
 ## Licences
 
 - **Code source** : [licence MIT](LICENSE)
-- **Logo Albert** : issu du projet [Albert](https://albert.sites.beta.gouv.fr/) (DINUM), sous [licence Ouverte Etalab 2.0](https://www.data.gouv.fr/pages/legal/licences/etalab-2.0)
+- **Logo** : modifié d'après celui du projet [Albert](https://albert.sites.beta.gouv.fr/) (DINUM), sous [licence Ouverte Etalab 2.0](https://www.data.gouv.fr/pages/legal/licences/etalab-2.0)
 - **Logo Firefox** : sous [Mozilla Public License Version 2](https://www.mozilla.org/en-US/MPL/2.0/)
 - **Logo Thunderbird** : sous [licence Creative Commons Attribution 3.0 Non Transposé](https://creativecommons.org/licenses/by/3.0/deed.fr)
 - **Logo Chromium** : issu des sources de Chromium, sous [licence BSD](https://chromium.googlesource.com/chromium/src/+/main/LICENSE)

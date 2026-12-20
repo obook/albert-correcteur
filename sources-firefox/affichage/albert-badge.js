@@ -19,7 +19,7 @@
  * force une nouvelle requête (ignore le cache du dernier texte vérifié).
  *
  * Dépendances :
- *   - albert-state.js  (ICON_URL, ICON_ERROR_URL, getOrCreateState)
+ *   - albert-state.js  (ICON_ATTENTE_URL, getOrCreateState)
  *   - albert-utils.js  (getTextContent)
  *   - albert-check.js  (triggerCheck)
  *
@@ -56,7 +56,9 @@ Albert.ensureBadge = function (el) {
   badge.setAttribute("tabindex", "0");
 
   const img = document.createElement("img");
-  img.src = Albert.ICON_ERROR_URL;
+  /* Grise tant que rien n'est vérifié : la coche du logo ferait croire
+     le texte déjà relu. */
+  img.src = Albert.ICON_ATTENTE_URL;
   img.alt = "Albert";
   img.setAttribute("aria-hidden", "true");
   badge.appendChild(img);

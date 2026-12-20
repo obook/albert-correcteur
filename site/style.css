@@ -221,16 +221,21 @@ h1 {
   opacity: 0.6;
 }
 .badge-logo { display: block; width: 100%; height: 100%; }
-.badge-haut { fill: var(--rouge); }
-.badge-bas { fill: var(--bleu); }
+.badge-branche { fill: var(--bleu); }
+.badge-signe {
+  fill: none;
+  stroke: var(--rouge);
+  stroke-width: 6.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 
-/* Pastille verte du logo au repos, cachée pendant la vérification. */
-.badge-ok { display: none; }
-.badge.ok .badge-ok { display: inline; }
+/* Coche verte au repos, rouge pendant la vérification. */
+.badge.ok .badge-signe { stroke: #1FA463; }
 
 /* Radar de la vérification : deux points qui tournent autour du logo,
    comme dans l'extension. Il s'arrête quand il n'y a plus rien à
-   signaler, le logo reprend alors sa pastille verte. */
+   signaler, le logo reprend alors sa coche verte. */
 .radar {
   position: absolute;
   top: -5px;
@@ -478,7 +483,7 @@ footer p { margin: 0; }
    sur son logo au repos. */
 @media (prefers-reduced-motion: reduce) {
   .radar { display: none; }
-  .badge-ok { display: inline; }
+  .badge-signe { stroke: #1FA463; }
 }
 
 @media (max-width: 34rem) {

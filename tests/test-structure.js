@@ -156,9 +156,11 @@ test("icons/icon.svg existe", () => {
   assert.ok(fs.existsSync(path.join(SHARED, "icons", "icon.svg")));
 });
 
-test("icons/icon-error.svg existe", () => {
-  assert.ok(fs.existsSync(path.join(SHARED, "icons", "icon-error.svg")));
-});
+for (const icone of ["icon-attente", "icon-error", "icon-ok", "icon-clair"]) {
+  test(`icons/${icone}.svg existe`, () => {
+    assert.ok(fs.existsSync(path.join(SHARED, "icons", icone + ".svg")));
+  });
+}
 
 test("icons/icon-48.png existe", () => {
   assert.ok(fs.existsSync(path.join(SHARED, "icons", "icon-48.png")));

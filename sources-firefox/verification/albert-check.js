@@ -43,7 +43,7 @@ Albert.markBadgeApiError = function (el, message) {
   state.badge.title = AlbertI18n.t("badge.indisponible", { message });
   state.badge.setAttribute("aria-label", state.badge.title);
   const img = state.badge.querySelector("img");
-  if (img) img.src = Albert.ICON_URL;
+  if (img) img.src = Albert.ICON_ATTENTE_URL;
 };
 
 /* Efface l'état de panne d'un champ (appelé après une vérification
@@ -161,7 +161,7 @@ Albert._triggerCheckInterne = async function (el, state, text) {
     Albert.clearBadgeApiError(el);
     state.badge.classList.add("albert-loading");
     const img = state.badge.querySelector("img");
-    if (img) img.src = Albert.ICON_URL;
+    if (img) img.src = Albert.ICON_ATTENTE_URL;
   }
 
   /* Créer un AbortController pour cette requête */

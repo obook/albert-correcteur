@@ -41,7 +41,9 @@ puces sans case sont des constats, il n'y a rien à y exécuter.
   - Environ une demi-journée de travail, plus l'examen du Store.
   - [x] Publier d'abord une 0.9.16, pour éprouver les nouveaux workflows. Publiée le 13/12/2026.
   - [x] Décider si l'extension parle en "Auguste". Oui, décidé le 20/12/2026.
-  - [ ] Décider des noms de fichiers, de l'icône (à changer si c'est le logo d'Albert) et de la mention "expérimentale".
+  - [x] Choisir l'icône. Faite le 20/12/2026 : branche bleue du logo d'Albert et coche rouge.
+  - [ ] Faire confirmer par la DINUM que son logo peut être modifié (licence Ouverte 2.0 d'après le README).
+  - [ ] Décider des noms de fichiers et de la mention "expérimentale".
   - [x] Chercher "Auguste" à l'INPI. Fait le 20/12/2026 par TMview, sans recherche des noms proches à l'oreille :
     - la [marque française 4772108 "Auguste"](https://www.tmdn.org/tmview/#/tmview/detail/FR500000004772108) (AUGUSTE SAS, Lyon, 2021) est enregistrée et couvre en classe 42 la conception, la maintenance et la location de logiciels ;
     - [auguste.io](https://auguste.io/) est un assistant IA français qui rédige des posts pour les entreprises (Auguste Tech) ; aucune marque trouvée à son nom ;

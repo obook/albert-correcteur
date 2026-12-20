@@ -41,6 +41,7 @@
     {
       "resources": [
         "icons/icon.svg",
+        "icons/icon-attente.svg",
         "icons/icon-ok.svg",
         "icons/icon-error.svg",
         "css/popup-dark.css",
