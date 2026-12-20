@@ -12,9 +12,9 @@
     "albert-correcteur-thunderbird@ac-bordeaux.fr": {
       "updates": [
         {
-          "version": "0.9.19",
-          "update_link": "https://github.com/obook/albert-correcteur/releases/download/v0.9.19/albert-correcteur-thunderbird-non-signe_0.9.19.xpi",
-          "update_hash": "sha256:d75e84eb7e931152bc966ad8e4e8018ce26b56e79211751739376dc8e125622f"
+          "version": "1.0.0",
+          "update_link": "https://github.com/obook/albert-correcteur/releases/download/v1.0.0/albert-correcteur-thunderbird-non-signe_1.0.0.xpi",
+          "update_hash": "sha256:98dac3cb1914d375d5e72ebb8940987c6a2983ae917e134eecd697f344ee2ce1"
         }
       ]
     }
