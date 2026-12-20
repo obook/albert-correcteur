@@ -8,7 +8,7 @@
  *   - translateGetSelection → showTranslationPopup()
  *
  * Ces messages sont déclenchés par les menus contextuels
- * "Reformuler avec Albert" et "Traduire avec Albert".
+ * "Reformuler avec Auguste" et "Traduire avec Auguste".
  *
  * Auteur : O. Booklage
  * Date : avril 2026

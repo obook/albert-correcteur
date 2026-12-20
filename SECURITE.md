@@ -1,4 +1,4 @@
-# Fiche de sécurité - Albert Correcteur
+# Fiche de sécurité - Auguste
 
 **Date de mise à jour :** 2026-06-07
 **Référentiel :** Guide ANSSI de développement sécurisé

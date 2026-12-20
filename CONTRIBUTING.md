@@ -1,4 +1,4 @@
-# Contribuer à Albert Correcteur
+# Contribuer à Auguste
 
 Merci de l'intérêt que vous portez à ce projet. Cette extension est
 expérimentale et toute contribution est la bienvenue : signalement de bogue,
@@ -142,7 +142,7 @@ Types courants : `feat`, `fix`, `chore`, `docs`, `refactor`, `ci`, `test`.
 Exemples tirés de l'historique :
 
 ```
-fix(thunderbird): Empêcher l'inclusion du badge Albert dans le courriel envoyé
+fix(thunderbird): Empêcher l'inclusion du badge Auguste dans le courriel envoyé
 feat: Sélection intelligente des modèles, badge initial rouge
 chore: bump version 0.3.4 -> 0.3.5
 ```

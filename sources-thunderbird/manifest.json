@@ -1,6 +1,6 @@
 {
   "manifest_version": 2,
-  "name": "Albert Correcteur",
+  "name": "Auguste - Correcteur avec l'IA Albert",
   "version": "0.9.19",
   "default_locale": "fr",
   "description": "__MSG_descriptionThunderbird__",
@@ -38,7 +38,7 @@
       { "light": "icons/icon-clair.svg", "dark": "icons/icon.svg", "size": 32 }
     ],
     "default_popup": "popup-configuration/popup.html",
-    "default_title": "Albert",
+    "default_title": "Auguste",
     "default_area": "maintoolbar"
   },
   "compose_action": {
@@ -48,7 +48,7 @@
       { "light": "icons/icon-clair.svg", "dark": "icons/icon.svg", "size": 32 }
     ],
     "default_popup": "popup-configuration/popup.html",
-    "default_title": "Albert"
+    "default_title": "Auguste"
   },
   "options_ui": {
     "page": "popup-configuration/popup-settings.html",

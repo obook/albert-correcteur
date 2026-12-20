@@ -93,7 +93,7 @@ Albert.isTextField = function (el) {
  * la page : les content scripts s'exécutent dans un contexte isolé, où
  * le namespace Albert n'est pas visible pour le code de la page. Ouvrir
  * about:debugging, « Ce Firefox », bouton « Inspecter » en face
- * d'Albert Correcteur, puis :
+ * d'Auguste, puis :
  *   Albert.diagnose(document.activeElement)
  *
  * @param {HTMLElement} el - Élément DOM à tester (par défaut : document.activeElement).

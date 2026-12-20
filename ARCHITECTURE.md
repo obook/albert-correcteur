@@ -328,7 +328,7 @@ Les 5 fichiers de `sources-commun/service/` sont communs aux deux extensions. Ch
 ### Flux de reformulation (menu contextuel)
 
 ```
-  Utilisateur sélectionne du texte dans un champ -> clic droit -> "Reformuler avec Albert"
+  Utilisateur sélectionne du texte dans un champ -> clic droit -> "Reformuler avec Auguste"
          |
          v
   popup-contenu/albert-popup-common.js (sauvegarde la sélection)
@@ -353,7 +353,7 @@ Les 5 fichiers de `sources-commun/service/` sont communs aux deux extensions. Ch
 ### Flux de traduction (menu contextuel)
 
 ```
-  Utilisateur sélectionne du texte -> clic droit -> "Traduire avec Albert"
+  Utilisateur sélectionne du texte -> clic droit -> "Traduire avec Auguste"
          |
          v
   popup-contenu/albert-popup-common.js (sauvegarde la sélection)

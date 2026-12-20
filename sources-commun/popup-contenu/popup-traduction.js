@@ -1,7 +1,7 @@
 /*
  * popup-traduction.js - Popup de traduction (Firefox et Thunderbird).
  *
- * Affiche une popup après un clic sur "Traduire avec Albert" dans le
+ * Affiche une popup après un clic sur "Traduire avec Auguste" dans le
  * menu contextuel :
  *   - Liste déroulante de langue cible (français, anglais, espagnol,
  *     allemand) ; choisir à nouveau la langue courante relance.

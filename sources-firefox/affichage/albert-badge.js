@@ -59,7 +59,7 @@ Albert.ensureBadge = function (el) {
   /* Grise tant que rien n'est vérifié : la coche du logo ferait croire
      le texte déjà relu. */
   img.src = Albert.ICON_ATTENTE_URL;
-  img.alt = "Albert";
+  img.alt = "Auguste";
   img.setAttribute("aria-hidden", "true");
   badge.appendChild(img);
 

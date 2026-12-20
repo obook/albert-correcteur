@@ -35,7 +35,7 @@ Albert.createBadge = function () {
   badge.setAttribute("aria-label", AlbertI18n.t("badge.cliquer"));
   badge.lang = AlbertI18n.langue;
   badge.setAttribute("tabindex", "0");
-  badge.title = "Albert Correcteur";
+  badge.title = "Auguste";
   /* Le badge est désormais hors du corps du message, donc hors de portée
    * de l'éditeur. La mention reste par précaution : designMode porte sur
    * le document entier, et l'éditeur de Gecko entoure d'un cadre et de
@@ -79,7 +79,7 @@ Albert.setBadgeState = function (state) {
   if (state) badge.classList.add("albert-" + state);
   /* Le titre d'un résultat ne vaut plus pendant un chargement ou une
      erreur : renderCorrections le repose. */
-  if (state !== "ok" && state !== "has-errors") badge.title = "Albert Correcteur";
+  if (state !== "ok" && state !== "has-errors") badge.title = "Auguste";
 };
 
 Albert.removeBadge = function () {

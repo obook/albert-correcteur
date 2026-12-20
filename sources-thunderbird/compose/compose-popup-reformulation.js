@@ -2,7 +2,7 @@
  * compose-popup-reformulation.js - Popup de reformulation (Thunderbird).
  *
  * Affiche les propositions de reformulation renvoyées par l'API
- * après un clic sur "Reformuler avec Albert" dans le menu
+ * après un clic sur "Reformuler avec Auguste" dans le menu
  * contextuel du compose. Centrée à l'ouverture, fermable par Escape
  * ou clic en dehors. Le bandeau, la poignée de déplacement et le
  * bornage à la fenêtre viennent de popup-contenu/popup-layout.js.

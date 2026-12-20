@@ -1,6 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "Albert Correcteur",
+  "name": "Auguste - Correcteur avec l'IA Albert",
+  "short_name": "Auguste",
   "version": "0.9.19",
   "default_locale": "fr",
   "description": "__MSG_description__",
@@ -28,7 +29,7 @@
   "action": {
     "default_icon": "icons/icon-48.png",
     "default_popup": "popup-configuration/popup.html",
-    "default_title": "Albert Correcteur"
+    "default_title": "Auguste"
   },
   "options_ui": {
     "page": "popup-configuration/popup-settings.html",

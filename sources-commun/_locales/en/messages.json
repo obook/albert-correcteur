@@ -1,8 +1,8 @@
 {
   "description": {
-    "message": "Experimental spelling, grammar and translation extension powered by the Albert API (DINUM)."
+    "message": "Proofreads, rephrases and translates your texts with the Albert AI. Not published by DINUM. Formerly Albert Correcteur."
   },
   "descriptionThunderbird": {
-    "message": "Spelling, grammar and translation add-on for Thunderbird, powered by the Albert API (DINUM)."
+    "message": "Proofreads, rephrases and translates your texts with the Albert AI. Not published by DINUM. Formerly Albert Correcteur."
   }
 }

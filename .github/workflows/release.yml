@@ -72,7 +72,7 @@ jobs:
             RELEASE_NOTES.md > notes.md
           gh release delete "${TAG}" --yes || true
           gh release create "${TAG}" \
-            --title "Albert Correcteur ${TAG}" \
+            --title "Auguste ${TAG}" \
             --notes-file notes.md \
             --latest=false \
             "albert-correcteur-thunderbird-non-signe_${VERSION}.xpi" \

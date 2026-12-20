@@ -141,7 +141,7 @@ Albert.showRateLimitWarning = function (el, message) {
       const st = Albert.getOrCreateState(field);
       if (st.badge) {
         st.badge.classList.remove("albert-rate-limited");
-        st.badge.title = "Albert Correcteur";
+        st.badge.title = "Auguste";
       }
     }
   }, sec * 1000);

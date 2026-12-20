@@ -5,8 +5,8 @@
  * Il déclare les entrées de menu et traite les clics.
  *
  * Menus contextuels :
- *    - "Reformuler avec Albert" (contexte : champ éditable).
- *    - "Traduire avec Albert" (contexte : texte sélectionné).
+ *    - "Reformuler avec Auguste" (contexte : champ éditable).
+ *    - "Traduire avec Auguste" (contexte : texte sélectionné).
  *
  * Le routage des messages reçus par le script de fond est assuré
  * par service-dispatch.js, partagé entre les cibles.
@@ -70,7 +70,7 @@ function signalerPageInaccessible(err) {
   browser.notifications.create({
     type: "basic",
     iconUrl: browser.runtime.getURL("icons/icon-48.png"),
-    title: "Albert Correcteur",
+    title: "Auguste",
     message: AlbertI18n.t("menu.pageInaccessible"),
   }).catch((e) => AlbertLog.warn("Notification impossible :", e && e.message));
 }

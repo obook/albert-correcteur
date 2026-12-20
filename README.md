@@ -1,4 +1,8 @@
-# Albert Correcteur - Extension Firefox, Thunderbird et Chromium
+# Auguste - Le correcteur avec l'IA Albert
+
+**(ex Albert-Correcteur)**
+
+Extension indépendante, non éditée par la DINUM.
 
 ![Licence](badges/licence.svg)
 ![Firefox](badges/firefox.svg)
@@ -24,7 +28,7 @@
 - Vérification automatique adaptée au quota API (debounce calculé depuis le rpm du compte)
 - Vérification immédiate au collage de texte
 - Vérification du champ de saisie dès le focus
-- Vérification manuelle en cliquant sur le badge Albert dans le coin du champ
+- Vérification manuelle en cliquant sur le badge Auguste dans le coin du champ
 - Soulignements colorés selon le type d'erreur :
   - **Rouge** : orthographe
   - **Orange** : grammaire
@@ -39,7 +43,7 @@
 - Compatible avec les éditeurs riches : CKEditor, TinyMCE, Quill, ProseMirror, Draft.js, Lexical, WhatsApp Web, Slack (Firefox et Chromium)
 - Gestion des saisies IME (langues CJK) sans déclenchement intempestif
 - Désactivation automatique du correcteur natif du navigateur sur les champs suivis (Firefox et Chromium)
-- Masquage automatique des éléments Albert lors de l'ouverture d'une modale Bootstrap (Firefox et Chromium)
+- Masquage automatique des éléments d'Auguste lors de l'ouverture d'une modale Bootstrap (Firefox et Chromium)
 - Injection dans les iframes et éditeurs intégrés (Firefox et Chromium)
 - Détection automatique des nouveaux champs ajoutés dynamiquement, SPA, etc. (Firefox et Chromium)
 - Respect de la limite API (fenêtre glissante 60 s via la classe partagée `Albert.RollingWindow`, backoff adaptatif calculé depuis le rpm du compte, lecture du Retry-After dans l'en-tête HTTP et dans le corps de la réponse 429)
@@ -68,7 +72,7 @@
 
 Le `.xpi` est signé automatiquement par Mozilla (canal unlisted) lors du pipeline CI/CD, ce qui permet l'installation sur Firefox standard sans manipulation. Si l'examen de Mozilla tarde, le workflow `signature` ajoute le fichier à la release dès qu'il est signé.
 
-**Configuration** : cliquer sur l'icône Albert dans la barre d'outils de Firefox.
+**Configuration** : cliquer sur l'icône Auguste dans la barre d'outils de Firefox.
 
 ### <img src="images/thunderbird.png" width="18" alt="Thunderbird"> Thunderbird
 
@@ -76,18 +80,18 @@ Le `.xpi` est signé automatiquement par Mozilla (canal unlisted) lors du pipeli
 2. Dans Thunderbird : Menu > Modules complémentaires > roue dentée > "Installer un module depuis un fichier..."
 3. Sélectionner le fichier `.xpi`
 
-**Configuration** : ouvrir une fenêtre de rédaction, puis cliquer sur l'icône Albert Correcteur dans la barre d'outils de composition.
+**Configuration** : ouvrir une fenêtre de rédaction, puis cliquer sur l'icône Auguste dans la barre d'outils de composition.
 
 ### <img src="images/chromium.png" width="18" alt="Chromium"> Chromium (Chrome, Edge, Brave...)
 
-1. Ouvrir la [fiche Albert Correcteur du Chrome Web Store](https://chromewebstore.google.com/detail/albert-correcteur/fgmcgbjfopmllhhbfimobcnkgobdpbfa)
+1. Ouvrir la [fiche Auguste du Chrome Web Store](https://chromewebstore.google.com/detail/albert-correcteur/fgmcgbjfopmllhhbfimobcnkgobdpbfa)
 2. Cliquer sur "Ajouter à Chrome"
 
 Le navigateur installe ensuite les mises à jour.
 
 Pour charger une version non publiée, construire le dossier avec `./build.sh chromium` (ou `build.bat chromium` sous Windows), ouvrir `chrome://extensions`, activer le "Mode développeur", puis "Charger l'extension non empaquetée" et sélectionner `chromium-release/albert-correcteur-chromium/`.
 
-**Configuration** : cliquer sur l'icône Albert dans la barre d'outils du navigateur.
+**Configuration** : cliquer sur l'icône Auguste dans la barre d'outils du navigateur.
 
 ## Fonctionnement
 

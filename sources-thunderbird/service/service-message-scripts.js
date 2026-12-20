@@ -1,7 +1,7 @@
 /*
  * service-message-scripts.js - Injection des scripts dans un message lu.
  *
- * Pendant longtemps, "Traduire avec Albert" en lecture de message
+ * Pendant longtemps, "Traduire avec Auguste" en lecture de message
  * ouvrait une fenêtre séparée, faute de pouvoir afficher quoi que ce
  * soit dans le message. Il en résultait une boîte différente de celle
  * de la rédaction et de celle de Firefox : décoration du système,

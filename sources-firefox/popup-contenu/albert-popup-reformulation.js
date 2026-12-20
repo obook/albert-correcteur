@@ -2,7 +2,7 @@
  * albert-popup-reformulation.js - Popup de reformulation.
  *
  * Affiche les propositions de reformulation renvoyées par l'API
- * après un clic sur "Reformuler avec Albert" dans le menu
+ * après un clic sur "Reformuler avec Auguste" dans le menu
  * contextuel. Chaque suggestion est un bouton cliquable qui
  * remplace le texte sélectionné dans le champ d'origine.
  *
