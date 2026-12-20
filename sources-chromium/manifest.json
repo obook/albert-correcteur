@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Auguste - Correcteur avec l'IA Albert",
   "short_name": "Auguste",
-  "version": "0.9.19",
+  "version": "1.0.0",
   "default_locale": "fr",
   "description": "__MSG_description__",
   "author": "Olivier Booklage",

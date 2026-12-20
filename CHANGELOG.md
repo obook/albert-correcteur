@@ -7,7 +7,11 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+## [1.0.0] - 2026-12-20
+
 ### Modifié
+- Albert Correcteur s'appelle maintenant Auguste. Les réglages, la clé et
+  les mises à jour sont conservés. "Albert" ne désigne plus que l'API.
 - Nouveau logo, tiré de celui d'Albert : une coche remplace la branche
   gauche. Le badge est gris avant la vérification, puis montre une croix
   rouge s'il y a des fautes ou une coche verte sinon.
