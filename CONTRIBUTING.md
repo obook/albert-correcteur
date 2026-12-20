@@ -1,8 +1,8 @@
 # Contribuer à Auguste
 
-Merci de l'intérêt que vous portez à ce projet. Cette extension est
-expérimentale et toute contribution est la bienvenue : signalement de bogue,
-proposition de fonctionnalité, correction de documentation ou de code.
+Merci de l'intérêt que vous portez à ce projet. Toute contribution est la
+bienvenue : signalement de bogue, proposition de fonctionnalité, correction de
+documentation ou de code.
 
 Ce document décrit la manière de contribuer. Pour comprendre l'organisation
 interne du code, consultez d'abord [ARCHITECTURE.md](ARCHITECTURE.md).

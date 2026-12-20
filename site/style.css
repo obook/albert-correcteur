@@ -78,18 +78,8 @@ a:focus-visible, button:focus-visible {
   letter-spacing: -0.01em;
 }
 
-/* Mention discrète mais toujours visible : l'extension est expérimentale. */
-.experimental {
-  margin-left: auto;
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--encre-doux);
-  border: 1px solid var(--trait);
-  border-radius: 3px;
-  padding: 2px 8px;
-}
 .version {
+  margin-left: auto;
   font-size: 14px;
   color: var(--encre-doux);
   font-variant-numeric: tabular-nums;
@@ -492,8 +482,5 @@ footer p { margin: 0; }
      deux fois plus haute, la réserve du body suit. */
   body { padding-bottom: 96px; }
   .barre-auteur .licence { margin-left: 0; }
-  /* Trop étroit pour trois mentions : la version reste lisible sur la
-     page des releases, la mention "expérimental" est plus utile ici. */
-  .version { display: none; }
   .marque { white-space: nowrap; }
 }
