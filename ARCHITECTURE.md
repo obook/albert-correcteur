@@ -148,6 +148,9 @@ albert-correcteur/
     manifest.json                         <- Manifeste Chromium (Manifest V3, action, host_permissions, web_accessible_resources)
     service/
       service-worker.js                   <- Point d'entrée du fond : importScripts() rejoue l'ordre des background.scripts MV2
+      service-icone.js                    <- Icône claire ou foncée dans la barre d'outils
+    affichage/
+      icone-barre.js                      <- Relève le mode sombre du navigateur (content script)
     lib/
       browser-shim.js                     <- Alias maison : expose browser.* à partir de chrome.* (pas de dépendance externe)
 
@@ -186,11 +189,12 @@ L'extension se compose de deux parties :
 
 ### Spécificités de la cible Chromium (Manifest V3)
 
-Chromium n'accepte que le Manifest V3. La cible Chromium réutilise tel quel le code commun et les content scripts de Firefox ; seules trois choses changent, regroupées dans `sources-chromium/` :
+Chromium n'accepte que le Manifest V3. La cible Chromium réutilise tel quel le code commun et les content scripts de Firefox ; quelques points changent, regroupées dans `sources-chromium/` :
 
 - **Service worker au lieu des background scripts.** Le Manifest V2 charge une liste de scripts de fond dans un scope global partagé ; le Manifest V3 n'autorise qu'un seul point d'entrée. Le fichier `service/service-worker.js` reproduit le comportement V2 avec `importScripts()`, qui rejoue les mêmes fichiers dans le même ordre et conserve le scope global partagé. Aucun refactor du code commun n'est donc nécessaire.
 - **Shim `browser.*`.** Le code utilise partout l'API `browser.*` (standard, à base de promesses), que Chromium n'expose pas sous ce nom. Le fichier `lib/browser-shim.js` se contente de l'aliaser sur `chrome.*`, qui renvoie déjà des promesses sous Manifest V3 pour toutes les API employées, sans bibliothèque tierce. Il est chargé en premier, aussi bien dans le service worker que dans les content scripts.
 - **`web_accessible_resources`.** Les icônes SVG du badge sont injectées dans la page via `runtime.getURL`. Sous Manifest V3, une ressource chargée dans le contexte de la page doit être déclarée dans `web_accessible_resources`, faute de quoi l'image est bloquée.
+- **Icône de la barre d'outils.** Chrome n'a pas d'équivalent stable de `theme_icons`. Le content script `affichage/icone-barre.js` range le mode du navigateur dans `barreSombre` et `service/service-icone.js` pose l'icône claire ou foncée avec `action.setIcon`.
 
 Le service worker est arrêté après quelques secondes d'inactivité, ce qui vide les caches en mémoire (limites, prompts). Ils sont reconstruits à la demande, sans incidence sur le fonctionnement. Le contrôle du rythme local, lié à la page, s'exécute côté content script et n'est donc pas affecté.
 
