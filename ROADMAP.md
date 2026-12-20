@@ -28,8 +28,9 @@ puces sans case sont des constats, il n'y a rien à y exécuter.
 
 - [ ] **R04.** Renommer le projet "Auguste" et passer en 1.0.0, après la 0.9.19.
   - Noms retenus le 20/12/2026 :
-    - titre principal "Auguste", sous-titre "Correcteur de textes, avec l'IA Albert" ;
-    - "Auguste - Correcteur" dans les stores et la liste des extensions, qui n'ont qu'un champ pour le nom ; la phrase sur Albert va dans la description ;
+    - titre principal "Auguste", sous-titre "Le correcteur avec l'IA Albert" ;
+    - "Auguste - Correcteur avec l'IA Albert" dans les stores et la liste des extensions, qui n'ont qu'un champ pour le nom ;
+    - dans la description, "Corrige, reformule et traduit vos textes" et "Extension indépendante, non éditée par la DINUM" ;
     - "Auguste" dans l'interface ("Reformuler avec Auguste"), "Albert" restant pour l'API : clé, modèles, limites ;
     - "anciennement Albert Correcteur" dans la description et les notes de version pendant quelques mois.
   - Faisable sur les trois cibles sans perte de réglages ni de mise à jour (étude du 06/12/2026), à condition de garder les identifiants gecko, l'élément du Chrome Web Store et `update_url`.
@@ -41,5 +42,9 @@ puces sans case sont des constats, il n'y a rien à y exécuter.
   - [x] Publier d'abord une 0.9.16, pour éprouver les nouveaux workflows. Publiée le 13/12/2026.
   - [x] Décider si l'extension parle en "Auguste". Oui, décidé le 20/12/2026.
   - [ ] Décider des noms de fichiers, de l'icône (à changer si c'est le logo d'Albert) et de la mention "expérimentale".
-  - [ ] Chercher "Auguste" et "Auguste Correcteur" à l'INPI avant tout changement : un prénom seul a plus de chances d'être déjà déposé. Une recherche web n'a trouvé aucune extension nommée "Auguste Correcteur".
+  - [x] Chercher "Auguste" à l'INPI. Fait le 20/12/2026 par TMview, sans recherche des noms proches à l'oreille :
+    - la [marque française 4772108 "Auguste"](https://www.tmdn.org/tmview/#/tmview/detail/FR500000004772108) (AUGUSTE SAS, Lyon, 2021) est enregistrée et couvre en classe 42 la conception, la maintenance et la location de logiciels ;
+    - [auguste.io](https://auguste.io/) est un assistant IA français qui rédige des posts pour les entreprises (Auguste Tech) ; aucune marque trouvée à son nom ;
+    - le sous-titre ne lève pas le risque, "Auguste" restant l'élément distinctif.
+  - [ ] Avant la 1.0.0, obtenir l'accord du titulaire de la marque ou l'avis d'un conseil en propriété industrielle, sinon changer de nom.
   - [ ] Vérifier le nom affiché dans la fiche AMO.
