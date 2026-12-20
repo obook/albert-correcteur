@@ -7,6 +7,10 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Modifié
+- Les fichiers des releases s'appellent `auguste-*` au lieu de
+  `albert-correcteur-*`.
+
 ## [1.0.0] - 2026-12-20
 
 ### Modifié

@@ -33,8 +33,11 @@ jobs:
           TAG=$(gh release list --limit 1 --json tagName -q '.[0].tagName')
           VERSION="${TAG#v}"
           ID="albert-correcteur@ac-bordeaux.fr"
-          XPI="albert-correcteur-firefox-signe_${VERSION}.xpi"
-          if gh release view "$TAG" --json assets -q '.assets[].name' | grep -qx "$XPI" \
+          XPI="auguste-firefox-signe_${VERSION}.xpi"
+          # Début du nom libre : jusqu'à la 1.0.0, le fichier s'appelle
+          # albert-correcteur-*, et il serait ajouté une seconde fois.
+          if gh release view "$TAG" --json assets -q '.assets[].name' \
+            | grep -q -- "-firefox-signe_${VERSION}\.xpi\$" \
             && jq -e --arg id "$ID" --arg v "$VERSION" \
               '.addons[$id].updates[0].version == $v' updates.json >/dev/null; then
             echo "$TAG a déjà son .xpi signé"

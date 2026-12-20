@@ -66,7 +66,7 @@ Extension indépendante, non éditée par la DINUM.
 
 ### <img src="images/firefox.png" width="18" alt="Firefox"> Firefox
 
-1. Télécharger `albert-correcteur-firefox-signe_X.Y.Z.xpi` depuis les [Releases GitHub](https://github.com/obook/albert-correcteur/releases)
+1. Télécharger `auguste-firefox-signe_X.Y.Z.xpi` depuis les [Releases GitHub](https://github.com/obook/albert-correcteur/releases)
 2. Dans Firefox : `about:addons` → roue dentée → "Installer un module depuis un fichier"
 3. Sélectionner le fichier `.xpi`
 
@@ -76,7 +76,7 @@ Le `.xpi` est signé automatiquement par Mozilla (canal unlisted) lors du pipeli
 
 ### <img src="images/thunderbird.png" width="18" alt="Thunderbird"> Thunderbird
 
-1. Télécharger `albert-correcteur-thunderbird-non-signe_X.Y.Z.xpi` depuis les [Releases GitHub](https://github.com/obook/albert-correcteur/releases)
+1. Télécharger `auguste-thunderbird-non-signe_X.Y.Z.xpi` depuis les [Releases GitHub](https://github.com/obook/albert-correcteur/releases)
 2. Dans Thunderbird : Menu > Modules complémentaires > roue dentée > "Installer un module depuis un fichier..."
 3. Sélectionner le fichier `.xpi`
 
@@ -89,7 +89,7 @@ Le `.xpi` est signé automatiquement par Mozilla (canal unlisted) lors du pipeli
 
 Le navigateur installe ensuite les mises à jour.
 
-Pour charger une version non publiée, construire le dossier avec `./build.sh chromium` (ou `build.bat chromium` sous Windows), ouvrir `chrome://extensions`, activer le "Mode développeur", puis "Charger l'extension non empaquetée" et sélectionner `chromium-release/albert-correcteur-chromium/`.
+Pour charger une version non publiée, construire le dossier avec `./build.sh chromium` (ou `build.bat chromium` sous Windows), ouvrir `chrome://extensions`, activer le "Mode développeur", puis "Charger l'extension non empaquetée" et sélectionner `chromium-release/auguste-chromium/`.
 
 **Configuration** : cliquer sur l'icône Auguste dans la barre d'outils du navigateur.
 
@@ -148,7 +148,7 @@ Les navigateurs Chromium acceptent les extensions sans signature, en mode dével
 
 1. Construire le paquet avec `./build.sh chromium` (ou `build.bat chromium` sous Windows)
 2. Ouvrir `chrome://extensions` et activer le "Mode développeur"
-3. Cliquer sur "Charger l'extension non empaquetée" et sélectionner le dossier `chromium-release/albert-correcteur-chromium/`
+3. Cliquer sur "Charger l'extension non empaquetée" et sélectionner le dossier `chromium-release/auguste-chromium/`
 4. Après chaque modification du code, relancer le build puis cliquer sur le bouton de rechargement de l'extension
 
 Pour inspecter le service worker (les logs du fond), cliquer sur le lien "service worker" depuis la fiche de l'extension dans `chrome://extensions`.

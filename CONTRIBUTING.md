@@ -62,9 +62,9 @@ Un script unique assemble le code partagé (`sources-commun/`) avec le code
 spécifique à la plateforme demandée :
 
 ```bash
-./build.sh firefox       # produit firefox-release/albert-correcteur-firefox-non-signe.xpi
-./build.sh thunderbird   # produit thunderbird-release/albert-correcteur-thunderbird-non-signe.xpi
-./build.sh chromium         # produit chromium-release/albert-correcteur-chromium.zip et le dossier à charger
+./build.sh firefox       # produit firefox-release/auguste-firefox-non-signe.xpi
+./build.sh thunderbird   # produit thunderbird-release/auguste-thunderbird-non-signe.xpi
+./build.sh chromium         # produit chromium-release/auguste-chromium.zip et le dossier à charger
 ./build.sh tout          # les trois d'affilée (idem sans argument)
 ```
 
@@ -93,7 +93,7 @@ Pour tester sous Firefox sans signature Mozilla, deux options :
    le `.xpi` via `about:addons`.
 
 Pour tester sous Chromium, ouvrir `chrome://extensions`, activer le "Mode
-développeur", puis charger le dossier `chromium-release/albert-correcteur-chromium/`
+développeur", puis charger le dossier `chromium-release/auguste-chromium/`
 avec "Charger l'extension non empaquetée". Après chaque modification, relancer
 le build et recharger l'extension.
 
@@ -171,9 +171,9 @@ modifier le champ `version` des fichiers `manifest.json` dans une contribution.
 
 | Fichier | Contenu |
 |---------|---------|
-| `albert-correcteur-chromium_X.Y.Z.zip` | Chromium en mode développeur ; l'envoi au Chrome Web Store reste manuel |
-| `albert-correcteur-firefox-signe_X.Y.Z.xpi` | Firefox, signé par Mozilla ; ajouté par `signature.yml` dès qu'il est signé |
-| `albert-correcteur-thunderbird-non-signe_X.Y.Z.xpi` | Thunderbird, qui n'exige pas de signature |
+| `auguste-chromium_X.Y.Z.zip` | Chromium en mode développeur ; l'envoi au Chrome Web Store reste manuel |
+| `auguste-firefox-signe_X.Y.Z.xpi` | Firefox, signé par Mozilla ; ajouté par `signature.yml` dès qu'il est signé |
+| `auguste-thunderbird-non-signe_X.Y.Z.xpi` | Thunderbird, qui n'exige pas de signature |
 | `SHA256SUMS` | Empreintes des trois paquets |
 
 GitHub ajoute lui-même les deux archives "Source code".
