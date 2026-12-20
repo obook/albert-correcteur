@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Auguste - Correcteur avec l'IA Albert",
+  "name": "Auguste",
   "short_name": "Auguste",
   "version": "1.0.0",
   "default_locale": "fr",
