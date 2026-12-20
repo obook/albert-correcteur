@@ -8,8 +8,8 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 ## [Non publié]
 
 ### Modifié
-- Chrome : l'extension s'appelle "Auguste" au lieu de "Auguste - Correcteur avec
-  l'IA Albert".
+- L'extension s'appelle "Auguste" dans Chrome, Firefox et Thunderbird, au lieu
+  de "Auguste - Correcteur avec l'IA Albert".
 - Les fichiers des releases s'appellent `auguste-*` au lieu de
   `albert-correcteur-*`.
 
