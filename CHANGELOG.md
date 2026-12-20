@@ -7,6 +7,11 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Corrigé
+- Sur x.com, le champ de rédaction n'était plus reconnu : c'est devenu un
+  textarea qui ne mesure que 20 px de haut tant qu'il est vide, sous le seuil
+  de 28 px. Le seuil de hauteur ne vaut plus pour les textarea.
+
 ### Modifié
 - Les fichiers des releases s'appellent `auguste-*` au lieu de
   `albert-correcteur-*`.

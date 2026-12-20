@@ -81,8 +81,25 @@ Albert.isTextField = function (el) {
   /* Seuil visuel : un champ trop petit n'est pas destiné à du texte rédigé */
   const rect = el.getBoundingClientRect();
   if (rect.width < Albert.MIN_FIELD_WIDTH_PX) return false;
-  if (rect.height < Albert.MIN_FIELD_HEIGHT_PX) return false;
+  if (!Albert.hauteurSuffisante(el, rect)) return false;
   return true;
+};
+
+/**
+ * Vérifie la hauteur minimale d'un champ.
+ *
+ * Un textarea large est un champ de rédaction même s'il est bas : x.com
+ * en pose un qui mesure 20 px de haut tant qu'il est vide (field-sizing:
+ * content), sous le seuil, et qui ne grandit qu'à la frappe. Le seuil ne
+ * vaut donc que pour les input et les contenteditable.
+ *
+ * @param {HTMLElement} el - Champ testé.
+ * @param {DOMRect} rect - Son rectangle.
+ * @returns {boolean} true si la hauteur est acceptable.
+ */
+Albert.hauteurSuffisante = function (el, rect) {
+  return el.tagName.toLowerCase() === "textarea"
+    || rect.height >= Albert.MIN_FIELD_HEIGHT_PX;
 };
 
 /**
@@ -125,7 +142,7 @@ Albert.diagnose = function (el) {
     out.verdict = "exclu : <input type=\"" + (out.type || "") + "\"> non géré (seul type=\"text\" est accepté)";
   }
   else if ((out.tag === "textarea" || out.tag === "input" || out.isContentEditable)
-    && (rect.width < Albert.MIN_FIELD_WIDTH_PX || rect.height < Albert.MIN_FIELD_HEIGHT_PX)) {
+    && (rect.width < Albert.MIN_FIELD_WIDTH_PX || !Albert.hauteurSuffisante(el, rect))) {
     out.verdict = "exclu : champ trop petit (" + out.size.width + "x" + out.size.height
       + "px, minimum " + Albert.MIN_FIELD_WIDTH_PX + "x" + Albert.MIN_FIELD_HEIGHT_PX + ")";
   }
