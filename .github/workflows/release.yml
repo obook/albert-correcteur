@@ -48,9 +48,9 @@ jobs:
           ./build.sh firefox
           ./build.sh thunderbird
           ./build.sh chromium
-          mv firefox-release/albert-correcteur-firefox-non-signe.xpi "albert-correcteur-firefox-non-signe_${VERSION}.xpi"
-          mv thunderbird-release/albert-correcteur-thunderbird-non-signe.xpi "albert-correcteur-thunderbird-non-signe_${VERSION}.xpi"
-          mv chromium-release/albert-correcteur-chromium.zip "albert-correcteur-chromium_${VERSION}.zip"
+          mv firefox-release/auguste-firefox-non-signe.xpi "auguste-firefox-non-signe_${VERSION}.xpi"
+          mv thunderbird-release/auguste-thunderbird-non-signe.xpi "auguste-thunderbird-non-signe_${VERSION}.xpi"
+          mv chromium-release/auguste-chromium.zip "auguste-chromium_${VERSION}.zip"
 
       # L'examen de Mozilla peut dépasser la durée d'un run : on envoie
       # seulement, signature.yml ajoute le fichier signé à la release.
@@ -58,7 +58,7 @@ jobs:
         run: |
           VERSION="${TAG#v}"
           mkdir -p .build-firefox
-          unzip -q "albert-correcteur-firefox-non-signe_${VERSION}.xpi" -d .build-firefox
+          unzip -q "auguste-firefox-non-signe_${VERSION}.xpi" -d .build-firefox
           npx --yes web-ext@7.11.0 sign --source-dir=.build-firefox/ --channel=unlisted \
             --api-key="${WEB_EXT_API_KEY}" --api-secret="${WEB_EXT_API_SECRET}" || true
           rm -rf .build-firefox
@@ -66,8 +66,8 @@ jobs:
       - name: Release GitHub
         run: |
           VERSION="${TAG#v}"
-          sha256sum "albert-correcteur-thunderbird-non-signe_${VERSION}.xpi" \
-            "albert-correcteur-chromium_${VERSION}.zip" > SHA256SUMS
+          sha256sum "auguste-thunderbird-non-signe_${VERSION}.xpi" \
+            "auguste-chromium_${VERSION}.zip" > SHA256SUMS
           sed 's/^- Firefox :.*/- Firefox : en attente de la signature Mozilla/' \
             RELEASE_NOTES.md > notes.md
           gh release delete "${TAG}" --yes || true
@@ -75,15 +75,15 @@ jobs:
             --title "Auguste ${TAG}" \
             --notes-file notes.md \
             --latest=false \
-            "albert-correcteur-thunderbird-non-signe_${VERSION}.xpi" \
-            "albert-correcteur-chromium_${VERSION}.zip" \
+            "auguste-thunderbird-non-signe_${VERSION}.xpi" \
+            "auguste-chromium_${VERSION}.zip" \
             SHA256SUMS
 
       # Entrée Thunderbird seule : celle de Firefox attend le fichier signé.
       - name: Mise à jour de updates.json
         run: |
           VERSION="${TAG#v}"
-          TB="albert-correcteur-thunderbird-non-signe_${VERSION}.xpi"
+          TB="auguste-thunderbird-non-signe_${VERSION}.xpi"
           LINK="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/${TB}"
           HASH="sha256:$(sha256sum "${TB}" | awk '{print $1}')"
           git fetch origin main

@@ -48,17 +48,17 @@ build-firefox:
     - apk add --no-cache bash zip
   script:
     - VERSION="${CI_COMMIT_TAG#v}"
-    - XPI_NAME="albert-correcteur-firefox-non-signe_${VERSION}.xpi"
+    - XPI_NAME="auguste-firefox-non-signe_${VERSION}.xpi"
     # Même script de construction qu'en local, puis renommage avec la version :
     # c'est ce nom que référencent les artefacts, la release et updates.json.
     - ./build.sh firefox
-    - mv firefox-release/albert-correcteur-firefox-non-signe.xpi "${XPI_NAME}"
+    - mv firefox-release/auguste-firefox-non-signe.xpi "${XPI_NAME}"
     - echo "XPI_NAME=${XPI_NAME}" > build.env
     - echo "VERSION=${VERSION}" >> build.env
     - echo "Extension Firefox packagée -> ${XPI_NAME}"
   artifacts:
     paths:
-      - "albert-correcteur-firefox-non-signe_*.xpi"
+      - "auguste-firefox-non-signe_*.xpi"
     reports:
       dotenv: build.env
     expire_in: never
@@ -74,14 +74,14 @@ build-thunderbird:
     - apk add --no-cache bash zip
   script:
     - VERSION="${CI_COMMIT_TAG#v}"
-    - TB_XPI_NAME="albert-correcteur-thunderbird-non-signe_${VERSION}.xpi"
+    - TB_XPI_NAME="auguste-thunderbird-non-signe_${VERSION}.xpi"
     - ./build.sh thunderbird
-    - mv thunderbird-release/albert-correcteur-thunderbird-non-signe.xpi "${TB_XPI_NAME}"
+    - mv thunderbird-release/auguste-thunderbird-non-signe.xpi "${TB_XPI_NAME}"
     - echo "TB_XPI_NAME=${TB_XPI_NAME}" > build-thunderbird.env
     - echo "Extension Thunderbird packagée -> ${TB_XPI_NAME}"
   artifacts:
     paths:
-      - "albert-correcteur-thunderbird-non-signe_*.xpi"
+      - "auguste-thunderbird-non-signe_*.xpi"
     reports:
       dotenv: build-thunderbird.env
     expire_in: never
@@ -101,14 +101,14 @@ build-chromium:
     - apk add --no-cache bash zip
   script:
     - VERSION="${CI_COMMIT_TAG#v}"
-    - CHROMIUM_ZIP_NAME="albert-correcteur-chromium_${VERSION}.zip"
+    - CHROMIUM_ZIP_NAME="auguste-chromium_${VERSION}.zip"
     - ./build.sh chromium
-    - mv chromium-release/albert-correcteur-chromium.zip "${CHROMIUM_ZIP_NAME}"
+    - mv chromium-release/auguste-chromium.zip "${CHROMIUM_ZIP_NAME}"
     - echo "CHROMIUM_ZIP_NAME=${CHROMIUM_ZIP_NAME}" > build-chromium.env
     - echo "Extension Chromium packagée -> ${CHROMIUM_ZIP_NAME}"
   artifacts:
     paths:
-      - "albert-correcteur-chromium_*.zip"
+      - "auguste-chromium_*.zip"
     reports:
       dotenv: build-chromium.env
     expire_in: never
@@ -129,12 +129,12 @@ sign:
     - apk add --no-cache curl jq unzip
     - npm install -g web-ext@7.11.0
     - VERSION="${CI_COMMIT_TAG#v}"
-    - XPI_NAME="albert-correcteur-firefox-signe_${VERSION}.xpi"
+    - XPI_NAME="auguste-firefox-signe_${VERSION}.xpi"
     - ADDON_ID="albert-correcteur@ac-bordeaux.fr"
     # web-ext veut un dossier : on décompresse le .xpi produit par build-firefox
     # plutôt que de réassembler les sources, pour signer exactement ce paquet.
     - mkdir -p .build-firefox
-    - unzip -q "albert-correcteur-firefox-non-signe_${VERSION}.xpi" -d .build-firefox
+    - unzip -q "auguste-firefox-non-signe_${VERSION}.xpi" -d .build-firefox
     - web-ext sign --source-dir=.build-firefox/ --channel=unlisted --api-key="${WEB_EXT_API_KEY}" --api-secret="${WEB_EXT_API_SECRET}" || true
     - rm -rf .build-firefox
     - SIGNED_XPI=$(ls web-ext-artifacts/*.xpi 2>/dev/null || true)
@@ -175,7 +175,7 @@ sign:
     - echo "VERSION=${VERSION}" >> build.env
   artifacts:
     paths:
-      - "albert-correcteur-firefox-signe_*.xpi"
+      - "auguste-firefox-signe_*.xpi"
     reports:
       dotenv: build.env
     expire_in: never
@@ -226,11 +226,11 @@ release:
         - name: "${XPI_NAME}"
           url: "${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/${XPI_NAME}?job=sign"
           link_type: package
-        - name: "albert-correcteur-thunderbird-non-signe_${VERSION}.xpi"
-          url: "${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/albert-correcteur-thunderbird-non-signe_${VERSION}.xpi?job=build-thunderbird"
+        - name: "auguste-thunderbird-non-signe_${VERSION}.xpi"
+          url: "${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/auguste-thunderbird-non-signe_${VERSION}.xpi?job=build-thunderbird"
           link_type: package
-        - name: "albert-correcteur-chromium_${VERSION}.zip"
-          url: "${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/albert-correcteur-chromium_${VERSION}.zip?job=build-chromium"
+        - name: "auguste-chromium_${VERSION}.zip"
+          url: "${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/auguste-chromium_${VERSION}.zip?job=build-chromium"
           link_type: package
   rules:
     - if: '$CI_COMMIT_TAG =~ /^v/'
@@ -252,8 +252,8 @@ update-manifest:
     - apk add --no-cache git
   script:
     - VERSION="${CI_COMMIT_TAG#v}"
-    - FIREFOX_XPI="albert-correcteur-firefox-signe_${VERSION}.xpi"
-    - TB_XPI="albert-correcteur-thunderbird-non-signe_${VERSION}.xpi"
+    - FIREFOX_XPI="auguste-firefox-signe_${VERSION}.xpi"
+    - TB_XPI="auguste-thunderbird-non-signe_${VERSION}.xpi"
     - FIREFOX_XPI_URL="${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/${FIREFOX_XPI}?job=sign"
     - TB_XPI_URL="${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/${TB_XPI}?job=build-thunderbird"
     - FIREFOX_HASH="sha256:$(sha256sum "${FIREFOX_XPI}" | awk '{print $1}')"
