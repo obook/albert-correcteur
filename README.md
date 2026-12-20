@@ -20,6 +20,7 @@
 ## Fonctionnalités
 
 - Interface en français, anglais, espagnol et allemand : elle suit la langue du navigateur (français pour toute autre langue)
+- Taille du texte des popups et des notifications réglable de 90 à 200 % dans les paramètres
 - Vérification automatique adaptée au quota API (debounce calculé depuis le rpm du compte)
 - Vérification immédiate au collage de texte
 - Vérification du champ de saisie dès le focus
