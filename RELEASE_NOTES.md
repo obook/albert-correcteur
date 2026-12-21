@@ -1,9 +1,13 @@
-## Auguste v1.0.1
+## Auguste v1.1.0
 
-Correctif pour x.com : Auguste ne faisait plus rien dans le champ de rédaction depuis le changement d'interface du site.
+Auguste se met en pause d'un clic : un bouton marche/arrêt à droite du titre, dans la fenêtre de réglage. À l'arrêt, plus aucun texte n'est envoyé à Albert et le correcteur du navigateur reprend la main.
 
-- x.com : le champ de rédaction est de nouveau pris en charge.
-- Le nom de l'extension est maintenant "Auguste" dans Chrome, Firefox et Thunderbird.
+- La fenêtre de réglage a deux onglets, Connexion et Réglages.
+- Le badge des champs est plus lisible : la coche verte et la croix rouge ne se confondent plus.
+- Dans Firefox, le badge ne reste plus gris quand des fautes sont soulignées.
+- Sur WhatsApp Web, le badge disparaît après l'envoi d'un message.
+- Un mot en capitales sans son accent ("DROLE") est maintenant signalé.
+- Avant Chrome 148, la fenêtre de réglage ne répondait pas.
 
 ### Téléchargements
 
