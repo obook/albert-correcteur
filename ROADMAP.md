@@ -8,14 +8,6 @@ puces sans case sont des constats, il n'y a rien à y exécuter.
 
 ## À venir
 
-- [ ] **R01.** Dictée vocale depuis le badge, pour saisir un texte à la voix avant correction.
-  - Le moteur existe : Albert expose `/v1/audio/transcriptions` (relevé dans son `openapi.json` le 25/08/2026), en `multipart/form-data`, champs `file` et `model` obligatoires, plus `language`, `prompt`, `response_format` et `temperature`.
-  - Le coût est dans la capture, pas dans l'appel : `getUserMedia` appelé depuis un content script demande le micro au nom du site, la fenêtre de permission afficherait le nom du site visité et sa politique de permissions peut le refuser. Depuis une page d'extension l'origine est propre, mais la popup d'action se ferme dès qu'elle perd le focus, il faudrait donc un panneau latéral ou un onglet.
-  - Budget estimé : environ 150 lignes (`MediaRecorder`, envoi multipart, insertion dans le champ, états d'interface).
-  - Le badge est l'ancrage naturel : il est déjà posé à côté de chaque champ éditable et la boucle "je saisis, l'extension corrige" est celle du projet. Sans code, la dictée du système (Win+H sous Windows) écrit déjà dans n'importe quel champ.
-  - [ ] Confirmer le nom du modèle audio. `/health/models` demande une clé.
-  - [ ] Vérifier le comportement de `getUserMedia` depuis un content script sur Firefox 128.
-
 - [ ] **R03.** Étendre l'exclusion du texte cité à Firefox, pour les webmails (Zimbra en premier).
   - Thunderbird ne soumet plus la citation depuis le 03/09/2026 (`sources-commun/util/citations.js`), ni en texte brut depuis le 15/12/2026 (`span[_moz_quote]`). Le module est partagé et couvre déjà les marqueurs des webmails : `blockquote` sans attribut et les `data-marker` de Zimbra (`__QUOTED_TEXT__`, `__DIVIDER__`, `__SIG__`), vérifiés par `tests/test-citations.js`. Il n'y a pas de nouveau code de repérage à écrire.
   - Le gain attendu est celui mesuré sous Thunderbird : sur une réponse ordinaire, 464 caractères soumis au lieu de 8 623 et une réponse du modèle d'autant plus rapide.
@@ -25,3 +17,31 @@ puces sans case sont des constats, il n'y a rien à y exécuter.
   - [ ] Brancher le filtre dans `Albert.getTextContent()` (`sources-firefox/etat/albert-utils.js`), pour les seuls champs éditables riches.
   - [ ] Ramener les offsets vers le champ dans `albert-check.js`, en vérifiant l'interaction avec le chemin incrémental.
   - [ ] Vérifier sur un vrai Zimbra que les marqueurs sont bien ceux attendus : ils n'ont été observés que dans la documentation, pas sur une instance.
+
+- [ ] **R05.** Désactiver Auguste sur un site, depuis la popup (Firefox et Chromium).
+  - Le marche/arrêt vaut pour tous les sites. Or le texte d'un champ part vers Albert dès que le champ reçoit le focus, y compris là où l'on saisit des données d'élèves ou de santé.
+  - `Albert.basculer()` (`sources-firefox/demarrage/albert-main.js`) sait déjà tout retirer d'une page et tout y remettre.
+  - [ ] Ajouter le bouton "Ne pas vérifier sur ce site" et la liste des sites exclus dans l'onglet Réglages.
+  - [ ] Trouver comment la popup connaît le site : Firefox et Chromium n'ont pas la permission `activeTab`.
+  - [ ] Décider du cas des iframes : site de la page ou site du cadre.
+
+- [ ] **R06.** Réglage "Vérification automatique / au clic sur le badge".
+  - Au clic, rien ne part vers Albert sans action de l'utilisateur et le quota dure plus longtemps.
+  - À faire avec R05, les deux répondent à la même attente de confidentialité.
+  - [ ] Couper en mode "au clic" les vérifications au focus, à la frappe, au collage et le cycle périodique.
+  - [ ] Garder le badge gris tant que le texte n'est pas vérifié.
+
+- [ ] **R07.** Prévenir avant l'envoi d'un courriel qui contient encore des fautes (Thunderbird).
+  - `sources-thunderbird/service/service-compose-cleanup.js` écoute déjà `compose.onBeforeSend` pour nettoyer le message.
+  - Seules les fautes déjà trouvées comptent : une panne ou un quota atteint chez Albert ne doit jamais bloquer un envoi.
+  - [ ] Choisir comment poser la question, `onBeforeSend` n'affiche rien par lui-même.
+  - [ ] Ajouter un réglage pour couper l'avertissement.
+
+- [ ] **R08.** Raccourcis clavier : faute suivante, appliquer la suggestion, reformuler.
+  - Les boutons Précédent et Suivant existent dans la popup de correction (`Albert.navigateError`), mais il faut d'abord ouvrir la popup.
+  - [ ] Choisir des combinaisons libres dans Firefox, Chrome et Thunderbird. La clé `commands` du manifest laisse l'utilisateur les changer.
+
+- [ ] **R09.** Ton de reformulation "Langage clair", pour écrire aux usagers et aux familles.
+  - Phrases courtes, mots courants, sigles expliqués. Il s'ajoute aux six tons de `sources-commun/util/personas.js`.
+  - [ ] Écrire la consigne et la comparer aux tons "Concis et factuel" et "Bienveillant pour parent" sur des textes réels.
+  - [ ] Traduire le libellé dans les quatre langues.
