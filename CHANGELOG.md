@@ -22,6 +22,10 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 - Le nombre de modèles disponibles ne s'affiche plus à chaque ouverture,
   seulement après un clic sur le bouton de rechargement.
 
+### Corrigé
+- Avant Chrome 148, la popup de configuration ne répondait pas : impossible
+  d'enregistrer la clé.
+
 ## [1.0.1] - 2026-12-20
 
 ### Corrigé

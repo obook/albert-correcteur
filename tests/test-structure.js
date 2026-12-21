@@ -148,6 +148,15 @@ test("popup/popup.html existe (partagé)", () => {
   assert.ok(fs.existsSync(path.join(SHARED, "popup-configuration", "popup.html")));
 });
 
+test("popup.html charge browser-shim.js avant tout autre script", () => {
+  /* Avant la 148, Chrome n'a pas browser : sans ce fichier, la popup est morte. */
+  const popup = path.join(SHARED, "popup-configuration");
+  const html = fs.readFileSync(path.join(popup, "popup.html"), "utf8");
+  const premier = html.match(/<script src="([^"]+)"/)[1];
+  assert.strictEqual(premier, "../lib/browser-shim.js");
+  assert.ok(fs.existsSync(path.join(popup, premier)));
+});
+
 test("popup/popup-settings.js existe (partagé)", () => {
   assert.ok(fs.existsSync(path.join(SHARED, "popup-configuration", "popup-settings.js")));
 });

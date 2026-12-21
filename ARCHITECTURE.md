@@ -71,6 +71,9 @@ albert-correcteur/
       popup-light.css                     <- Popup thème clair
       toast.css                           <- Notification toast
 
+    lib/
+      browser-shim.js                     <- Alias maison : expose browser.* à partir de chrome.* (pas de dépendance externe)
+
     popup-configuration/                  <- Interface de configuration (partagée)
       popup.html / .css / .js             <- Bouton marche/arrêt, onglets, formulaire de connexion (clé API, modèle, URL)
       popup-status.js                     <- Messages de statut
@@ -155,8 +158,6 @@ albert-correcteur/
       service-icone.js                    <- Icône claire, foncée ou grise (arrêt) dans la barre d'outils
     affichage/
       icone-barre.js                      <- Relève le mode sombre du navigateur (content script)
-    lib/
-      browser-shim.js                     <- Alias maison : expose browser.* à partir de chrome.* (pas de dépendance externe)
 
   tests/                                  <- Tests unitaires (Node.js, sans dépendance)
     run-all.sh                            <- Lance toutes les suites
@@ -196,7 +197,7 @@ L'extension se compose de deux parties :
 Chromium n'accepte que le Manifest V3. La cible Chromium réutilise tel quel le code commun et les content scripts de Firefox ; quelques points changent, regroupées dans `sources-chromium/` :
 
 - **Service worker au lieu des background scripts.** Le Manifest V2 charge une liste de scripts de fond dans un scope global partagé ; le Manifest V3 n'autorise qu'un seul point d'entrée. Le fichier `service/service-worker.js` reproduit le comportement V2 avec `importScripts()`, qui rejoue les mêmes fichiers dans le même ordre et conserve le scope global partagé. Aucun refactor du code commun n'est donc nécessaire.
-- **Shim `browser.*`.** Le code utilise partout l'API `browser.*` (standard, à base de promesses), que Chromium n'expose pas sous ce nom. Le fichier `lib/browser-shim.js` se contente de l'aliaser sur `chrome.*`, qui renvoie déjà des promesses sous Manifest V3 pour toutes les API employées, sans bibliothèque tierce. Il est chargé en premier, aussi bien dans le service worker que dans les content scripts.
+- **Shim `browser.*`.** Le code utilise partout l'API `browser.*` (standard, à base de promesses), que Chromium n'expose pas sous ce nom. Le fichier `lib/browser-shim.js` se contente de l'aliaser sur `chrome.*`, qui renvoie déjà des promesses sous Manifest V3 pour toutes les API employées, sans bibliothèque tierce. Il est chargé en premier, dans le service worker, les content scripts et la popup de configuration.
 - **`web_accessible_resources`.** Les icônes SVG du badge sont injectées dans la page via `runtime.getURL`. Sous Manifest V3, une ressource chargée dans le contexte de la page doit être déclarée dans `web_accessible_resources`, faute de quoi l'image est bloquée.
 - **Icône de la barre d'outils.** Chrome n'a pas d'équivalent stable de `theme_icons`. Le content script `affichage/icone-barre.js` range le mode du navigateur dans `barreSombre` et `service/service-icone.js` pose l'icône claire ou foncée avec `action.setIcon`, ou la grise à l'arrêt. Ce fichier remplace à la construction celui de `sources-commun/service/`, qui ne gère que l'arrêt pour Firefox et Thunderbird.
 
