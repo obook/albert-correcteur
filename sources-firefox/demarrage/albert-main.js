@@ -41,10 +41,14 @@ const FIELD_SELECTOR = "textarea, input[type='text'], input:not([type]), [conten
  * @param {HTMLElement} el - Élément DOM à attacher.
  */
 Albert.attachField = function (el) {
+  if (!Albert.actif) return;
   if (!Albert.isTextField(el)) return;
   const state = Albert.getOrCreateState(el);
   if (state.attached) return;
   state.attached = true;
+  /* Retire d'un coup les écouteurs du champ dans detachField. */
+  state.ecouteurs = new AbortController();
+  const { signal } = state.ecouteurs;
 
   Albert.log("attachField:", el.tagName.toLowerCase(),
     { type: el.type || "", contenteditable: el.isContentEditable,
@@ -53,18 +57,19 @@ Albert.attachField = function (el) {
   Albert.trackedFields.add(el);
 
   /* Désactiver le correcteur natif du navigateur pour éviter les doubles soulignements */
+  state.spellcheckOrigine = el.getAttribute("spellcheck");
   el.setAttribute("spellcheck", "false");
 
   /* Gestion IME : ne pas déclencher de vérification pendant la composition */
   el.addEventListener("compositionstart", () => {
     const st = Albert.getOrCreateState(el);
     st.isComposing = true;
-  });
+  }, { signal });
   el.addEventListener("compositionend", () => {
     const st = Albert.getOrCreateState(el);
     st.isComposing = false;
     Albert.scheduleCheck(el);
-  });
+  }, { signal });
 
   /* Vérification immédiate au paste (sans attendre le debounce complet) */
   el.addEventListener("paste", () => {
@@ -80,7 +85,7 @@ Albert.attachField = function (el) {
       st.maxTimer = null;
       Albert.triggerCheck(el);
     }, 50);
-  });
+  }, { signal });
 
   el.addEventListener("input", () => {
     const st = Albert.getOrCreateState(el);
@@ -132,7 +137,7 @@ Albert.attachField = function (el) {
     }
 
     Albert.scheduleCheck(el);
-  });
+  }, { signal });
   el.addEventListener("focus", () => {
     const st = Albert.getOrCreateState(el);
     if (!st.focused) {
@@ -142,7 +147,7 @@ Albert.attachField = function (el) {
       Albert.scheduleCheck(el);
     }
     if (st.badge) Albert.positionBadge(el, st.badge);
-  });
+  }, { signal });
 
   /* La géométrie de l'overlay n'est calculée qu'au rendu. Un textarea qui
      s'agrandit à la frappe (GitHub, LinkedIn) désaligne donc les
@@ -190,6 +195,18 @@ Albert.scanFields = function () {
   Albert.log("scanFields:", candidates.length, "candidats trouvés",
     window.top !== window ? "(iframe " + location.href + ")" : "");
   candidates.forEach(Albert.attachField);
+};
+
+/** Met Auguste en marche ou à l'arrêt dans la page, sans rechargement. */
+Albert.basculer = function (actif) {
+  Albert.actif = actif;
+  if (actif) {
+    Albert.scanFields();
+    return;
+  }
+  Albert.closePopup();
+  Albert.trackedFields.forEach(Albert.detachField);
+  Albert.trackedFields.clear();
 };
 
 /*
@@ -253,7 +270,16 @@ document.addEventListener("focusin", (e) => {
 // ===============================================================
 /* Après la lecture de la langue : un champ qui a déjà le focus reçoit
    son badge dès ce balayage, avec son infobulle. */
-AlbertI18n.pret.then(() => Albert.scanFields());
+function lireMarche() {
+  Promise.all([AlbertI18n.pret, browser.storage.local.get("actif")])
+    .then(([, { actif = true }]) => Albert.basculer(actif));
+}
+lireMarche();
+/* Une page gardée en mémoire (bouton Précédent) manque les changements. */
+window.addEventListener("pageshow", (e) => { if (e.persisted) lireMarche(); });
+browser.storage.onChanged.addListener((changements) => {
+  if (changements.actif) Albert.basculer(changements.actif.newValue !== false);
+});
 observer.observe(document.body, { childList: true, subtree: true });
 
 /* Première vérification rapide (1s après le chargement), puis cycle régulier.

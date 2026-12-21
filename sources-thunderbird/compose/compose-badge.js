@@ -97,6 +97,7 @@ Albert.removeBadge = function () {
  * reconstruisait. L'observation porte sur tout le document. */
 Albert.watchBadge = function () {
   const observateur = new MutationObserver(() => {
+    if (!Albert.actif) return;
     if (Albert.badge && document.contains(Albert.badge)) return;
     /* Une seconde injection installe un second observateur, resté lié à
        l'état précédent. Sans cette adoption du badge déjà présent, il en

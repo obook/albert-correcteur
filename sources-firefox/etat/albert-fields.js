@@ -137,7 +137,8 @@ Albert.diagnose = function (el) {
   out.hasBadge = state && state.badge ? document.contains(state.badge) : false;
   out.frameInIframe = window.top !== window;
   out.url = location.href;
-  if (out.isLoginField) out.verdict = "exclu : champ d'authentification";
+  if (!Albert.actif) out.verdict = "Auguste est désactivé (bouton marche/arrêt de la popup)";
+  else if (out.isLoginField) out.verdict = "exclu : champ d'authentification";
   else if (out.tag === "input" && (out.type || "text").toLowerCase() !== "text") {
     out.verdict = "exclu : <input type=\"" + (out.type || "") + "\"> non géré (seul type=\"text\" est accepté)";
   }

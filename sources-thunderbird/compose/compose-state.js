@@ -18,6 +18,7 @@
 
 const Albert = {
   /* Drapeaux */
+  actif: false, /* bouton marche/arrêt, lu par compose-main.js */
   applyingCorrection: false,
 
   /* État du champ de composition (un seul champ par fenêtre) */

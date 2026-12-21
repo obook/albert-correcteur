@@ -90,6 +90,7 @@ window.Albert = Object.assign(window.Albert || {}, {
   //  ÉTAT GLOBAL
   // ===============================================================
 
+  actif: false,              /* bouton marche/arrêt, lu par albert-main.js */
   fieldStates: new WeakMap(),
   trackedFields: new Set(),
   activePopup: null,

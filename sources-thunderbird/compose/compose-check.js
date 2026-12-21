@@ -17,7 +17,7 @@ Albert.pendingAbort = null;
 
 Albert.requestCheck = function (text) {
   const state = Albert.composeState;
-  if (!state) return;
+  if (!state || !Albert.actif) return;
 
   if (state.checkedText === text) {
     Albert.log("requestCheck ignoré : texte identique au dernier vérifié (", text.length, "car.)");

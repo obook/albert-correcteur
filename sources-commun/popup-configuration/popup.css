@@ -150,6 +150,50 @@ button:hover {
   background: var(--pop-button-hover);
 }
 
+/* --- Bouton marche/arrêt, après la règle button qu'il redéfinit --- */
+.etat {
+  margin-left: auto;
+  font-size: calc(12px * var(--albert-police, 1));
+  color: var(--pop-text-muted);
+}
+
+.marche {
+  flex-shrink: 0;
+  width: calc(26px * var(--albert-police, 1));
+  height: calc(26px * var(--albert-police, 1));
+  margin: 0 0 0 auto;
+  padding: 4px;
+  background: transparent;
+  color: var(--pop-text-muted);
+  border: 1px solid var(--pop-input-border);
+  border-radius: 50%;
+}
+
+.etat:not([hidden]) + .marche {
+  margin-left: 0;
+}
+
+.marche:hover {
+  background: var(--pop-back-hover);
+}
+
+.marche[aria-pressed="true"] {
+  background: var(--pop-link-tint);
+  border-color: transparent;
+  color: var(--pop-link);
+}
+
+.marche:focus-visible {
+  outline: 2px solid var(--pop-link);
+  outline-offset: 2px;
+}
+
+.marche svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .status {
   margin-top: 8px;
   font-size: calc(12px * var(--albert-police, 1));

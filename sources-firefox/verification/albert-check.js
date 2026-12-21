@@ -65,6 +65,7 @@ Albert.clearBadgeApiError = function (el) {
    ce paragraphe (+ contexte adjacent) et fusionne avec les corrections existantes.
    Si force = true, ignore le cache lastCheckedText (relance manuelle après panne). */
 Albert.triggerCheck = async function (el, force) {
+  if (!Albert.actif) return;
   const text = Albert.getTextContent(el);
   const state = Albert.getOrCreateState(el);
 
@@ -119,6 +120,7 @@ Albert.triggerCheck = async function (el, force) {
 Albert._triggerCheckInterne = async function (el, state, text) {
   /* Charger les limites si pas encore fait */
   await Albert.loadLimits();
+  if (!Albert.actif) return; /* arrêté pendant l'attente */
 
   /* Vérifier qu'on ne dépasse pas les limites */
   const limitMsg = Albert.checkRateLimit();

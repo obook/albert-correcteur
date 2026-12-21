@@ -10,6 +10,7 @@
  *     facultative : un endpoint local en sert sans authentification.
  *   - Chargement de la liste des modèles disponibles.
  *   - Affichage des limites du compte.
+ *   - Bouton marche/arrêt (clé de stockage actif, absente = en marche).
  *   - Lien vers la page des paramètres (thème, dictionnaire).
  *
  * Dépendances (scripts chargés dans popup.html) :
@@ -36,12 +37,29 @@ const form = document.getElementById("config-form");
 const apiKeyInput = document.getElementById("api-key");
 const apiBaseInput = document.getElementById("api-base");
 
+/* --- Marche/arrêt --- */
+
+const boutonMarche = document.getElementById("marche");
+
+function afficherMarche(actif) {
+  boutonMarche.setAttribute("aria-pressed", String(actif));
+  boutonMarche.title = AlbertI18n.t(actif ? "popup.arreter" : "popup.activer");
+  document.getElementById("etat").hidden = actif;
+}
+
+boutonMarche.addEventListener("click", () => {
+  const actif = boutonMarche.getAttribute("aria-pressed") !== "true";
+  browser.storage.local.set({ actif });
+  afficherMarche(actif);
+});
+
 /* --- Charger la config existante --- */
 
 AlbertI18n.pret.then(async () => {
   AlbertI18n.appliquer(document);
   afficherStats();
-  const result = await browser.storage.local.get(["apiKey", "apiBase", "model"]);
+  const result = await browser.storage.local.get(["apiKey", "apiBase", "model", "actif"]);
+  afficherMarche(result.actif !== false);
   if (result.apiKey) apiKeyInput.value = result.apiKey;
   apiBaseInput.value = result.apiBase || DEFAULT_API_BASE;
 
