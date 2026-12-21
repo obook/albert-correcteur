@@ -48,9 +48,9 @@ jobs:
           ./build.sh firefox
           ./build.sh thunderbird
           ./build.sh chromium
-          mv firefox-release/auguste-firefox-non-signe.xpi "auguste-firefox-non-signe_${VERSION}.xpi"
-          mv thunderbird-release/auguste-thunderbird-non-signe.xpi "auguste-thunderbird-non-signe_${VERSION}.xpi"
-          mv chromium-release/auguste-chromium-non-signe.zip "auguste-chromium-non-signe_${VERSION}.zip"
+          mv release-firefox/auguste-firefox-non-signe.xpi "auguste-firefox-non-signe_${VERSION}.xpi"
+          mv release-thunderbird/auguste-thunderbird-non-signe.xpi "auguste-thunderbird-non-signe_${VERSION}.xpi"
+          mv release-chromium/auguste-chromium-non-signe.zip "auguste-chromium-non-signe_${VERSION}.zip"
 
       # L'examen de Mozilla peut dépasser la durée d'un run : on envoie
       # seulement, signature.yml ajoute le fichier signé à la release.

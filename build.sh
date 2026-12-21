@@ -2,10 +2,10 @@
 # Construit le paquet d'extension pour une cible donnée.
 #
 # Cibles :
-#   firefox      -> firefox-release/auguste-firefox-non-signe.xpi
-#   thunderbird  -> thunderbird-release/auguste-thunderbird-non-signe.xpi
-#   chromium        -> chromium-release/auguste-chromium-non-signe.zip
-#                   + chromium-release/auguste-chromium/ (dossier à charger)
+#   firefox      -> release-firefox/auguste-firefox-non-signe.xpi
+#   thunderbird  -> release-thunderbird/auguste-thunderbird-non-signe.xpi
+#   chromium        -> release-chromium/auguste-chromium-non-signe.zip
+#                   + release-chromium/auguste-chromium/ (dossier à charger)
 #   tout         -> les trois (valeur par défaut si aucun argument)
 #
 # Chaque paquet est assemblé en empilant des dossiers sources : le code partagé
@@ -31,13 +31,13 @@ construire() {
     case "$cible" in
         firefox)
             sources="sources-commun sources-firefox"
-            out_dir="firefox-release"
+            out_dir="release-firefox"
             build_dir=".build-firefox"
             out="$out_dir/auguste-firefox-non-signe.xpi"
             ;;
         thunderbird)
             sources="sources-commun sources-thunderbird"
-            out_dir="thunderbird-release"
+            out_dir="release-thunderbird"
             build_dir=".build-thunderbird"
             out="$out_dir/auguste-thunderbird-non-signe.xpi"
             ;;
@@ -48,7 +48,7 @@ construire() {
             # Le dossier d'assemblage est conservé : il sert au chargement en
             # mode développeur dans chrome://extensions.
             sources="sources-commun sources-firefox sources-chromium"
-            out_dir="chromium-release"
+            out_dir="release-chromium"
             build_dir="$out_dir/auguste-chromium"
             out="$out_dir/auguste-chromium-non-signe.zip"
             ;;

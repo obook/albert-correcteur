@@ -2,10 +2,10 @@
 rem Construit le paquet d'extension pour une cible donnée.
 rem
 rem Cibles :
-rem   firefox      : firefox-release\auguste-firefox-non-signe.xpi
-rem   thunderbird  : thunderbird-release\auguste-thunderbird-non-signe.xpi
-rem   chromium        : chromium-release\auguste-chromium-non-signe.zip
-rem                   + chromium-release\auguste-chromium\ (dossier à charger)
+rem   firefox      : release-firefox\auguste-firefox-non-signe.xpi
+rem   thunderbird  : release-thunderbird\auguste-thunderbird-non-signe.xpi
+rem   chromium        : release-chromium\auguste-chromium-non-signe.zip
+rem                   + release-chromium\auguste-chromium\ (dossier à charger)
 rem   tout         : les trois (valeur par défaut si aucun argument)
 rem
 rem Chaque paquet est assemblé en empilant des dossiers sources : le code partagé
@@ -58,15 +58,15 @@ set "CIBLE=%~1"
 
 if "%CIBLE%"=="firefox" (
     set "SOURCES=sources-commun sources-firefox"
-    set "OUT_DIR=firefox-release"
+    set "OUT_DIR=release-firefox"
     set "BUILD_DIR=.build-firefox"
-    set "OUT=firefox-release\auguste-firefox-non-signe.xpi"
+    set "OUT=release-firefox\auguste-firefox-non-signe.xpi"
 )
 if "%CIBLE%"=="thunderbird" (
     set "SOURCES=sources-commun sources-thunderbird"
-    set "OUT_DIR=thunderbird-release"
+    set "OUT_DIR=release-thunderbird"
     set "BUILD_DIR=.build-thunderbird"
-    set "OUT=thunderbird-release\auguste-thunderbird-non-signe.xpi"
+    set "OUT=release-thunderbird\auguste-thunderbird-non-signe.xpi"
 )
 rem Pour Chromium : sources-firefox apporte la logique content/UI, agnostique du
 rem navigateur ; sources-chromium passe en dernier et écrase le manifest Firefox
@@ -74,9 +74,9 @@ rem par les overrides MV3 : service worker, shim browser.* Le dossier
 rem d'assemblage est conservé, il sert au chargement en mode développeur.
 if "%CIBLE%"=="chromium" (
     set "SOURCES=sources-commun sources-firefox sources-chromium"
-    set "OUT_DIR=chromium-release"
-    set "BUILD_DIR=chromium-release\auguste-chromium"
-    set "OUT=chromium-release\auguste-chromium-non-signe.zip"
+    set "OUT_DIR=release-chromium"
+    set "BUILD_DIR=release-chromium\auguste-chromium"
+    set "OUT=release-chromium\auguste-chromium-non-signe.zip"
 )
 
 rem Vérifier que les dossiers source existent

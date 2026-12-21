@@ -1,6 +1,6 @@
 .playwright-mcp/
-firefox-release/
-thunderbird-release/
-chromium-release/
+release-firefox/
+release-thunderbird/
+release-chromium/
 .env
 *credentials*

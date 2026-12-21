@@ -90,7 +90,7 @@ Le `.xpi` est signé automatiquement par Mozilla (canal unlisted) lors du pipeli
 
 Le navigateur installe ensuite les mises à jour.
 
-Pour charger une version non publiée, construire le dossier avec `./build.sh chromium` (ou `build.bat chromium` sous Windows), ouvrir `chrome://extensions`, activer le "Mode développeur", puis "Charger l'extension non empaquetée" et sélectionner `chromium-release/auguste-chromium/`.
+Pour charger une version non publiée, construire le dossier avec `./build.sh chromium` (ou `build.bat chromium` sous Windows), ouvrir `chrome://extensions`, activer le "Mode développeur", puis "Charger l'extension non empaquetée" et sélectionner `release-chromium/auguste-chromium/`.
 
 **Configuration** : cliquer sur l'icône Auguste dans la barre d'outils du navigateur.
 
@@ -149,7 +149,7 @@ Les navigateurs Chromium acceptent les extensions sans signature, en mode dével
 
 1. Construire le paquet avec `./build.sh chromium` (ou `build.bat chromium` sous Windows)
 2. Ouvrir `chrome://extensions` et activer le "Mode développeur"
-3. Cliquer sur "Charger l'extension non empaquetée" et sélectionner le dossier `chromium-release/auguste-chromium/`
+3. Cliquer sur "Charger l'extension non empaquetée" et sélectionner le dossier `release-chromium/auguste-chromium/`
 4. Après chaque modification du code, relancer le build puis cliquer sur le bouton de rechargement de l'extension
 
 Pour inspecter le service worker (les logs du fond), cliquer sur le lien "service worker" depuis la fiche de l'extension dans `chrome://extensions`.
