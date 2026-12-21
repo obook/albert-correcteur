@@ -122,16 +122,14 @@ Albert.attachField = function (el) {
         if (st.badge) {
           st.badge.classList.remove("albert-has-errors");
           st.badge.classList.add("albert-no-errors");
-          const img = st.badge.querySelector("img");
-          if (img) img.src = Albert.ICON_ATTENTE_URL;
+          Albert.poserIcone(st.badge, Albert.ICON_ATTENTE_URL);
         }
       }
     } else {
       if (st.overlay) { st.overlay.remove(); st.overlay = null; }
       if (st.badge) {
         st.badge.classList.remove("albert-has-errors", "albert-no-errors");
-        const img = st.badge.querySelector("img");
-        if (img) img.src = Albert.ICON_ATTENTE_URL;
+        Albert.poserIcone(st.badge, Albert.ICON_ATTENTE_URL);
         st.badge.title = "Auguste";
       }
     }

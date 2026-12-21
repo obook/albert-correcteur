@@ -112,6 +112,20 @@ Albert.ensureBadge = function (el) {
 };
 
 /**
+ * Change l'icône du badge. Seul chemin autorisé pour le faire.
+ *
+ * Réaffecter la même source pendant son chargement fait abandonner le
+ * remplacement par Firefox : la croix rouge restait une coche grise.
+ *
+ * @param {HTMLElement|null} badge - Élément DOM du badge.
+ * @param {string} url             - Adresse de l'icône (Albert.ICON_*_URL).
+ */
+Albert.poserIcone = function (badge, url) {
+  const img = badge && badge.querySelector("img");
+  if (img && img.src !== url) img.src = url;
+};
+
+/**
  * Affiche ou masque le badge selon que le champ contient du texte.
  *
  * @param {HTMLElement} el    - Champ de saisie.

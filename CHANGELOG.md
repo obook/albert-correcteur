@@ -25,6 +25,8 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 ### Corrigé
 - Avant Chrome 148, la popup de configuration ne répondait pas : impossible
   d'enregistrer la clé.
+- Dans Firefox, le badge pouvait rester gris alors que des erreurs étaient
+  soulignées dans le champ.
 
 ## [1.0.1] - 2026-12-20
 
