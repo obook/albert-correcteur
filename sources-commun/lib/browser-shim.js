@@ -10,8 +10,9 @@
  * renvoient déjà nativement des promesses. Aucune dépendance externe n'est donc
  * nécessaire.
  *
- * Ce fichier doit être chargé en premier, aussi bien dans le service worker que
- * dans les content scripts.
+ * Ce fichier doit être chargé en premier dans le service worker, les content
+ * scripts et la popup. Celle-ci est commune aux trois cibles : sous Firefox et
+ * Thunderbird, "browser" existe déjà et l'alias ne change rien.
  */
 
 globalThis.browser = globalThis.browser || chrome;
