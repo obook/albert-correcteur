@@ -100,14 +100,14 @@ Albert.clearCorrections = function (el) {
 };
 
 /**
- * Détache complètement un champ retiré du DOM.
+ * Détache complètement un champ retiré du DOM, ou tout champ à l'arrêt.
  *
  * L'overlay et le badge sont insérés dans le parent positionné du champ,
  * pas dans le champ lui-même : quand une application monopage supprime le
  * champ, ils survivent et s'accumulent en artefacts visuels. Cette
  * fonction libère aussi les timers et l'observateur de redimensionnement.
  *
- * @param {HTMLElement} el - Champ retiré du document.
+ * @param {HTMLElement} el - Champ à détacher.
  */
 Albert.detachField = function (el) {
   const state = Albert.fieldStates.get(el);
@@ -131,6 +131,15 @@ Albert.detachField = function (el) {
     state.abortController.abort();
     state.abortController = null;
   }
+  if (state.attached) {
+    state.ecouteurs.abort();
+    /* Rendre au champ le correcteur natif du navigateur. */
+    if (state.spellcheckOrigine === null) el.removeAttribute("spellcheck");
+    else el.setAttribute("spellcheck", state.spellcheckOrigine);
+  }
   state.attached = false;
   state.focused = false;
+  /* Sinon un champ rattaché avec le même texte ne serait plus vérifié. */
+  state.lastCheckedText = "";
+  state.checkedText = "";
 };

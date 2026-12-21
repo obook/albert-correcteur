@@ -25,6 +25,29 @@
 
 "use strict";
 
+/** Met Auguste en marche ou à l'arrêt dans le message en cours. */
+Albert.basculer = function (actif) {
+  Albert.actif = actif;
+  if (actif) {
+    Albert.createBadge();
+    const texte = Albert.getBodyText();
+    if (texte.trim().length >= Albert.BADGE_MIN_LENGTH) {
+      Albert.requestCheck(texte);
+    }
+    return;
+  }
+  Albert.cancelDebounce();
+  if (Albert.pendingAbort) Albert.pendingAbort.abort();
+  Albert.closeCorrectionPopup();
+  Albert.closeReformulationPopup();
+  Albert.closeTranslationPopup();
+  Albert.clearUnderlines();
+  Albert.removeBadge();
+  Albert.setBadgeState(null);
+  Albert.composeState.corrections = [];
+  Albert.composeState.checkedText = null;
+};
+
 (async () => {
   Albert.composeState = {
     corrections: [],
@@ -34,8 +57,15 @@
   /* Le badge d'abord : loadLimits interroge l'API, et tant que la
      réponse n'arrive pas (API en panne, réseau lent) la fenêtre de
      composition restait sans icône Albert. */
-  Albert.createBadge();
+  const { actif = true } = await browser.storage.local.get("actif");
+  Albert.actif = actif;
+  if (actif) Albert.createBadge();
   Albert.watchBadge();
+  browser.storage.onChanged.addListener((changements) => {
+    if (changements.actif) {
+      Albert.basculer(changements.actif.newValue !== false);
+    }
+  });
 
   await Albert.loadLimits();
 

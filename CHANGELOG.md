@@ -7,6 +7,13 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Ajouté
+- Un bouton marche/arrêt à droite du titre, dans la popup de configuration.
+  À l'arrêt, plus aucun texte n'est vérifié : badges, soulignements et entrées
+  du menu contextuel disparaissent, le correcteur du navigateur est rétabli et
+  l'icône de la barre d'outils devient grise. L'effet est immédiat dans les
+  pages déjà ouvertes, et le choix est conservé au redémarrage.
+
 ## [1.0.1] - 2026-12-20
 
 ### Corrigé

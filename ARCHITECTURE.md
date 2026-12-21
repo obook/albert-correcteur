@@ -33,6 +33,7 @@ albert-correcteur/
       service-limites.js                  <- Cache des limites du compte (/v1/limits)
       service-api.js                      <- Appels API + parseRateLimit429 + auto-fallback de modèle
       service-dispatch.js                 <- Routage des messages reçus (check, translate, getLimits)
+      service-icone.js                    <- Icône grise à l'arrêt (Firefox et Thunderbird)
 
     verification/                         <- Logique partagée Firefox + Thunderbird
       rolling-window.js                   <- Classe Albert.RollingWindow (fenêtre glissante 60 s)
@@ -71,7 +72,7 @@ albert-correcteur/
       toast.css                           <- Notification toast
 
     popup-configuration/                  <- Interface de configuration (partagée)
-      popup.html / .css / .js             <- Formulaire (clé API, modèle, URL)
+      popup.html / .css / .js             <- Bouton marche/arrêt, formulaire (clé API, modèle, URL)
       popup-status.js                     <- Messages de statut
       popup-models.js                     <- Chargement des modèles
       popup-limits.js                     <- Limites du compte
@@ -151,7 +152,7 @@ albert-correcteur/
     manifest.json                         <- Manifeste Chromium (Manifest V3, action, host_permissions, web_accessible_resources)
     service/
       service-worker.js                   <- Point d'entrée du fond : importScripts() rejoue l'ordre des background.scripts MV2
-      service-icone.js                    <- Icône claire ou foncée dans la barre d'outils
+      service-icone.js                    <- Icône claire, foncée ou grise (arrêt) dans la barre d'outils
     affichage/
       icone-barre.js                      <- Relève le mode sombre du navigateur (content script)
     lib/
@@ -197,13 +198,13 @@ Chromium n'accepte que le Manifest V3. La cible Chromium réutilise tel quel le 
 - **Service worker au lieu des background scripts.** Le Manifest V2 charge une liste de scripts de fond dans un scope global partagé ; le Manifest V3 n'autorise qu'un seul point d'entrée. Le fichier `service/service-worker.js` reproduit le comportement V2 avec `importScripts()`, qui rejoue les mêmes fichiers dans le même ordre et conserve le scope global partagé. Aucun refactor du code commun n'est donc nécessaire.
 - **Shim `browser.*`.** Le code utilise partout l'API `browser.*` (standard, à base de promesses), que Chromium n'expose pas sous ce nom. Le fichier `lib/browser-shim.js` se contente de l'aliaser sur `chrome.*`, qui renvoie déjà des promesses sous Manifest V3 pour toutes les API employées, sans bibliothèque tierce. Il est chargé en premier, aussi bien dans le service worker que dans les content scripts.
 - **`web_accessible_resources`.** Les icônes SVG du badge sont injectées dans la page via `runtime.getURL`. Sous Manifest V3, une ressource chargée dans le contexte de la page doit être déclarée dans `web_accessible_resources`, faute de quoi l'image est bloquée.
-- **Icône de la barre d'outils.** Chrome n'a pas d'équivalent stable de `theme_icons`. Le content script `affichage/icone-barre.js` range le mode du navigateur dans `barreSombre` et `service/service-icone.js` pose l'icône claire ou foncée avec `action.setIcon`.
+- **Icône de la barre d'outils.** Chrome n'a pas d'équivalent stable de `theme_icons`. Le content script `affichage/icone-barre.js` range le mode du navigateur dans `barreSombre` et `service/service-icone.js` pose l'icône claire ou foncée avec `action.setIcon`, ou la grise à l'arrêt. Ce fichier remplace à la construction celui de `sources-commun/service/`, qui ne gère que l'arrêt pour Firefox et Thunderbird.
 
 Le service worker est arrêté après quelques secondes d'inactivité, ce qui vide les caches en mémoire (limites, prompts). Ils sont reconstruits à la demande, sans incidence sur le fonctionnement. Le contrôle du rythme local, lié à la page, s'exécute côté content script et n'est donc pas affecté.
 
 ### Scripts de fond (partagés)
 
-Les 5 fichiers de `sources-commun/service/` sont communs aux deux extensions. Chaque extension y ajoute ses propres fichiers `service/` :
+Les fichiers de `sources-commun/service/` sont communs aux deux extensions. Chaque extension y ajoute ses propres fichiers `service/` :
 
 - Firefox : `service-menus.js` (menus contextuels page web)
 - Thunderbird : `service-menus.js` (menus contextuels compose) + `service-compose-scripts.js` (gestion des compose scripts)
@@ -216,8 +217,9 @@ Les 5 fichiers de `sources-commun/service/` sont communs aux deux extensions. Ch
 | 4 | `service-limites.js` | `sources-commun/service/` | Cache et récupération des limites du compte |
 | 5 | `service-api.js` | `sources-commun/service/` | Appels API (correction, reformulation, traduction) |
 | 6 | `service-dispatch.js` | `sources-commun/service/` | Routage des messages (check, translate, getLimits) |
-| 7 | `service-menus.js` | Spécifique | Menus contextuels |
-| 8 | `service-compose-scripts.js` | Thunderbird seul | Gestion des compose scripts |
+| 7 | `service-icone.js` | `sources-commun/service/` | Icône de la barre d'outils, grise à l'arrêt |
+| 8 | `service-menus.js` | Spécifique | Menus contextuels |
+| 9 | `service-compose-scripts.js` | Thunderbird seul | Gestion des compose scripts |
 
 ### Flux de correction (Firefox)
 

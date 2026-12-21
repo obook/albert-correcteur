@@ -24,6 +24,7 @@ Extension indépendante, non éditée par la DINUM.
 ## Fonctionnalités
 
 - Interface en français, anglais, espagnol et allemand : elle suit la langue du navigateur (français pour toute autre langue)
+- Bouton marche/arrêt dans le popup de configuration, avec effet immédiat dans les pages ouvertes
 - Taille du texte des popups et des notifications réglable de 90 à 200 % dans les paramètres
 - Vérification automatique adaptée au quota API (debounce calculé depuis le rpm du compte)
 - Vérification immédiate au collage de texte

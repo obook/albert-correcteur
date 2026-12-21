@@ -65,6 +65,7 @@
       "verification/regles-locales.js",
       "service/service-api.js",
       "service/service-dispatch.js",
+      "service/service-icone.js",
       "service/service-menus.js"
     ]
   },

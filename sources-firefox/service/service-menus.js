@@ -30,12 +30,14 @@ function titresDesMenus() {
   ];
 }
 
-function renommerMenus() {
+/* Titres dans la langue courante, entrées masquées à l'arrêt. */
+async function actualiserMenus() {
+  const { actif = true } = await browser.storage.local.get("actif");
   for (const [id, title] of titresDesMenus()) {
     /* Avant Chrome 123, update ne renvoie pas de promesse. */
     Promise.resolve()
-      .then(() => browser.contextMenus.update(id, { title }))
-      .catch((err) => AlbertLog.warn("Menu non renommé :", err && err.message));
+      .then(() => browser.contextMenus.update(id, { title, visible: actif }))
+      .catch((err) => AlbertLog.warn("Menu non actualisé :", err && err.message));
   }
 }
 
@@ -51,12 +53,12 @@ AlbertI18n.pret.then(() => {
     });
   }
   /* Sous Chromium les menus survivent au service worker : la création
-     échoue alors, et seul le renommage met les titres à jour. */
-  renommerMenus();
+     échoue alors, et seule l'actualisation met les titres à jour. */
+  actualiserMenus();
 });
 
 browser.storage.onChanged.addListener((changements) => {
-  if (changements.langueInterface) renommerMenus();
+  if (changements.langueInterface || changements.actif) actualiserMenus();
 });
 
 /* Préfixe d'id qui identifie un clic sur un sous-item de reformulation. */
