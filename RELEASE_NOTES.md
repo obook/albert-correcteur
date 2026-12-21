@@ -9,4 +9,4 @@ Correctif pour x.com : Auguste ne faisait plus rien dans le champ de rédaction 
 
 - Firefox : extension signée par Mozilla (.xpi)
 - Thunderbird : extension non signée (-non-signe.xpi)
-- Chromium : [Chrome Web Store](https://chromewebstore.google.com/detail/albert-correcteur/fgmcgbjfopmllhhbfimobcnkgobdpbfa), ou archive (.zip) à charger en mode développeur
+- Chromium : [Chrome Web Store](https://chromewebstore.google.com/detail/albert-correcteur/fgmcgbjfopmllhhbfimobcnkgobdpbfa), ou archive non signée (-non-signe.zip) à charger en mode développeur

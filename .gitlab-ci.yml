@@ -101,14 +101,14 @@ build-chromium:
     - apk add --no-cache bash zip
   script:
     - VERSION="${CI_COMMIT_TAG#v}"
-    - CHROMIUM_ZIP_NAME="auguste-chromium_${VERSION}.zip"
+    - CHROMIUM_ZIP_NAME="auguste-chromium-non-signe_${VERSION}.zip"
     - ./build.sh chromium
-    - mv chromium-release/auguste-chromium.zip "${CHROMIUM_ZIP_NAME}"
+    - mv chromium-release/auguste-chromium-non-signe.zip "${CHROMIUM_ZIP_NAME}"
     - echo "CHROMIUM_ZIP_NAME=${CHROMIUM_ZIP_NAME}" > build-chromium.env
     - echo "Extension Chromium packagée -> ${CHROMIUM_ZIP_NAME}"
   artifacts:
     paths:
-      - "auguste-chromium_*.zip"
+      - "auguste-chromium-non-signe_*.zip"
     reports:
       dotenv: build-chromium.env
     expire_in: never
@@ -229,8 +229,8 @@ release:
         - name: "auguste-thunderbird-non-signe_${VERSION}.xpi"
           url: "${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/auguste-thunderbird-non-signe_${VERSION}.xpi?job=build-thunderbird"
           link_type: package
-        - name: "auguste-chromium_${VERSION}.zip"
-          url: "${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/auguste-chromium_${VERSION}.zip?job=build-chromium"
+        - name: "auguste-chromium-non-signe_${VERSION}.zip"
+          url: "${CI_PROJECT_URL}/-/jobs/artifacts/${CI_COMMIT_TAG}/raw/auguste-chromium-non-signe_${VERSION}.zip?job=build-chromium"
           link_type: package
   rules:
     - if: '$CI_COMMIT_TAG =~ /^v/'

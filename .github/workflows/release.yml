@@ -50,7 +50,7 @@ jobs:
           ./build.sh chromium
           mv firefox-release/auguste-firefox-non-signe.xpi "auguste-firefox-non-signe_${VERSION}.xpi"
           mv thunderbird-release/auguste-thunderbird-non-signe.xpi "auguste-thunderbird-non-signe_${VERSION}.xpi"
-          mv chromium-release/auguste-chromium.zip "auguste-chromium_${VERSION}.zip"
+          mv chromium-release/auguste-chromium-non-signe.zip "auguste-chromium-non-signe_${VERSION}.zip"
 
       # L'examen de Mozilla peut dépasser la durée d'un run : on envoie
       # seulement, signature.yml ajoute le fichier signé à la release.
@@ -67,7 +67,7 @@ jobs:
         run: |
           VERSION="${TAG#v}"
           sha256sum "auguste-thunderbird-non-signe_${VERSION}.xpi" \
-            "auguste-chromium_${VERSION}.zip" > SHA256SUMS
+            "auguste-chromium-non-signe_${VERSION}.zip" > SHA256SUMS
           sed 's/^- Firefox :.*/- Firefox : en attente de la signature Mozilla/' \
             RELEASE_NOTES.md > notes.md
           gh release delete "${TAG}" --yes || true
@@ -76,7 +76,7 @@ jobs:
             --notes-file notes.md \
             --latest=false \
             "auguste-thunderbird-non-signe_${VERSION}.xpi" \
-            "auguste-chromium_${VERSION}.zip" \
+            "auguste-chromium-non-signe_${VERSION}.zip" \
             SHA256SUMS
 
       # Entrée Thunderbird seule : celle de Firefox attend le fichier signé.
