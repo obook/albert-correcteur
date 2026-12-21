@@ -7,6 +7,8 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+## [1.1.0] - 2026-12-21
+
 ### Ajouté
 - Un bouton marche/arrêt à droite du titre, dans la popup de configuration.
   À l'arrêt, plus aucun texte n'est vérifié : badges, soulignements et entrées
