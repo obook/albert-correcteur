@@ -21,6 +21,10 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 - Après la première configuration, la popup dit quoi faire ensuite.
 - Le nombre de modèles disponibles ne s'affiche plus à chaque ouverture,
   seulement après un clic sur le bouton de rechargement.
+- La reformulation ne transforme plus "il a été décidé" en "nous avons
+  décidé" quand le texte ne dit pas qui décide.
+- Les explications des fautes de participe passé et de "et / est" sont plus
+  claires, sans flèches.
 
 ### Corrigé
 - Avant Chrome 148, la popup de configuration ne répondait pas : impossible
@@ -30,6 +34,11 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
   s'affiche en couleurs pleines au survol.
 - Dans Firefox, le badge pouvait rester gris alors que des erreurs étaient
   soulignées dans le champ.
+- Sur WhatsApp Web, la croix rouge restait affichée après l'envoi d'un
+  message, sur le champ vide.
+- Un mot en capitales sans son accent ("DROLE", "ECOLE") n'était pas signalé
+  au milieu d'une phrase en minuscules. Le modèle large proposait la
+  correction en minuscules.
 
 ## [1.0.1] - 2026-12-20
 

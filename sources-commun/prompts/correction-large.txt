@@ -15,6 +15,7 @@ Analyser le texte fourni et retourner les erreurs au format JSON strict. Pour ch
 <principe>Ne signaler que les vraies erreurs ; en cas de doute, ne pas signaler (un faux positif est pire qu'un faux négatif).</principe>
 <principe>Ne jamais corriger les expressions figées ("en rond", "tant pis", "mine de rien", "avoir beau", "à savoir").</principe>
 <principe>Ne jamais proposer le mot erroné lui-même comme suggestion.</principe>
+<principe>Les majuscules gardent leurs accents et la suggestion garde la casse du texte : "DROLE" -> "DRÔLE", "ECOLE" -> "ÉCOLE". Ne pas signaler les sigles (PDF, ONU, CDI).</principe>
 <principe>Les offsets doivent correspondre exactement au texte original.</principe>
 <principe>Chaque suggestion remplace exactement le texte entre offset et offset+length, sans inclure de mot adjacent ni d'apostrophe.</principe>
 </principes>

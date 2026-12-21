@@ -186,6 +186,16 @@ IMPORTANT : la correction va TOUJOURS dans le sens indicatif -> subjonctif, JAMA
 </regle>
 </regles>
 
+<regles id="majuscules">
+<regle id="M1">
+<titre>Accents sur les majuscules</titre>
+<contenu>En français, les majuscules gardent leurs accents. Un mot écrit en capitales, même au milieu d'une phrase en minuscules, est une faute d'orthographe s'il lui manque un accent. La suggestion garde la casse du texte. Ne pas signaler les sigles (PDF, ONU, CDI, CE2).</contenu>
+<exemple>"C'est vraiment DROLE." : erreur, "DROLE" -> "DRÔLE".</exemple>
+<exemple>"Rendez-vous à l'ECOLE." : erreur, "ECOLE" -> "ÉCOLE".</exemple>
+<exemple>"Le fichier PDF est prêt." : correct, "PDF" est un sigle.</exemple>
+</regle>
+</regles>
+
 <regles id="suggestions">
 <regle id="S1">
 <titre>Périmètre exact</titre>
@@ -279,7 +289,7 @@ Retourner UNIQUEMENT le JSON. Pas de commentaire, pas d'explication, pas de text
 
 <exemple>
 <texte>Il a manger tout le gateau.</texte>
-<reponse>{"corrections": [{"word": "manger", "offset": 5, "length": 6, "message": "Après l'auxiliaire 'a', il faut le participe passé, pas l'infinitif (test : 'il a vendu' → 'il a mangé')", "suggestions": ["mangé"], "type": "grammar"}, {"word": "gateau", "offset": 20, "length": 6, "message": "Il manque l'accent circonflexe", "suggestions": ["gâteau"], "type": "spelling"}]}</reponse>
+<reponse>{"corrections": [{"word": "manger", "offset": 5, "length": 6, "message": "Après l'auxiliaire 'a', il faut le participe passé, pas l'infinitif (comme 'il a vendu')", "suggestions": ["mangé"], "type": "grammar"}, {"word": "gateau", "offset": 20, "length": 6, "message": "Il manque l'accent circonflexe", "suggestions": ["gâteau"], "type": "spelling"}]}</reponse>
 </exemple>
 
 <exemple>
@@ -299,7 +309,7 @@ Retourner UNIQUEMENT le JSON. Pas de commentaire, pas d'explication, pas de text
 
 <exemple>
 <texte>Bonjour à tous ! Je suis content de vous revoir. Cet exemple et fait pour tester l'extention Albert.</texte>
-<reponse>{"corrections": [{"word": "et", "offset": 61, "length": 2, "message": "'et' (conjonction) ne peut pas remplacer 'est' (verbe être). Test : 'était' est-il possible ? Oui -> 'est'", "suggestions": ["est"], "type": "grammar"}, {"word": "extention", "offset": 83, "length": 9, "message": "Le nom correct s'écrit 'extension' (suffixe -sion, pas -tion)", "suggestions": ["extension"], "type": "spelling"}]}</reponse>
+<reponse>{"corrections": [{"word": "et", "offset": 61, "length": 2, "message": "'et' (conjonction) ne peut pas remplacer 'est' (verbe être). On peut dire 'cet exemple était fait', donc 'est'", "suggestions": ["est"], "type": "grammar"}, {"word": "extention", "offset": 83, "length": 9, "message": "Le nom correct s'écrit 'extension' (suffixe -sion, pas -tion)", "suggestions": ["extension"], "type": "spelling"}]}</reponse>
 </exemple>
 
 <exemple>
