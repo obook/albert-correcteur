@@ -15,7 +15,7 @@ IMPORTANT :
 
 - Phrases trop longues ou alambiquées : scinder, simplifier
 - Répétitions de mots (hors mots-outils comme "le", "de", "et")
-- Tournures passives inutiles (sauf si le passif est justifié)
+- Tournures passives inutiles, seulement si le texte dit qui agit. Sinon garde le passif : "il a été décidé" ne devient pas "nous avons décidé"
 - Registre inadapté (trop familier ou trop pompeux pour le contexte)
 
 Si le texte est déjà clair et fluide, ne propose aucune reformulation.

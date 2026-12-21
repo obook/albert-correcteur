@@ -21,6 +21,10 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 - Après la première configuration, la popup dit quoi faire ensuite.
 - Le nombre de modèles disponibles ne s'affiche plus à chaque ouverture,
   seulement après un clic sur le bouton de rechargement.
+- La reformulation ne transforme plus "il a été décidé" en "nous avons
+  décidé" quand le texte ne dit pas qui décide.
+- Les explications des fautes de participe passé et de "et / est" sont plus
+  claires, sans flèches.
 
 ### Corrigé
 - Avant Chrome 148, la popup de configuration ne répondait pas : impossible
