@@ -45,3 +45,9 @@ puces sans case sont des constats, il n'y a rien à y exécuter.
   - Phrases courtes, mots courants, sigles expliqués. Il s'ajoute aux six tons de `sources-commun/util/personas.js`.
   - [ ] Écrire la consigne et la comparer aux tons "Concis et factuel" et "Bienveillant pour parent" sur des textes réels.
   - [ ] Traduire le libellé dans les quatre langues.
+
+- [ ] **R10.** Passer la signature Firefox à `web-ext` 8.
+  - La CI utilise `web-ext@7.11.0` (`.github/workflows/release.yml` et `.gitlab-ci.yml`). Sous Node 22, il affiche l'avertissement `DEP0044` sur `util.isArray`, sans effet sur la signature.
+  - La commande `sign` a changé en version 8. Les options à passer pour le canal `unlisted` sont à confirmer.
+  - [ ] Lire les notes de version de `web-ext` 8 pour la commande `sign`.
+  - [ ] Essayer sur une version de test avant une vraie publication : une erreur bloquerait le `.xpi` Firefox.
