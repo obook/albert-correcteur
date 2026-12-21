@@ -4,10 +4,9 @@
 }
 
 /* Panne API persistante : encart ambre fixe, sans animation. Le badge
-   reste pleinement opaque et cliquable pour permettre la relance ; le
-   détail de la panne est dans le title et le toast. */
+   reste cliquable pour permettre la relance ; le détail de la panne est
+   dans le title et le toast. */
 .albert-badge.albert-api-error {
-  opacity: 1 !important;
   outline: 2px solid #d97706;
   outline-offset: 1px;
   background: rgba(217, 119, 6, 0.15);

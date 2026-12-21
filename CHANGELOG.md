@@ -25,6 +25,9 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 ### Corrigé
 - Avant Chrome 148, la popup de configuration ne répondait pas : impossible
   d'enregistrer la clé.
+- Dans les champs, le badge était presque transparent : la coche verte et la
+  croix rouge se confondaient. Il est maintenant deux fois plus opaque, et
+  s'affiche en couleurs pleines au survol.
 - Dans Firefox, le badge pouvait rester gris alors que des erreurs étaient
   soulignées dans le champ.
 
