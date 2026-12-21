@@ -123,6 +123,10 @@ Albert.detachField = function (el) {
     state.resizeObserver.disconnect();
     state.resizeObserver = null;
   }
+  if (state.observateurVidage) {
+    state.observateurVidage.disconnect();
+    state.observateurVidage = null;
+  }
   clearTimeout(state.timer);
   state.timer = null;
   clearTimeout(state.maxTimer);

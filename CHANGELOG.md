@@ -34,6 +34,8 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
   s'affiche en couleurs pleines au survol.
 - Dans Firefox, le badge pouvait rester gris alors que des erreurs étaient
   soulignées dans le champ.
+- Sur WhatsApp Web, la croix rouge restait affichée après l'envoi d'un
+  message, sur le champ vide.
 
 ## [1.0.1] - 2026-12-20
 

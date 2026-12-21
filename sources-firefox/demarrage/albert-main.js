@@ -160,6 +160,27 @@ Albert.attachField = function (el) {
     state.resizeObserver.observe(el);
   }
 
+  /* WhatsApp Web vide son champ après l'envoi sans émettre d'input : la
+     croix rouge et les soulignements restaient sur un champ vide. */
+  if (el.isContentEditable) {
+    state.observateurVidage = new MutationObserver(() => {
+      const st = Albert.getOrCreateState(el);
+      if (el.textContent.replace(/[\s\u200b\ufeff]/g, "")) return;
+      if (!st.overlay && (!st.badge || st.badge.style.display === "none")) return;
+      Albert.clearCorrections(el);
+      st.lastCheckedText = "";
+      st.checkedText = "";
+      if (st.badge) {
+        st.badge.classList.remove("albert-no-errors");
+        Albert.poserIcone(st.badge, Albert.ICON_ATTENTE_URL);
+        st.badge.title = "Auguste";
+        Albert.updateBadgeVisibility(el, st.badge);
+      }
+    });
+    state.observateurVidage.observe(el,
+      { childList: true, characterData: true, subtree: true });
+  }
+
   /* Cas EcoleDirecte (CKEditor 5) et autres SPA : le contenteditable
      est greffé dynamiquement après le clic de l'utilisateur, ou bien
      son rect ne franchit le seuil isTextField qu'au moment du focus.
