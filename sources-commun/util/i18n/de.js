@@ -36,6 +36,8 @@ Object.assign(globalThis.AlbertI18n.textes.de, {
   "popup.don": "Auguste ist freie und kostenlose Software. Wenn Ihnen die Erweiterung nützt, können Sie den QR-Code mit dem Telefon scannen und über PayPal spenden.",
   "popup.aucunModele": "Kein Modell ausgewählt.",
   "popup.enregistre": "Konfiguration gespeichert.",
+  "popup.pret": "Alles bereit. Schreiben Sie einen Text oder eine Nachricht: Auguste prüft automatisch.",
+  "popup.pretRecharger": "Alles bereit. Laden Sie bereits geöffnete Seiten neu und schreiben Sie einen Text: Auguste prüft automatisch.",
   "popup.activer": "Auguste einschalten",
   "popup.arreter": "Auguste ausschalten",
   "popup.desactive": "Aus",

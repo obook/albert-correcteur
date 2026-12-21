@@ -1,6 +1,6 @@
 /*
  * test-onglets.js
- * Tests : onglets Réglages et Connexion de la popup, dans Firefox.
+ * Tests : onglets et messages de la popup, dans Firefox.
  *
  * Auteur : O. Booklage
  * Date : décembre 2026
@@ -20,8 +20,14 @@ const POPUP = path.join(__dirname, "..", "sources-commun",
 /* L'URL ne répond pas : le chargement des modèles échoue aussitôt. */
 const CONFIG = { apiBase: "http://127.0.0.1:9", apiKey: "sk-test" };
 
-const page = (stockage) => fs.readFileSync(POPUP, "utf8").replace("<head>",
+/* Une API qui sert un seul modèle. */
+const API = `window.fetch = async () => ({ ok: true, status: 200,
+  json: async () => ({ data: [{ id: "openweight-medium",
+    type: "text-generation", aliases: [] }] }) });`;
+
+const page = (stockage, api = "") => fs.readFileSync(POPUP, "utf8").replace("<head>",
   `<head><base href="${pathToFileURL(POPUP).href}"><script>
+${api}
 const stockage = ${JSON.stringify(stockage)};
 window.browser = {
   i18n: { getUILanguage: () => "fr" },
@@ -44,6 +50,8 @@ lancerSuite("=== Onglets de la popup ===", {
   configuree: page({ ...CONFIG,
     stats: { fautes: 2, depuis: 1765000000000 } }),
   retour: page({ ...CONFIG, onglet: "onglet-connexion" }),
+  premiere: page({}, API),
+  enService: page({ ...CONFIG, onglet: "onglet-connexion" }, API),
 }, async ({ ouvrir, lire, centre, souris }, pages) => {
   /* L'onglet choisi et les panneaux réellement affichés. */
   const etat = () => lire(`[
@@ -87,4 +95,25 @@ lancerSuite("=== Onglets de la popup ===", {
   verifier("remise à zéro : le bloc des compteurs disparaît",
     await lire(`[document.getElementById("stats").hidden,
       "stats" in stockage]`), [true, false]);
+
+  const message = () => lire(`document.getElementById("status").textContent`);
+
+  await ouvrir(pages.premiere);
+  await pause();
+  await souris(await centre("#save-btn"));
+  await pause();
+  verifier("première configuration : dit quoi faire ensuite",
+    (await message()).startsWith("C'est prêt."), true);
+  await souris(await centre("#save-btn"));
+  await pause();
+  verifier("ensuite : simple confirmation", await message(),
+    "Configuration enregistrée.");
+
+  await ouvrir(pages.enService);
+  await pause();
+  verifier("ouverture normale : aucun message", await message(), "");
+  await souris(await centre("#refresh-models"));
+  await pause();
+  verifier("rechargement : nombre de modèles", await message(),
+    "1 modèle disponible");
 });

@@ -4,7 +4,8 @@
  * Fournit la fonction showStatus() utilisée par popup.js,
  * popup-models.js et popup-limits.js pour afficher des messages
  * de confirmation ("ok") ou d'erreur ("err") à l'utilisateur.
- * Les messages "ok" disparaissent automatiquement après 3 secondes.
+ * Les messages "ok" disparaissent automatiquement, après 3 secondes par
+ * défaut.
  *
  * Auteur : O. Booklage
  * Date : avril 2026
@@ -25,13 +26,14 @@ let effacement = null;
  *
  * @param {string} text - Message à afficher.
  * @param {string} type - Type de message : "ok" (succès) ou "err" (erreur).
+ * @param {number} [dureeMs] - Durée d'affichage d'un message "ok".
  */
-function showStatus(text, type) {
+function showStatus(text, type, dureeMs = 3000) {
   statusDiv.textContent = text;
   statusDiv.className = `status ${type}`;
   clearTimeout(effacement);
   effacement = null;
   if (type === "ok") {
-    effacement = setTimeout(() => { statusDiv.textContent = ""; }, 3000);
+    effacement = setTimeout(() => { statusDiv.textContent = ""; }, dureeMs);
   }
 }

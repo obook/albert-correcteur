@@ -136,8 +136,17 @@ form.addEventListener("submit", async (e) => {
     return;
   }
 
+  const avant = await browser.storage.local.get(["apiKey", "apiBase"]);
   await browser.storage.local.set({ apiKey, model, apiBase });
-  showStatus(AlbertI18n.t("popup.enregistre"), "ok");
+  if (avant.apiKey || avant.apiBase) {
+    showStatus(AlbertI18n.t("popup.enregistre"), "ok");
+  } else {
+    /* Première configuration : dire quoi faire ensuite. Chromium (Manifest
+       V3) n'injecte rien dans les pages ouvertes avant l'installation. */
+    const chromium = browser.runtime.getManifest().manifest_version === 3;
+    showStatus(AlbertI18n.t(chromium ? "popup.pretRecharger" : "popup.pret"),
+      "ok", 20000);
+  }
   fetchAndShowLimits();
 });
 

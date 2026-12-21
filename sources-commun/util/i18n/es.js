@@ -36,6 +36,8 @@ Object.assign(globalThis.AlbertI18n.textes.es, {
   "popup.don": "Auguste es software libre y gratuito. Si la extensión le resulta útil, puede escanear el código QR con su teléfono para donar con PayPal.",
   "popup.aucunModele": "Ningún modelo seleccionado.",
   "popup.enregistre": "Configuración guardada.",
+  "popup.pret": "Todo listo. Escriba un texto o un mensaje: Auguste lo revisa solo.",
+  "popup.pretRecharger": "Todo listo. Recargue las páginas ya abiertas y escriba un texto: Auguste lo revisa solo.",
   "popup.activer": "Activar Auguste",
   "popup.arreter": "Desactivar Auguste",
   "popup.desactive": "Desactivado",

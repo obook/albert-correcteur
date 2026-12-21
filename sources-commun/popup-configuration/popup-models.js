@@ -266,7 +266,6 @@ async function fetchModels() {
       modelSelect.appendChild(opt);
     }
 
-    showStatus(AlbertI18n.tn("modele.disponibles", models.length), "ok");
     return true;
   } catch (err) {
     showStatus(AlbertI18n.t("modele.erreurReseauDetail", { detail: err.message }), "err");
@@ -278,7 +277,10 @@ async function fetchModels() {
 }
 
 refreshBtn.addEventListener("click", async () => {
-  await fetchModels();
+  if (await fetchModels()) {
+    showStatus(
+      AlbertI18n.tn("modele.disponibles", modelSelect.options.length), "ok");
+  }
   /* Rafraîchir aussi les limites : une sélection programmatique du
      <select> ne déclenche pas l'event 'change'. */
   fetchAndShowLimits();
