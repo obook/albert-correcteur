@@ -22,6 +22,7 @@
  *                          recalibrateOffsets, filterIgnoredCorrections)
  *   - albert-limites.js  (loadLimits, checkRateLimit, recordRequest)
  *   - albert-render.js   (renderCorrections, clearCorrections)
+ *   - albert-badge.js    (poserIcone)
  *
  * Auteur : O. Booklage
  * Date : avril 2026
@@ -42,8 +43,7 @@ Albert.markBadgeApiError = function (el, message) {
   state.badge.classList.add("albert-api-error");
   state.badge.title = AlbertI18n.t("badge.indisponible", { message });
   state.badge.setAttribute("aria-label", state.badge.title);
-  const img = state.badge.querySelector("img");
-  if (img) img.src = Albert.ICON_ATTENTE_URL;
+  Albert.poserIcone(state.badge, Albert.ICON_ATTENTE_URL);
 };
 
 /* Efface l'état de panne d'un champ (appelé après une vérification
@@ -162,8 +162,7 @@ Albert._triggerCheckInterne = async function (el, state, text) {
        superposent pendant tout l'appel, et le title garde "indisponible". */
     Albert.clearBadgeApiError(el);
     state.badge.classList.add("albert-loading");
-    const img = state.badge.querySelector("img");
-    if (img) img.src = Albert.ICON_ATTENTE_URL;
+    Albert.poserIcone(state.badge, Albert.ICON_ATTENTE_URL);
   }
 
   /* Créer un AbortController pour cette requête */
@@ -254,9 +253,9 @@ Albert._triggerCheckInterne = async function (el, state, text) {
       state.badge.classList.remove("albert-loading");
     }
     if (state.badge && !state.badge.classList.contains("albert-api-error")) {
-      const img = state.badge.querySelector("img");
       const hasErrors = state.corrections && state.corrections.length > 0;
-      if (img) img.src = hasErrors ? Albert.ICON_ERROR_URL : Albert.ICON_OK_URL;
+      Albert.poserIcone(state.badge,
+        hasErrors ? Albert.ICON_ERROR_URL : Albert.ICON_OK_URL);
     }
   }
 };

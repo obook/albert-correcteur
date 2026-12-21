@@ -11,7 +11,7 @@
  * Dépendances :
  *   - albert-render-overlay.js  (renderOverlay)
  *   - albert-render-arialive.js (_announceErrors)
- *   - albert-badge.js           (mise à jour des classes du badge)
+ *   - albert-badge.js           (ensureBadge, poserIcone)
  *   - albert-state.js           (ICON_OK_URL, ICON_ERROR_URL)
  *
  * Auteur : O. Booklage
@@ -57,10 +57,8 @@ Albert.renderCorrections = function (el) {
     const langSuffix = langLabel ? ` [${langLabel}]` : "";
     state.badge.classList.toggle("albert-has-errors", hasErrors);
     state.badge.classList.toggle("albert-no-errors", !hasErrors);
-    const img = state.badge.querySelector("img");
-    if (img) {
-      img.src = hasErrors ? Albert.ICON_ERROR_URL : Albert.ICON_OK_URL;
-    }
+    Albert.poserIcone(state.badge,
+      hasErrors ? Albert.ICON_ERROR_URL : Albert.ICON_OK_URL);
     const resultat = hasErrors
       ? AlbertI18n.tn("badge.erreurs", state.corrections.length,
         { suffixe: langSuffix })
