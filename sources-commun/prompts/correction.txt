@@ -186,6 +186,16 @@ IMPORTANT : la correction va TOUJOURS dans le sens indicatif -> subjonctif, JAMA
 </regle>
 </regles>
 
+<regles id="majuscules">
+<regle id="M1">
+<titre>Accents sur les majuscules</titre>
+<contenu>En français, les majuscules gardent leurs accents. Un mot écrit en capitales, même au milieu d'une phrase en minuscules, est une faute d'orthographe s'il lui manque un accent. La suggestion garde la casse du texte. Ne pas signaler les sigles (PDF, ONU, CDI, CE2).</contenu>
+<exemple>"C'est vraiment DROLE." : erreur, "DROLE" -> "DRÔLE".</exemple>
+<exemple>"Rendez-vous à l'ECOLE." : erreur, "ECOLE" -> "ÉCOLE".</exemple>
+<exemple>"Le fichier PDF est prêt." : correct, "PDF" est un sigle.</exemple>
+</regle>
+</regles>
+
 <regles id="suggestions">
 <regle id="S1">
 <titre>Périmètre exact</titre>

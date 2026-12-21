@@ -36,6 +36,9 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
   soulignées dans le champ.
 - Sur WhatsApp Web, la croix rouge restait affichée après l'envoi d'un
   message, sur le champ vide.
+- Un mot en capitales sans son accent ("DROLE", "ECOLE") n'était pas signalé
+  au milieu d'une phrase en minuscules. Le modèle large proposait la
+  correction en minuscules.
 
 ## [1.0.1] - 2026-12-20
 
