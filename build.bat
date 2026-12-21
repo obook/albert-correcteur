@@ -4,7 +4,7 @@ rem
 rem Cibles :
 rem   firefox      : firefox-release\auguste-firefox-non-signe.xpi
 rem   thunderbird  : thunderbird-release\auguste-thunderbird-non-signe.xpi
-rem   chromium        : chromium-release\auguste-chromium.zip
+rem   chromium        : chromium-release\auguste-chromium-non-signe.zip
 rem                   + chromium-release\auguste-chromium\ (dossier à charger)
 rem   tout         : les trois (valeur par défaut si aucun argument)
 rem
@@ -76,7 +76,7 @@ if "%CIBLE%"=="chromium" (
     set "SOURCES=sources-commun sources-firefox sources-chromium"
     set "OUT_DIR=chromium-release"
     set "BUILD_DIR=chromium-release\auguste-chromium"
-    set "OUT=chromium-release\auguste-chromium.zip"
+    set "OUT=chromium-release\auguste-chromium-non-signe.zip"
 )
 
 rem Vérifier que les dossiers source existent

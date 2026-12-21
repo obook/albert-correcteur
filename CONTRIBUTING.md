@@ -64,7 +64,7 @@ spécifique à la plateforme demandée :
 ```bash
 ./build.sh firefox       # produit firefox-release/auguste-firefox-non-signe.xpi
 ./build.sh thunderbird   # produit thunderbird-release/auguste-thunderbird-non-signe.xpi
-./build.sh chromium         # produit chromium-release/auguste-chromium.zip et le dossier à charger
+./build.sh chromium         # produit chromium-release/auguste-chromium-non-signe.zip et le dossier à charger
 ./build.sh tout          # les trois d'affilée (idem sans argument)
 ```
 
@@ -171,7 +171,7 @@ modifier le champ `version` des fichiers `manifest.json` dans une contribution.
 
 | Fichier | Contenu |
 |---------|---------|
-| `auguste-chromium_X.Y.Z.zip` | Chromium en mode développeur ; l'envoi au Chrome Web Store reste manuel |
+| `auguste-chromium-non-signe_X.Y.Z.zip` | Chromium en mode développeur ; l'envoi au Chrome Web Store reste manuel |
 | `auguste-firefox-signe_X.Y.Z.xpi` | Firefox, signé par Mozilla ; ajouté par `signature.yml` dès qu'il est signé |
 | `auguste-thunderbird-non-signe_X.Y.Z.xpi` | Thunderbird, qui n'exige pas de signature |
 | `SHA256SUMS` | Empreintes des trois paquets |

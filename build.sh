@@ -4,7 +4,7 @@
 # Cibles :
 #   firefox      -> firefox-release/auguste-firefox-non-signe.xpi
 #   thunderbird  -> thunderbird-release/auguste-thunderbird-non-signe.xpi
-#   chromium        -> chromium-release/auguste-chromium.zip
+#   chromium        -> chromium-release/auguste-chromium-non-signe.zip
 #                   + chromium-release/auguste-chromium/ (dossier à charger)
 #   tout         -> les trois (valeur par défaut si aucun argument)
 #
@@ -50,7 +50,7 @@ construire() {
             sources="sources-commun sources-firefox sources-chromium"
             out_dir="chromium-release"
             build_dir="$out_dir/auguste-chromium"
-            out="$out_dir/auguste-chromium.zip"
+            out="$out_dir/auguste-chromium-non-signe.zip"
             ;;
     esac
 
