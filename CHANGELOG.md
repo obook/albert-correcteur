@@ -15,7 +15,7 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
   pages déjà ouvertes, et le choix est conservé au redémarrage.
 
 ### Modifié
-- La popup de configuration a deux onglets, Réglages et Connexion, qui
+- La popup de configuration a deux onglets, Connexion et Réglages, qui
   remplacent la page Paramètres. Elle s'ouvre sur Connexion tant que rien
   n'est configuré, puis sur le dernier onglet utilisé.
 
