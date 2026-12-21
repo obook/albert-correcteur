@@ -52,7 +52,7 @@ build-firefox:
     # Même script de construction qu'en local, puis renommage avec la version :
     # c'est ce nom que référencent les artefacts, la release et updates.json.
     - ./build.sh firefox
-    - mv firefox-release/auguste-firefox-non-signe.xpi "${XPI_NAME}"
+    - mv release-firefox/auguste-firefox-non-signe.xpi "${XPI_NAME}"
     - echo "XPI_NAME=${XPI_NAME}" > build.env
     - echo "VERSION=${VERSION}" >> build.env
     - echo "Extension Firefox packagée -> ${XPI_NAME}"
@@ -76,7 +76,7 @@ build-thunderbird:
     - VERSION="${CI_COMMIT_TAG#v}"
     - TB_XPI_NAME="auguste-thunderbird-non-signe_${VERSION}.xpi"
     - ./build.sh thunderbird
-    - mv thunderbird-release/auguste-thunderbird-non-signe.xpi "${TB_XPI_NAME}"
+    - mv release-thunderbird/auguste-thunderbird-non-signe.xpi "${TB_XPI_NAME}"
     - echo "TB_XPI_NAME=${TB_XPI_NAME}" > build-thunderbird.env
     - echo "Extension Thunderbird packagée -> ${TB_XPI_NAME}"
   artifacts:
@@ -103,7 +103,7 @@ build-chromium:
     - VERSION="${CI_COMMIT_TAG#v}"
     - CHROMIUM_ZIP_NAME="auguste-chromium-non-signe_${VERSION}.zip"
     - ./build.sh chromium
-    - mv chromium-release/auguste-chromium-non-signe.zip "${CHROMIUM_ZIP_NAME}"
+    - mv release-chromium/auguste-chromium-non-signe.zip "${CHROMIUM_ZIP_NAME}"
     - echo "CHROMIUM_ZIP_NAME=${CHROMIUM_ZIP_NAME}" > build-chromium.env
     - echo "Extension Chromium packagée -> ${CHROMIUM_ZIP_NAME}"
   artifacts:

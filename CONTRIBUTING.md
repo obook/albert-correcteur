@@ -62,9 +62,9 @@ Un script unique assemble le code partagé (`sources-commun/`) avec le code
 spécifique à la plateforme demandée :
 
 ```bash
-./build.sh firefox       # produit firefox-release/auguste-firefox-non-signe.xpi
-./build.sh thunderbird   # produit thunderbird-release/auguste-thunderbird-non-signe.xpi
-./build.sh chromium         # produit chromium-release/auguste-chromium-non-signe.zip et le dossier à charger
+./build.sh firefox       # produit release-firefox/auguste-firefox-non-signe.xpi
+./build.sh thunderbird   # produit release-thunderbird/auguste-thunderbird-non-signe.xpi
+./build.sh chromium         # produit release-chromium/auguste-chromium-non-signe.zip et le dossier à charger
 ./build.sh tout          # les trois d'affilée (idem sans argument)
 ```
 
@@ -93,7 +93,7 @@ Pour tester sous Firefox sans signature Mozilla, deux options :
    le `.xpi` via `about:addons`.
 
 Pour tester sous Chromium, ouvrir `chrome://extensions`, activer le "Mode
-développeur", puis charger le dossier `chromium-release/auguste-chromium/`
+développeur", puis charger le dossier `release-chromium/auguste-chromium/`
 avec "Charger l'extension non empaquetée". Après chaque modification, relancer
 le build et recharger l'extension.
 
