@@ -72,12 +72,12 @@ albert-correcteur/
       toast.css                           <- Notification toast
 
     popup-configuration/                  <- Interface de configuration (partagée)
-      popup.html / .css / .js             <- Bouton marche/arrêt, formulaire (clé API, modèle, URL)
+      popup.html / .css / .js             <- Bouton marche/arrêt, onglets, formulaire de connexion (clé API, modèle, URL)
       popup-status.js                     <- Messages de statut
       popup-models.js                     <- Chargement des modèles
       popup-limits.js                     <- Limites du compte
       popup-stats.js                      <- Compteurs d'usage et temps gagné
-      popup-settings.*                    <- Page paramètres (thème, taille du texte, dictionnaire, compteurs)
+      popup-settings.js / .css            <- Onglet Réglages (langue, dictionnaire, thème, taille du texte, compteurs)
 
   sources-firefox/                        <- Code spécifique Firefox
     manifest.json                         <- Manifeste Firefox (Manifest V2)

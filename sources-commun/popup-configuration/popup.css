@@ -7,6 +7,9 @@
 html {
   width: calc(350px * var(--albert-police, 1));
   min-height: 380px;
+  /* Place du message collé en bas (.status), pour qu'il ne cache pas
+     l'élément qui reçoit le focus. */
+  scroll-padding-bottom: calc(40px * var(--albert-police, 1));
 }
 
 body {
@@ -92,7 +95,7 @@ h1 {
   font-weight: 600;
 }
 
-label {
+form label {
   display: block;
   margin: 10px 0 4px;
   font-weight: 500;
@@ -100,7 +103,7 @@ label {
   color: var(--pop-text-muted);
 }
 
-label:first-of-type {
+form label:first-of-type {
   margin-top: 0;
 }
 
@@ -132,7 +135,7 @@ label:first-of-type {
   flex-shrink: 0;
 }
 
-button {
+form button {
   display: block;
   width: 100%;
   margin-top: 14px;
@@ -146,11 +149,11 @@ button {
   cursor: pointer;
 }
 
-button:hover {
+form button:hover {
   background: var(--pop-button-hover);
 }
 
-/* --- Bouton marche/arrêt, après la règle button qu'il redéfinit --- */
+/* --- Bouton marche/arrêt --- */
 .etat {
   margin-left: auto;
   font-size: calc(12px * var(--albert-police, 1));
@@ -167,6 +170,7 @@ button:hover {
   color: var(--pop-text-muted);
   border: 1px solid var(--pop-input-border);
   border-radius: 50%;
+  cursor: pointer;
 }
 
 .etat:not([hidden]) + .marche {
@@ -194,11 +198,67 @@ button:hover {
   height: 100%;
 }
 
+/* --- Onglets --- */
+.onglets {
+  display: flex;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--pop-input-border);
+}
+
+.onglets button {
+  flex: 1;
+  margin-bottom: -1px;
+  padding: 8px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--pop-text-muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.onglets button:hover {
+  background: var(--pop-back-hover);
+}
+
+.onglets button[aria-selected="true"] {
+  border-bottom-color: var(--pop-link);
+  color: var(--pop-link);
+  font-weight: 600;
+}
+
+.onglets button:focus-visible {
+  outline: 2px solid var(--pop-link);
+  outline-offset: -2px;
+}
+
+.lien-cle {
+  display: inline-block;
+  margin-top: 4px;
+  color: var(--pop-link);
+  font-size: calc(12px * var(--albert-police, 1));
+  text-decoration: none;
+}
+
+.lien-cle:hover {
+  text-decoration: underline;
+}
+
+/* Commun aux deux onglets et collé en bas de la fenêtre : le message
+   reste visible quand la page défile. */
 .status {
+  position: sticky;
+  bottom: 0;
+  pointer-events: none;
   margin-top: 8px;
   font-size: calc(12px * var(--albert-police, 1));
   text-align: center;
   min-height: 18px;
+}
+
+.status:not(:empty) {
+  padding: 4px;
+  background: var(--pop-bg);
 }
 
 .status.ok { color: var(--pop-status-ok); }
@@ -297,11 +357,6 @@ button:hover {
 
 .footer a:hover {
   text-decoration: underline;
-}
-
-.footer-sep {
-  color: var(--pop-separator);
-  margin: 0 4px;
 }
 
 .credits {

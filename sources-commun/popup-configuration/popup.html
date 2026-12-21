@@ -5,6 +5,7 @@
   <title data-i18n="popup.titrePage">Auguste - Configuration</title>
   <link rel="stylesheet" href="popup-theme.css">
   <link rel="stylesheet" href="popup.css">
+  <link rel="stylesheet" href="popup-settings.css">
   <script src="popup-theme.js"></script>
 </head>
 <body>
@@ -30,43 +31,108 @@
     <a href="#" id="stats-soutenir" class="stats-soutenir" data-i18n="popup.soutenir">☕ Soutenir le développement</a>
   </div>
 
-  <form id="config-form" autocomplete="off">
-    <label for="api-base" data-i18n="popup.urlApi">URL de l'API</label>
-    <!-- autocomplete="url" et non off : sans jeton explicite, Firefox prend
-         ce champ pour l'identifiant associé au mot de passe qui suit et
-         propose son gestionnaire d'identifiants. -->
-    <input type="url" id="api-base" placeholder="https://albert.api.etalab.gouv.fr" autocomplete="url">
+  <div class="onglets" role="tablist">
+    <button type="button" role="tab" id="onglet-connexion" aria-controls="panneau-connexion" aria-selected="false" tabindex="-1" data-i18n="popup.ongletConnexion">Connexion</button>
+    <button type="button" role="tab" id="onglet-reglages" aria-controls="panneau-reglages" aria-selected="true" data-i18n="popup.ongletReglages">Réglages</button>
+  </div>
 
-    <label for="api-key" data-i18n="popup.cleApi">Clé de l'API</label>
-    <!-- new-password et non off : Firefox et Thunderbird ignorent
-         autocomplete="off" sur un champ de mot de passe, et le
-         gestionnaire d'identifiants écrasait la clé chargée depuis le
-         stockage par un mot de passe enregistré. -->
-    <input type="password" id="api-key" placeholder="sk-..." autocomplete="new-password">
-
-    <label for="model" data-i18n="popup.modele">Modèle</label>
-    <div class="model-row">
-      <img id="model-logo" class="model-logo" alt="" hidden>
-      <select id="model">
-        <option value="" data-i18n="popup.modeleVide">- Entrez la clé API puis rechargez -</option>
+  <div id="panneau-reglages" role="tabpanel" aria-labelledby="onglet-reglages">
+    <div class="setting">
+      <label for="langue" data-i18n="reglages.langueCorrection">Langue de correction par défaut</label>
+      <p class="setting-desc" data-i18n="reglages.langueCorrectionAide">En automatique, la langue est devinée sur le texte. Modifiable au cas par cas depuis la popup de correction.</p>
+      <select id="langue">
+        <option value="auto" data-i18n="langue.auto">Automatique</option>
+        <option value="fr" data-i18n="langue.fr">Français</option>
+        <option value="en" data-i18n="langue.en">Anglais</option>
+        <option value="es" data-i18n="langue.es">Espagnol</option>
+        <option value="de" data-i18n="langue.de">Allemand</option>
       </select>
-      <button type="button" id="refresh-models" title="Recharger les modèles" data-i18n-title="popup.recharger">↻</button>
     </div>
 
-    <button type="submit" id="save-btn" data-i18n="popup.enregistrer">Enregistrer</button>
-    <div id="status" class="status"></div>
-  </form>
+    <div class="setting">
+      <label data-i18n="reglages.dictionnaire">Dictionnaire personnel</label>
+      <p class="setting-desc" data-i18n="reglages.dictionnaireAide">Mots ignorés par le correcteur.</p>
+      <div id="ignored-words" class="ignored-words"></div>
+      <p id="no-words" class="setting-desc" hidden data-i18n="reglages.aucunMot">Aucun mot ignoré.</p>
+    </div>
 
-  <details id="limits-section" class="limits-section" hidden>
-    <summary data-i18n="popup.limites">Limites du compte</summary>
-    <div id="limits-info" class="limits-info"></div>
-  </details>
+    <div class="setting">
+      <label data-i18n="reglages.theme">Thème de la popup de correction</label>
+      <div class="theme-options">
+        <label class="theme-option">
+          <input type="radio" name="theme" value="dark">
+          <span class="theme-preview theme-preview-dark"></span>
+          <span data-i18n="reglages.sombre">Sombre</span>
+        </label>
+        <label class="theme-option">
+          <input type="radio" name="theme" value="light">
+          <span class="theme-preview theme-preview-light"></span>
+          <span data-i18n="reglages.clair">Clair</span>
+        </label>
+        <label class="theme-option">
+          <input type="radio" name="theme" value="auto">
+          <span class="theme-preview theme-preview-auto"></span>
+          <span data-i18n="langue.auto">Automatique</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="setting">
+      <label id="taille-libelle" data-i18n="reglages.taille">Taille du texte</label>
+      <p class="setting-desc" data-i18n="reglages.tailleAide">S'applique à toutes les fenêtres d'Auguste, pas au texte des sites.</p>
+      <div class="taille-texte" role="group" aria-labelledby="taille-libelle">
+        <button type="button" id="taille-moins" aria-label="Réduire le texte" data-i18n-aria-label="reglages.tailleMoins">-</button>
+        <output id="taille-valeur"></output>
+        <button type="button" id="taille-plus" aria-label="Agrandir le texte" data-i18n-aria-label="reglages.taillePlus">+</button>
+        <button type="button" id="taille-raz" data-i18n="reglages.tailleRaz">Réinitialiser</button>
+      </div>
+    </div>
+
+    <div class="setting">
+      <label data-i18n="reglages.stats">Compteurs d'usage</label>
+      <p class="setting-desc" data-i18n="reglages.statsAide">Ces compteurs restent sur votre appareil et ne sont jamais transmis.</p>
+      <button type="button" id="reset-stats" class="reset-stats" data-i18n="reglages.statsRaz">Remettre les compteurs à zéro</button>
+    </div>
+  </div>
+
+  <div id="panneau-connexion" role="tabpanel" aria-labelledby="onglet-connexion" hidden>
+    <form id="config-form" autocomplete="off">
+      <label for="api-base" data-i18n="popup.urlApi">URL de l'API</label>
+      <!-- autocomplete="url" et non off : sans jeton explicite, Firefox prend
+           ce champ pour l'identifiant associé au mot de passe qui suit et
+           propose son gestionnaire d'identifiants. -->
+      <input type="url" id="api-base" placeholder="https://albert.api.etalab.gouv.fr" autocomplete="url">
+
+      <label for="api-key" data-i18n="popup.cleApi">Clé de l'API</label>
+      <!-- new-password et non off : Firefox et Thunderbird ignorent
+           autocomplete="off" sur un champ de mot de passe, et le
+           gestionnaire d'identifiants écrasait la clé chargée depuis le
+           stockage par un mot de passe enregistré. -->
+      <input type="password" id="api-key" placeholder="sk-..." autocomplete="new-password">
+
+      <a class="lien-cle" href="https://ia.numerique.gouv.fr/outils-ia/albert-api/" target="_blank" data-i18n="popup.obtenirCle">Obtenir une clé API</a>
+
+      <label for="model" data-i18n="popup.modele">Modèle</label>
+      <div class="model-row">
+        <img id="model-logo" class="model-logo" alt="" hidden>
+        <select id="model">
+          <option value="" data-i18n="popup.modeleVide">- Entrez la clé API puis rechargez -</option>
+        </select>
+        <button type="button" id="refresh-models" title="Recharger les modèles" data-i18n-title="popup.recharger">↻</button>
+      </div>
+
+      <button type="submit" id="save-btn" data-i18n="popup.enregistrer">Enregistrer</button>
+    </form>
+
+    <details id="limits-section" class="limits-section" hidden>
+      <summary data-i18n="popup.limites">Limites du compte</summary>
+      <div id="limits-info" class="limits-info"></div>
+    </details>
+  </div>
+
+  <div id="status" class="status" role="status"></div>
 
   <div class="footer">
-    <a href="#" id="open-settings" data-i18n="popup.parametres">Paramètres</a>
-    <span class="footer-sep">·</span>
-    <a href="https://ia.numerique.gouv.fr/outils-ia/albert-api/" target="_blank" data-i18n="popup.obtenirCle">Obtenir une clé API</a>
-    <span class="footer-sep">·</span>
     <a href="https://github.com/obook/albert-correcteur" target="_blank" data-i18n="popup.codeSource">Code source</a>
   </div>
   <div class="credits">
@@ -92,6 +158,7 @@
   <script src="popup-models.js"></script>
   <script src="popup-limits.js"></script>
   <script src="popup-stats.js"></script>
+  <script src="popup-settings.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

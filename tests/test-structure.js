@@ -148,8 +148,8 @@ test("popup/popup.html existe (partagé)", () => {
   assert.ok(fs.existsSync(path.join(SHARED, "popup-configuration", "popup.html")));
 });
 
-test("popup/popup-settings.html existe (partagé)", () => {
-  assert.ok(fs.existsSync(path.join(SHARED, "popup-configuration", "popup-settings.html")));
+test("popup/popup-settings.js existe (partagé)", () => {
+  assert.ok(fs.existsSync(path.join(SHARED, "popup-configuration", "popup-settings.js")));
 });
 
 test("icons/icon.svg existe", () => {

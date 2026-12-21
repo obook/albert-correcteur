@@ -11,7 +11,7 @@
  *   - Chargement de la liste des modèles disponibles.
  *   - Affichage des limites du compte.
  *   - Bouton marche/arrêt (clé de stockage actif, absente = en marche).
- *   - Lien vers la page des paramètres (thème, dictionnaire).
+ *   - Onglets Réglages (popup-settings.js) et Connexion.
  *
  * Dépendances (scripts chargés dans popup.html) :
  *   - popup-status.js  (showStatus)
@@ -53,12 +53,40 @@ boutonMarche.addEventListener("click", () => {
   afficherMarche(actif);
 });
 
+/* --- Onglets --- */
+
+const onglets = [...document.querySelectorAll('[role="tab"]')];
+
+function afficherOnglet(id) {
+  for (const onglet of onglets) {
+    const choisi = onglet.id === id;
+    onglet.setAttribute("aria-selected", String(choisi));
+    onglet.tabIndex = choisi ? 0 : -1;
+    document.getElementById(onglet.getAttribute("aria-controls")).hidden = !choisi;
+  }
+}
+
+for (const onglet of onglets) {
+  onglet.addEventListener("click", () => {
+    afficherOnglet(onglet.id);
+    browser.storage.local.set({ onglet: onglet.id });
+  });
+  onglet.addEventListener("keydown", (e) => {
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    /* Deux onglets : les deux flèches mènent à l'autre. */
+    const autre = onglets.find((o) => o !== onglet);
+    autre.click();
+    autre.focus();
+  });
+}
+
 /* --- Charger la config existante --- */
 
 AlbertI18n.pret.then(async () => {
   AlbertI18n.appliquer(document);
   afficherStats();
-  const result = await browser.storage.local.get(["apiKey", "apiBase", "model", "actif"]);
+  const result = await browser.storage.local.get(
+    ["apiKey", "apiBase", "model", "actif", "onglet"]);
   afficherMarche(result.actif !== false);
   if (result.apiKey) apiKeyInput.value = result.apiKey;
   apiBaseInput.value = result.apiBase || DEFAULT_API_BASE;
@@ -66,7 +94,10 @@ AlbertI18n.pret.then(async () => {
   /* Une configuration existe dès qu'une clé ou une URL a été enregistrée :
      un endpoint local se passe de clé, mais ses modèles doivent quand même
      être chargés à l'ouverture. */
-  if (result.apiKey || result.apiBase) {
+  if (!result.apiKey && !result.apiBase) {
+    afficherOnglet("onglet-connexion");
+  } else {
+    if (result.onglet) afficherOnglet(result.onglet);
     /* fetchModels remplit le <select> et sélectionne le modèle sauvegardé.
        Il faut attendre cette étape avant d'afficher les limites, sinon
        modelSelect.value est encore vide et la section "Usage du jour"
@@ -105,18 +136,20 @@ form.addEventListener("submit", async (e) => {
     return;
   }
 
+  const avant = await browser.storage.local.get(["apiKey", "apiBase"]);
   await browser.storage.local.set({ apiKey, model, apiBase });
-  showStatus(AlbertI18n.t("popup.enregistre"), "ok");
+  if (avant.apiKey || avant.apiBase) {
+    showStatus(AlbertI18n.t("popup.enregistre"), "ok");
+  } else {
+    /* Première configuration : dire quoi faire ensuite. Chromium (Manifest
+       V3) n'injecte rien dans les pages ouvertes avant l'installation. */
+    const chromium = browser.runtime.getManifest().manifest_version === 3;
+    showStatus(AlbertI18n.t(chromium ? "popup.pretRecharger" : "popup.pret"),
+      "ok", 20000);
+  }
   fetchAndShowLimits();
 });
 
 /* Rafraîchir plafonds et usage quand l'utilisateur change de modèle. */
 
 modelSelect.addEventListener("change", fetchAndShowLimits);
-
-/* --- Paramètres --- */
-
-document.getElementById("open-settings").addEventListener("click", (e) => {
-  e.preventDefault();
-  window.location.href = "popup-settings.html";
-});

@@ -25,7 +25,7 @@ Extension indépendante, non éditée par la DINUM.
 
 - Interface en français, anglais, espagnol et allemand : elle suit la langue du navigateur (français pour toute autre langue)
 - Bouton marche/arrêt dans le popup de configuration, avec effet immédiat dans les pages ouvertes
-- Taille du texte des popups et des notifications réglable de 90 à 200 % dans les paramètres
+- Taille du texte des popups et des notifications réglable de 90 à 200 % dans l'onglet Réglages
 - Vérification automatique adaptée au quota API (debounce calculé depuis le rpm du compte)
 - Vérification immédiate au collage de texte
 - Vérification du champ de saisie dès le focus
@@ -56,7 +56,7 @@ Extension indépendante, non éditée par la DINUM.
   - Détection automatique de la langue source
   - Traduction automatique à l'ouverture dans la dernière langue choisie
   - Bouton "Copier" pour récupérer le résultat
-- Compteurs d'usage dans le popup de configuration : fautes corrigées, textes reformulés et traduits, temps de relecture économisé (estimation), remise à zéro dans les paramètres
+- Compteurs d'usage dans le popup de configuration : fautes corrigées, textes reformulés et traduits, temps de relecture économisé (estimation), remise à zéro dans l'onglet Réglages
 
 ## Prérequis
 

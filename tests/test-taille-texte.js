@@ -2,7 +2,7 @@
  * test-taille-texte.js
  * Tests : réglage de la taille du texte, dans Firefox.
  *
- * La page de paramètres et la popup de traduction sont les vraies, avec
+ * L'onglet Réglages et la popup de traduction sont les vraies, avec
  * un bouchon pour browser. Le stockage du bouchon passe par
  * localStorage, pour vérifier que le choix survit à la fermeture.
  *
@@ -19,7 +19,7 @@ const { pathToFileURL } = require("url");
 const { lancerSuite, verifier } = require("./aide-firefox");
 
 const COMMUN = path.join(__dirname, "..", "sources-commun");
-const REGLAGES = path.join(COMMUN, "popup-configuration", "popup-settings.html");
+const REGLAGES = path.join(COMMUN, "popup-configuration", "popup.html");
 const source = (...p) => pathToFileURL(path.join(COMMUN, ...p)).href;
 
 const BOUCHON = `<script>
@@ -42,6 +42,7 @@ window.browser = {
     onChanged: { addListener: (f) => ecouteurs.push(f) },
   },
   runtime: {
+    getManifest: () => ({ version: "0" }),
     getURL: (f) => "${pathToFileURL(COMMUN).href}/" + f,
     sendMessage: async () => ({ translation: "Un texte assez long. ".repeat(150) }),
   },
@@ -105,16 +106,21 @@ async function derouler({ ouvrir, lire, centre, souris }, adresses) {
     }
   };
 
-  await ouvrir(adresses.reglages);
-  await pause();
+  /* Sans clé enregistrée, la popup s'ouvre sur l'autre onglet. */
+  const ouvrirReglages = async () => {
+    await ouvrir(adresses.reglages);
+    await pause();
+    await cliquer("onglet-reglages");
+  };
+
+  await ouvrirReglages();
   await verifierBientot("100 % par défaut", etat, ["100 %", "13px", "false", "false"]);
 
   await cliquer("taille-plus", 2);
   await verifierBientot("+ agrandit la page de réglages",
     etat, ["120 %", "15.6px", "false", "false"]);
 
-  await ouvrir(adresses.reglages);
-  await pause();
+  await ouvrirReglages();
   await verifierBientot("le choix est retrouvé à la réouverture",
     etat, ["120 %", "15.6px", "false", "false"]);
 

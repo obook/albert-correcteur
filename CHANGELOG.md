@@ -14,6 +14,14 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
   l'icône de la barre d'outils devient grise. L'effet est immédiat dans les
   pages déjà ouvertes, et le choix est conservé au redémarrage.
 
+### Modifié
+- La popup de configuration a deux onglets, Connexion et Réglages, qui
+  remplacent la page Paramètres. Elle s'ouvre sur Connexion tant que rien
+  n'est configuré, puis sur le dernier onglet utilisé.
+- Après la première configuration, la popup dit quoi faire ensuite.
+- Le nombre de modèles disponibles ne s'affiche plus à chaque ouverture,
+  seulement après un clic sur le bouton de rechargement.
+
 ## [1.0.1] - 2026-12-20
 
 ### Corrigé
