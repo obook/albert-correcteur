@@ -1,6 +1,6 @@
 /*
- * popup-theme.css - Variables CSS pour le thème (sombre/clair) des
- * pages popup.html (configuration) et popup-settings.html (paramètres).
+ * popup-theme.css - Variables CSS pour le thème (sombre/clair) de
+ * popup.html.
  *
  * Le thème est appliqué via l'attribut data-theme sur <html> par
  * popup-theme.js (lecture de browser.storage.local.popupTheme).
@@ -75,7 +75,7 @@ body {
   background: var(--pop-bg);
 }
 
-/* Champs de saisie, communs à la configuration et aux paramètres. */
+/* Champs de saisie des deux onglets. */
 input[type="text"],
 input[type="password"],
 input[type="url"],

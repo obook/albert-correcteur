@@ -51,7 +51,7 @@
     "default_title": "Auguste"
   },
   "options_ui": {
-    "page": "popup-configuration/popup-settings.html",
+    "page": "popup-configuration/popup.html",
     "open_in_tab": false
   },
   "background": {

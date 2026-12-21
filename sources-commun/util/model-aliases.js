@@ -16,7 +16,7 @@
  *
  * Chargé :
  *   - dans le service worker via manifest.background.scripts
- *   - dans popup.html et popup-settings.html via <script src="...">
+ *   - dans popup.html via <script src="...">
  *
  * Auteur : O. Booklage
  * Date : mai 2026

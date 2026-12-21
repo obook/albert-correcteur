@@ -1,7 +1,6 @@
 /*
  * popup-theme.js - Applique le thème (sombre/clair/auto) et la taille
- * du texte aux pages
- * popup.html (configuration) et popup-settings.html (paramètres).
+ * du texte à popup.html.
  *
  * Lit la préférence "popupTheme" dans browser.storage.local et pose
  * l'attribut data-theme sur <html>. Le mode "auto" suit la préférence

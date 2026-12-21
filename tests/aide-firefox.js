@@ -107,7 +107,9 @@ async function preparer(envoyer) {
   };
 
   const centre = (selecteur) => lire(`(() => {
-    const r = document.querySelector('${selecteur}').getBoundingClientRect();
+    const el = document.querySelector('${selecteur}');
+    el.scrollIntoView({ block: "nearest" });
+    const r = el.getBoundingClientRect();
     return { x: Math.round(r.x + r.width / 2),
       y: Math.round(r.y + r.height / 2) };
   })()`);

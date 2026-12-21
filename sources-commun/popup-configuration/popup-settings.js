@@ -1,9 +1,8 @@
 /*
- * popup-settings.js - Page des paramètres (thème, taille du texte, langue,
- * dictionnaire personnel).
+ * popup-settings.js - Onglet Réglages de la popup (langue, dictionnaire
+ * personnel, thème, taille du texte, compteurs).
  *
- * Cette page est accessible depuis le lien "Paramètres" de la popup
- * de configuration principale (popup.html). Elle permet :
+ * Chaque réglage est enregistré dès qu'il change. L'onglet permet :
  *   - De choisir le thème des popups (sombre, clair, système).
  *   - De régler la taille du texte affiché par l'extension.
  *   - De fixer la langue de correction par défaut (ou de la laisser deviner).
@@ -18,12 +17,6 @@
 
 "use strict";
 
-document.getElementById("back-btn").addEventListener("click", (e) => {
-  e.preventDefault();
-  window.location.href = "popup.html";
-});
-
-const statusDiv = document.getElementById("status");
 const ignoredWordsDiv = document.getElementById("ignored-words");
 const noWordsMsg = document.getElementById("no-words");
 
@@ -40,7 +33,7 @@ browser.storage.local.get("popupTheme").then((result) => {
 themeRadios.forEach((radio) => {
   radio.addEventListener("change", async () => {
     await browser.storage.local.set({ popupTheme: radio.value });
-    showStatus(AlbertI18n.t("reglages.themeEnregistre"));
+    showStatus(AlbertI18n.t("reglages.themeEnregistre"), "ok");
   });
 });
 
@@ -72,7 +65,7 @@ async function reglerTaille(voulue) {
   taille = bornee;
   afficherTaille();
   await browser.storage.local.set({ tailleTexte: taille });
-  showStatus(AlbertI18n.t("reglages.tailleEnregistree"));
+  showStatus(AlbertI18n.t("reglages.tailleEnregistree"), "ok");
 }
 
 browser.storage.local.get("tailleTexte").then((result) => {
@@ -95,7 +88,7 @@ browser.storage.local.get("langue").then((result) => {
 
 langueSelect.addEventListener("change", async () => {
   await browser.storage.local.set({ langue: langueSelect.value });
-  showStatus(AlbertI18n.t("reglages.langueEnregistree"));
+  showStatus(AlbertI18n.t("reglages.langueEnregistree"), "ok");
 });
 
 /* --- Dictionnaire personnel --- */
@@ -123,7 +116,7 @@ async function loadIgnoredWords() {
       const updated = words.filter((w) => w !== word);
       await browser.storage.local.set({ ignoredWords: updated });
       loadIgnoredWords();
-      showStatus(AlbertI18n.t("reglages.retire", { mot: word }));
+      showStatus(AlbertI18n.t("reglages.retire", { mot: word }), "ok");
     });
     tag.appendChild(removeBtn);
     ignoredWordsDiv.appendChild(tag);
@@ -146,7 +139,8 @@ resetStatsBtn.addEventListener("click", async () => {
   }
   annulerResetStats();
   await browser.storage.local.remove("stats");
-  showStatus(AlbertI18n.t("reglages.statsRemis"));
+  document.getElementById("stats").hidden = true;
+  showStatus(AlbertI18n.t("reglages.statsRemis"), "ok");
 });
 
 function annulerResetStats() {
@@ -156,13 +150,4 @@ function annulerResetStats() {
   resetStatsBtn.classList.remove("confirmer");
 }
 
-AlbertI18n.pret.then(() => {
-  AlbertI18n.appliquer(document);
-  loadIgnoredWords();
-});
-
-function showStatus(text) {
-  statusDiv.textContent = text;
-  statusDiv.className = "status ok";
-  setTimeout(() => { statusDiv.textContent = ""; }, 3000);
-}
+AlbertI18n.pret.then(loadIgnoredWords);

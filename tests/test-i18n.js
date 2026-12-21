@@ -238,7 +238,7 @@ async function main() {
     verifier("message", entre(
       "sources-thunderbird/service/service-message-scripts.js",
       "const MESSAGE_JS", "];"));
-    for (const page of ["popup.html", "popup-settings.html"]) {
+    for (const page of ["popup.html"]) {
       const scripts = [...lire("sources-commun/popup-configuration/" + page)
         .matchAll(/<script src="([^"]+)"/g)].map((m) => m[1])
         .filter((s) => s.includes("i18n"));
@@ -251,7 +251,7 @@ async function main() {
     const permis = new Set(["Auguste", "sk-...",
       "github.com", "↻", "←", "·", "-", "+", "https://albert.api.etalab.gouv.fr"]);
     const restes = [];
-    for (const page of ["popup.html", "popup-settings.html"]) {
+    for (const page of ["popup.html"]) {
       const html = lire("sources-commun/popup-configuration/" + page)
         .replace(/<!--[\s\S]*?-->/g, "").replace(/<head>[\s\S]*<\/head>/, "")
         .replace(/<script[\s\S]*?<\/script>/g, "");
@@ -275,7 +275,7 @@ async function main() {
   });
 
   await test("Pas de sélecteur : la clé ne sert qu'aux essais", () => {
-    const page = lire("sources-commun/popup-configuration/popup-settings.html")
+    const page = lire("sources-commun/popup-configuration/popup.html")
       + lire("sources-commun/popup-configuration/popup-settings.js");
     assert.ok(!/langue-interface|langueInterface/.test(page));
     assert.ok(lire("sources-commun/util/i18n.js").includes("langueInterface"));
