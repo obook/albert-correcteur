@@ -97,6 +97,7 @@ Albert.showCorrectionPopup = function (correction, markEl) {
   const ignoreBtn = document.createElement("button");
   ignoreBtn.className = "albert-popup-ignore-rule";
   ignoreBtn.title = AlbertI18n.t("compose.ignorerPartout");
+  ignoreBtn.setAttribute("aria-label", ignoreBtn.title);
   ignoreBtn.textContent = "\u2298";
   ignoreBtn.addEventListener("click", async (e) => {
     e.stopPropagation();

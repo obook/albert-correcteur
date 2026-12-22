@@ -25,6 +25,7 @@
 }
 
 .theme-option {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -35,8 +36,15 @@
   color: var(--pop-text-muted);
 }
 
+/* Masqué sans display: none, qui retirerait le choix du clavier. */
 .theme-option input[type="radio"] {
-  display: none;
+  position: absolute;
+  opacity: 0;
+}
+
+.theme-option input[type="radio"]:focus-visible + .theme-preview {
+  outline: 2px solid var(--pop-link);
+  outline-offset: 3px;
 }
 
 .theme-preview {

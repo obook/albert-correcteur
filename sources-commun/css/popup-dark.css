@@ -106,6 +106,11 @@
 }
 
 .albert-popup-mode-item {
+  width: 100%;
+  background: none;
+  border: none;
+  color: inherit;
+  font-family: inherit;
   padding: 8px 12px;
   cursor: pointer;
   display: flex;
@@ -130,7 +135,7 @@
 /* Poignée de déplacement */
 .albert-popup-handle {
   cursor: grab;
-  color: #888;
+  color: #aaa;
   font-size: calc(16px * var(--albert-police, 1));
   padding: 0 4px;
   user-select: none;
@@ -145,7 +150,7 @@
 .albert-popup-close {
   background: none;
   border: none;
-  color: #888;
+  color: #aaa;
   font-size: calc(14px * var(--albert-police, 1));
   cursor: pointer;
   padding: 2px 4px;
@@ -183,7 +188,7 @@
 .albert-popup-ignore-rule {
   background: none;
   border: none;
-  color: #888;
+  color: #aaa;
   font-size: calc(16px * var(--albert-police, 1));
   cursor: pointer;
   padding: 2px;
@@ -211,7 +216,7 @@
 
 .albert-popup-suggestion {
   display: inline-block;
-  background: #3b82f6;
+  background: #2563eb;
   color: #fff;
   border: none;
   border-radius: 4px;
@@ -223,7 +228,7 @@
 }
 
 .albert-popup-suggestion:hover {
-  background: #2563eb;
+  background: #1d4ed8;
 }
 
 .albert-popup-dismiss {
@@ -352,13 +357,13 @@
 }
 
 .albert-popup-langue-liste [role="option"][aria-selected="true"] {
-  background: #3b82f6;
+  background: #2563eb;
   color: #fff;
 }
 
 .albert-popup-langue-liste [role="option"][aria-selected="true"]:hover,
 .albert-popup-langue-liste [role="option"][aria-selected="true"]:focus {
-  background: #2563eb;
+  background: #1d4ed8;
 }
 
 /* Attente de la traduction : les deux points tournants du badge. Le

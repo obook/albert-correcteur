@@ -103,7 +103,9 @@ Albert.ensureBadge = function (el) {
   badge.addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
-      handleActivate();
+      /* Les mots soulignés ne reçoivent pas le focus : au clavier, le
+         badge est la seule entrée vers les corrections. */
+      if (!Albert.ouvrirPremiereErreur(el)) handleActivate();
     }
   });
 

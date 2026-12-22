@@ -44,6 +44,12 @@
   color: #000091;
 }
 
+.albert-theme-light .albert-popup-handle,
+.albert-theme-light .albert-popup-close,
+.albert-theme-light .albert-popup-ignore-rule {
+  color: #595959;
+}
+
 .albert-theme-light .albert-popup-handle:hover {
   color: #555;
 }
@@ -116,13 +122,13 @@
 }
 
 .albert-theme-light .albert-popup-langue-liste [role="option"][aria-selected="true"] {
-  background: #3b82f6;
+  background: #2563eb;
   color: #fff;
 }
 
 .albert-theme-light .albert-popup-langue-liste [role="option"][aria-selected="true"]:hover,
 .albert-theme-light .albert-popup-langue-liste [role="option"][aria-selected="true"]:focus {
-  background: #2563eb;
+  background: #1d4ed8;
 }
 
 .albert-theme-light .albert-popup-translation-result {

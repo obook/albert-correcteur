@@ -65,8 +65,11 @@ body {
 }
 
 .stats-tuile.zero {
-  opacity: 0.6;
   cursor: help;
+}
+
+.stats-tuile.zero strong {
+  color: var(--pop-text-dim);
 }
 
 .stats-resume {

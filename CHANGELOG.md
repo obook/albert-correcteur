@@ -10,6 +10,12 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 ### Corrigé
 - "A quel endroit ?", "A demain" et "A bientôt" en début de phrase n'étaient
   pas signalés : il faut "À".
+- Dans Firefox et Chromium, les corrections ne s'ouvraient qu'à la souris.
+  Entrée ou Espace sur le badge ouvre maintenant la première.
+- Le menu Correcteur / Reformuler et le choix du thème étaient inaccessibles au
+  clavier.
+- Les boutons "⊘", "✕" et "↻" ont un nom lisible par les lecteurs d'écran.
+- Boutons, croix de fermeture et bordures des champs étaient trop pâles.
 
 ## [1.1.0] - 2026-12-21
 

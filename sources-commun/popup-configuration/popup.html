@@ -58,8 +58,8 @@
     </div>
 
     <div class="setting">
-      <label data-i18n="reglages.theme">Thème de la popup de correction</label>
-      <div class="theme-options">
+      <label id="theme-libelle" data-i18n="reglages.theme">Thème de la popup de correction</label>
+      <div class="theme-options" role="radiogroup" aria-labelledby="theme-libelle">
         <label class="theme-option">
           <input type="radio" name="theme" value="dark">
           <span class="theme-preview theme-preview-dark"></span>
@@ -119,7 +119,7 @@
         <select id="model">
           <option value="" data-i18n="popup.modeleVide">- Entrez la clé API puis rechargez -</option>
         </select>
-        <button type="button" id="refresh-models" title="Recharger les modèles" data-i18n-title="popup.recharger">↻</button>
+        <button type="button" id="refresh-models" title="Recharger les modèles" data-i18n-title="popup.recharger" aria-label="Recharger les modèles" data-i18n-aria-label="popup.recharger">↻</button>
       </div>
 
       <button type="submit" id="save-btn" data-i18n="popup.enregistrer">Enregistrer</button>

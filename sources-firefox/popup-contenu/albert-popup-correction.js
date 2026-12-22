@@ -68,6 +68,8 @@ Albert.showPopup = function (el, correction, markEl) {
   const chevron = document.createElement("span");
   chevron.className = "albert-popup-chevron";
   chevron.textContent = "▾";
+  chevron.setAttribute("aria-hidden", "true");
+  modeBtn.setAttribute("aria-expanded", "false");
   modeBtn.appendChild(document.createTextNode(" "));
   modeBtn.appendChild(chevron);
 
@@ -80,13 +82,15 @@ Albert.showPopup = function (el, correction, markEl) {
     { id: "reformulation", label: AlbertI18n.t("correction.reformuler") },
   ];
   modes.forEach((m) => {
-    const item = document.createElement("div");
+    const item = document.createElement("button");
     item.className = "albert-popup-mode-item";
     item.textContent = m.label;
     if (m.id === Albert.mode) {
+      item.setAttribute("aria-current", "true");
       const check = document.createElement("span");
       check.className = "albert-popup-check";
       check.textContent = "✓";
+      check.setAttribute("aria-hidden", "true");
       item.appendChild(document.createTextNode(" "));
       item.appendChild(check);
       item.classList.add("active");
@@ -94,12 +98,6 @@ Albert.showPopup = function (el, correction, markEl) {
     item.addEventListener("click", (e) => {
       e.stopPropagation();
       Albert.mode = m.id;
-      modeMenu.style.display = "none";
-      modeBtn.textContent = m.label + " ";
-      const chev = document.createElement("span");
-      chev.className = "albert-popup-chevron";
-      chev.textContent = "▾";
-      modeBtn.appendChild(chev);
       const st = Albert.getOrCreateState(el);
       st.lastCheckedText = "";
       Albert.closePopup();
@@ -110,7 +108,9 @@ Albert.showPopup = function (el, correction, markEl) {
 
   modeBtn.addEventListener("click", (e) => {
     e.stopPropagation();
-    modeMenu.style.display = modeMenu.style.display === "none" ? "block" : "none";
+    const ouvrir = modeMenu.style.display === "none";
+    modeMenu.style.display = ouvrir ? "block" : "none";
+    modeBtn.setAttribute("aria-expanded", String(ouvrir));
   });
 
   modeWrap.appendChild(modeBtn);
@@ -170,6 +170,7 @@ Albert.showPopup = function (el, correction, markEl) {
   const ignoreBtn = document.createElement("button");
   ignoreBtn.className = "albert-popup-ignore-rule";
   ignoreBtn.title = AlbertI18n.t("correction.desactiver");
+  ignoreBtn.setAttribute("aria-label", ignoreBtn.title);
   ignoreBtn.textContent = "⊘";
   ignoreBtn.addEventListener("click", async (e) => {
     e.stopPropagation();
@@ -309,7 +310,32 @@ Albert.navigateError = function (el, direction) {
   const container = state.overlay || el;
   const mark = container.querySelector(`.albert-error[data-idx="${newIdx}"]`);
   if (mark) {
+    /* Au clavier, garder le focus sur le même bouton de la popup suivante.
+       À la souris, il est resté dans le champ (surMousedown). */
+    const popup = Albert.activePopup;
+    const auClavier = popup && popup.contains(popup.getRootNode().activeElement);
     mark.scrollIntoView({ block: "nearest", behavior: "smooth" });
     Albert.showPopup(el, state.corrections[newIdx], mark);
+    if (auClavier) {
+      Albert.activePopup.querySelector(direction < 0
+        ? ".albert-popup-nav-prev" : ".albert-popup-nav-next").focus();
+    }
   }
+};
+
+/**
+ * Ouvre la popup sur la première erreur soulignée et y place le focus.
+ *
+ * @param {HTMLElement} el - Champ corrigé.
+ * @returns {boolean} false si aucune erreur n'est soulignée.
+ */
+Albert.ouvrirPremiereErreur = function (el) {
+  const state = Albert.getOrCreateState(el);
+  const mark = state.overlay && state.overlay.querySelector(".albert-error");
+  const correction = mark && state.corrections[mark.dataset.idx];
+  if (!correction) return false;
+  mark.scrollIntoView({ block: "nearest" });
+  Albert.showPopup(el, correction, mark);
+  Albert.activePopup.querySelector(SELECTEUR_FOCUSABLES).focus();
+  return true;
 };

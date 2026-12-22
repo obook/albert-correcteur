@@ -34,6 +34,7 @@ Les suites simulent les réponses d'Albert et restent au vert quand Albert chang
 | `test-popup-langue.js` | 3 | Popup de traduction cliquée dans Firefox : choix de la langue, déplacement par le bandeau |
 | `test-i18n.js` | 16 | Interface en quatre langues : choix de la langue, dictionnaires complets, aucun texte en dur |
 | `test-pluriel.js` | 16 | Pluralisation française : règles en -eu, -au, -al et leurs exceptions |
+| `test-clavier.js` | 11 | Corrections et réglages au clavier dans Firefox : ouverture depuis le badge, focus, noms des boutons |
 | `test-a-majuscule.js` | 10 | "A" sans accent en début de phrase ("A quel", "A demain", "A bientôt") et textes à ne pas signaler |
 | `test-model-selection.js` | 15 | Identifiant préféré d'un modèle, libellé du sélecteur, présélection du modèle recommandé |
 | `test-debounce-rpm.js` | 13 | Calcul du debounce adaptatif depuis le rpm du compte |

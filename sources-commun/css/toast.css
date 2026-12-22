@@ -42,7 +42,7 @@
 .albert-toast-close {
   background: none;
   border: none;
-  color: #888;
+  color: #aaa;
   font-size: calc(14px * var(--albert-police, 1));
   cursor: pointer;
   padding: 2px 4px;

@@ -22,7 +22,7 @@
   --pop-link-hover: #0000b8;
   --pop-link-tint: rgba(0, 0, 145, 0.2);
   --pop-input-bg: #fff;
-  --pop-input-border: #ccc;
+  --pop-input-border: #8c8c8c;
   --pop-logo-bg: transparent;
   --pop-back-hover: #f0f0f0;
   --pop-section-bg: #f6f6f6;
@@ -36,7 +36,7 @@
   --pop-status-ok: #1e7e45;
   --pop-status-err: #c0392b;
   --pop-tag-bg: #f0f0f0;
-  --pop-tag-button: #999;
+  --pop-tag-button: #595959;
   --pop-preview-border: #ddd;
 }
 
@@ -52,15 +52,15 @@
   --pop-link-hover: #8ec5ff;
   --pop-link-tint: rgba(108, 182, 255, 0.25);
   --pop-input-bg: #272738;
-  --pop-input-border: #4a4a5a;
+  --pop-input-border: #8a8a9a;
   /* Les logos d'éditeur sont dessinés pour un fond clair (OpenAI en noir). */
   --pop-logo-bg: #e8e8ee;
   --pop-back-hover: #2a2a3c;
   --pop-section-bg: #272738;
   --pop-section-hover: #2f2f44;
-  --pop-button-bg: #3b82f6;
+  --pop-button-bg: #2563eb;
   --pop-button-text: #fff;
-  --pop-button-hover: #2563eb;
+  --pop-button-hover: #1d4ed8;
   --pop-footer-border: #3a3a4a;
   --pop-separator: #8a8a9a;
   --pop-tier-border: #3a3a4a;
@@ -92,6 +92,6 @@ select {
 
 input:focus,
 select:focus {
-  outline: none;
-  border-color: var(--pop-link);
+  outline: 2px solid var(--pop-link);
+  outline-offset: -1px;
 }

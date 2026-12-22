@@ -112,6 +112,7 @@ async function loadIgnoredWords() {
     const removeBtn = document.createElement("button");
     removeBtn.textContent = "✕";
     removeBtn.title = AlbertI18n.t("reglages.retirer");
+    removeBtn.setAttribute("aria-label", `${removeBtn.title} : ${word}`);
     removeBtn.addEventListener("click", async () => {
       const updated = words.filter((w) => w !== word);
       await browser.storage.local.set({ ignoredWords: updated });
