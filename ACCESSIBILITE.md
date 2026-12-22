@@ -1,86 +1,59 @@
 # Déclaration d'accessibilité - Auguste
 
-**Date de mise à jour :** 2026-06-07
+**Date de mise à jour :** 2026-12-22
 
 ## État de conformité
 
-L'extension Auguste est en **conformité partielle** avec le RGAA 4.1 (Référentiel général d'amélioration de l'accessibilité), niveau AA.
+L'extension Auguste est en **conformité partielle** avec le RGAA 4.1.2, niveau AA.
 
-## Technologies utilisées
+Cette évaluation repose sur une lecture du code, des contrastes calculés et des tests au clavier automatisés dans Firefox. Les 106 critères n'ont pas tous été audités et aucun taux de conformité n'est donc annoncé. Aucun essai n'a encore été fait avec un lecteur d'écran.
 
-- JavaScript ES6+ (sans dépendance externe)
-- CSS (styles embarqués dans l'extension)
-- API WebExtensions (Manifest V2 pour Firefox et Thunderbird, Manifest V3 pour Chromium)
+## Technologies
 
-## Environnements de test
+JavaScript, HTML et CSS, avec l'API WebExtensions : Manifest V2 pour Firefox et Thunderbird (128 et plus), Manifest V3 pour Chromium (109 et plus).
 
-| Navigateur | Version | Système |
-|------------|---------|---------|
-| Firefox | 128+ | Linux, Windows, macOS |
-| Thunderbird | 128+ | Linux, Windows, macOS |
-| Chromium (Chrome, Edge, Brave...) | récent | Linux, Windows, macOS |
+## Utilisation au clavier
 
-## Critères RGAA vérifiés
+| Action | Firefox et Chromium | Thunderbird |
+|--------|---------------------|-------------|
+| Ouvrir une correction | Tab jusqu'au badge, puis Entrée ou Espace | Tab jusqu'au mot souligné, puis Entrée ou Espace |
+| Relancer la vérification | Entrée ou Espace sur le badge, s'il ne signale aucune erreur | Entrée ou Espace sur le badge |
+| Passer d'une erreur à l'autre | Boutons Précédent et Suivant de la popup | Idem |
+| Fermer la popup | Échap | Échap |
 
-### Images (thème 1)
+## Critères vérifiés
 
-| Critère | Statut | Détail |
-|---------|--------|--------|
-| 1.1 Images porteuses d'information avec alternative | Conforme | `alt="Auguste"` sur le logo, `aria-hidden="true"` sur les icônes décoratives |
-| 1.2 Images décoratives sans alternative | Conforme | Poignée de déplacement masquée via `aria-hidden` |
+| Critère RGAA | Statut | Détail |
+|--------------|--------|--------|
+| 1.1 Alternative des images porteuses d'information | Conforme | Texte alternatif sur le logo et le QR code |
+| 1.2 Images décoratives ignorées | Conforme | `aria-hidden` ou `alt` vide |
+| 3.1 Information donnée autrement que par la couleur | Conforme | Icône différente, nombre d'erreurs et message textuel |
+| 3.2 Contraste des textes (4,5:1) | Conforme | Minimum calculé dans les popups : 4,63:1 |
+| 3.3 Contraste des composants (3:1) | Conforme | Bordures des champs de configuration : 3,36:1 (clair), 4,31:1 (sombre) |
+| 7.1 Compatibilité avec les technologies d'assistance | À confirmer | Rôles et noms présents dans le code, non essayés avec un lecteur d'écran |
+| 7.3 Scripts utilisables au clavier | Conforme | Voir le tableau ci-dessus |
+| 7.5 Messages de statut | À confirmer | `role="status"` et `aria-live="polite"`, non essayés avec un lecteur d'écran |
+| 8.7 Changements de langue | Conforme | Attribut `lang` sur les textes corrigés ou traduits |
+| 9.1 Titres | Conforme | `<h2>` masqué visuellement dans chaque popup |
+| 10.4 Texte agrandi à 200 % | Conforme | Taille réglable de 90 à 200 % dans l'onglet Réglages |
+| 10.7 Focus visible | Conforme | Contour de 2 px |
+| 11.1 Étiquettes des champs | Conforme | `<label>` ou `aria-label` |
+| 11.5 Champs de même nature regroupés | Conforme | Choix du thème dans un `radiogroup` étiqueté |
+| 11.9 Intitulé des boutons | Conforme | `aria-label` sur les boutons en symbole |
+| 12.8 Ordre de tabulation | Conforme | Ordre du DOM |
+| 12.9 Pas de piège au clavier | Conforme | Tab reste dans la popup, Échap en sort et rend le focus |
 
-### Couleurs (thème 3)
+## Limites connues
 
-| Critère | Statut | Détail |
-|---------|--------|--------|
-| 3.2 Contraste texte/fond >= 4.5:1 | Conforme | Texte principal : 12.63:1 (clair), 11.73:1 (sombre). Textes secondaires >= 5.90:1 |
-| 3.3 Information non véhiculée uniquement par la couleur | Conforme | Les erreurs utilisent couleur + position + message textuel |
+- Dans Firefox et Chromium, les mots soulignés ne reçoivent pas le focus : on passe par le badge.
+- Le contraste des soulignements et du badge dépend du fond de la page visitée.
+- Le contenu et l'accessibilité des sites où Auguste s'affiche ne sont pas couverts par cette déclaration.
 
-### Navigation (thème 12)
+## À faire
 
-| Critère | Statut | Détail |
-|---------|--------|--------|
-| 12.7 Focus visible sur les éléments interactifs | Conforme | `:focus-visible` avec outline 2px sur tous les boutons et sélecteurs |
-| 12.8 Ordre de tabulation cohérent | Conforme | Ordre DOM = ordre visuel dans les popups |
-
-### Formulaires (thème 11)
-
-| Critère | Statut | Détail |
-|---------|--------|--------|
-| 11.1 Champs de formulaire avec étiquette | Conforme | `aria-label` sur les sélecteurs de langue et boutons |
-
-### Scripts (thème 7)
-
-| Critère | Statut | Détail |
-|---------|--------|--------|
-| 7.1 Scripts compatibles technologies d'assistance | Conforme | `role="dialog"`, `aria-label`, `aria-live="polite"`, `aria-atomic` |
-| 7.3 Scripts accessibles au clavier | Conforme | Badge : Entrée/Espace. Popups : Tab/Maj+Tab/Échap. Navigation erreurs : boutons |
-
-### Structure (thème 9)
-
-| Critère | Statut | Détail |
-|---------|--------|--------|
-| 9.1 Titres dans les popups | Conforme | `<h2>` masqué visuellement (sr-only) dans chaque popup |
-
-### Présentation (thème 10)
-
-| Critère | Statut | Détail |
-|---------|--------|--------|
-| 10.4 Texte lisible agrandi à 200 % | Conforme | Taille du texte réglable de 90 à 200 % dans l'onglet Réglages |
-| 10.7 Piège de focus dans les fenêtres modales | Conforme | Tab/Maj+Tab restent dans la popup, focus restauré à la fermeture |
-
-### Langue (thème 8)
-
-| Critère | Statut | Détail |
-|---------|--------|--------|
-| 8.4 Changement de langue signalé | Conforme | Attribut `lang` sur le contenu traduit |
-
-## Axes d'amélioration
-
-- Test avec lecteur d'écran NVDA/Orca pour validation pratique
-- Migration future vers CSS Custom Highlights API (suppression du DOM supplémentaire)
-- Encapsulation Shadow DOM pour isolation complète
+- Essais avec NVDA et Orca.
+- Audit des critères restants.
 
 ## Contact
 
-Pour signaler un problème d'accessibilité : ouvrir un ticket sur le dépôt GitHub du projet.
+Pour signaler un problème d'accessibilité, ouvrir un [ticket](https://github.com/obook/albert-correcteur/issues).
