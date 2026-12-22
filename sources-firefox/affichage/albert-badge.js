@@ -31,11 +31,40 @@
 "use strict";
 
 /**
+ * Insère le badge pour que Tab l'atteigne en sortant du champ.
+ *
+ * Les éditeurs riches gardent le badge en fin de parent positionné :
+ * certains réagissent à un élément ajouté près de leur contenu.
+ *
+ * @param {HTMLElement} el     - Champ de saisie.
+ * @param {HTMLElement} badge  - Badge à insérer.
+ * @param {HTMLElement} parent - Parent positionné du champ.
+ */
+Albert.insererBadge = function (el, badge, parent) {
+  if (/^(TEXTAREA|INPUT)$/.test(el.tagName)) {
+    const focalisable = "a[href], button, input, select, textarea, [tabindex]";
+    /* Dans un <label>, le badge entrerait dans le nom du champ. */
+    let ancre = el.closest("label") || el;
+    /* Rester derrière une étiquette flottante, stylée par "input + label". */
+    for (let suivant = ancre.nextElementSibling;
+      suivant && !suivant.matches(focalisable) && !suivant.querySelector(focalisable);
+      suivant = suivant.nextElementSibling) {
+      ancre = suivant;
+    }
+    ancre.after(badge);
+    /* positionBadge calcule par rapport à parent : ailleurs, le badge
+       serait décalé. */
+    if (badge.offsetParent === parent) return;
+  }
+  parent.appendChild(badge);
+};
+
+/**
  * Crée ou récupère le badge pour un champ de saisie.
  *
  * Si le badge existe déjà et est toujours dans le DOM, met à jour
- * sa visibilité. Sinon, crée un nouveau badge, le positionne et
- * l'insère dans le parent positionné du champ.
+ * sa visibilité. Sinon, crée un nouveau badge, l'insère et le
+ * positionne.
  *
  * @param {HTMLElement} el - Champ de saisie cible.
  * @returns {HTMLElement} Élément DOM du badge.
@@ -67,7 +96,7 @@ Albert.ensureBadge = function (el) {
   if (getComputedStyle(parent).position === "static") {
     parent.style.position = "relative";
   }
-  parent.appendChild(badge);
+  Albert.insererBadge(el, badge, parent);
   Albert.positionBadge(el, badge);
   Albert.updateBadgeVisibility(el, badge);
 

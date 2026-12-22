@@ -12,6 +12,8 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
   pas signalés : il faut "À".
 - Dans Firefox et Chromium, les corrections ne s'ouvraient qu'à la souris.
   Entrée ou Espace sur le badge ouvre maintenant la première.
+- Dans un champ simple, Tab passait par les autres boutons de la page avant
+  d'atteindre le badge. Le badge vient maintenant avant eux.
 - Le menu Correcteur / Reformuler et le choix du thème étaient inaccessibles au
   clavier.
 - Les boutons "⊘", "✕" et "↻" ont un nom lisible par les lecteurs d'écran.

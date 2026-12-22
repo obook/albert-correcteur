@@ -6,7 +6,7 @@
 
 L'extension Auguste est en **conformité partielle** avec le RGAA 4.1.2, niveau AA.
 
-Nous avons relu le code, calculé les contrastes et testé le clavier dans Firefox. Nous n'avons pas audité les 106 critères, cette fiche ne donne donc pas de taux de conformité. Il reste à essayer l'extension avec un lecteur d'écran.
+Nous avons relu le code, calculé les contrastes et testé le clavier dans Firefox et Chromium. Nous n'avons pas audité les 106 critères, cette fiche ne donne donc pas de taux de conformité. Il reste à essayer l'extension avec un lecteur d'écran.
 
 ## Technologies
 
@@ -40,12 +40,13 @@ JavaScript, HTML et CSS, avec l'API WebExtensions : Manifest V2 pour Firefox et 
 | 11.1 Étiquettes des champs | Conforme | `<label>` ou `aria-label` |
 | 11.5 Champs de même nature regroupés | Conforme | Choix du thème dans un `radiogroup` étiqueté |
 | 11.9 Intitulé des boutons | Conforme | `aria-label` sur les boutons en symbole |
-| 12.8 Ordre de tabulation | Conforme | Ordre du DOM |
+| 12.8 Ordre de tabulation | Partiel | Le badge suit les champs simples, pas les éditeurs riches (voir les limites) |
 | 12.9 Pas de piège au clavier | Conforme | Tab reste dans la popup, Échap en sort et rend le focus |
 
 ## Limites connues
 
 - Dans Firefox et Chromium, les mots soulignés ne reçoivent pas le focus : on passe par le badge.
+- Dans un éditeur riche (messagerie en ligne, par exemple), Tab peut passer par d'autres boutons de la page avant d'atteindre le badge. C'est aussi le cas de quelques champs simples, selon la mise en page du site.
 - Le contraste des soulignements et du badge dépend du fond de la page visitée.
 - Cette déclaration ne couvre pas les sites où Auguste s'affiche.
 

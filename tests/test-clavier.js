@@ -62,6 +62,8 @@ const manifest = JSON.parse(
 const PAGE = `<!doctype html><meta charset="utf-8"><body>
 <div><textarea id="a" style="width:400px;height:80px">Cette mot est assez long.</textarea></div>
 ${BOUCHON}
+${manifest.content_scripts[0].css
+    .map((f) => `<link rel="stylesheet" href="${source(f)}">`).join("\n")}
 ${manifest.content_scripts[0].js
     .map((f) => `<script src="${source(f)}"></script>`).join("\n")}
 <script>
@@ -117,6 +119,39 @@ lancerSuite("=== Clavier ===", { page: PAGE, configuration: CONFIGURATION },
     await lire(`popup().querySelector(".albert-popup-suggestion").click() ?? 0`);
     verifier("la suggestion est appliquée", await lire("a.value"),
       "Ce mot est assez long.");
+
+    /* Place du badge : ordre du DOM, donc ordre de tabulation. */
+    const place = (html) => lire(`(() => {
+      const zone = document.createElement("div");
+      zone.innerHTML = ${JSON.stringify(html)};
+      document.body.appendChild(zone);
+      const champ = zone.querySelector(".champ");
+      const b = Albert.ensureBadge(champ);
+      b.style.display = "flex";
+      const r = b.getBoundingClientRect(), c = champ.getBoundingClientRect();
+      const dedans = r.left >= c.left && r.right <= c.right
+        && r.top >= c.top && r.bottom <= c.bottom;
+      const avant = b.previousElementSibling;
+      const lieu = avant ? avant.className || avant.tagName : null;
+      zone.remove();
+      b.remove();
+      return [lieu, dedans];
+    })()`);
+    const CHAMP = `<textarea class="champ" style="width:300px;height:80px">x</textarea>`;
+    verifier("le badge précède le bouton qui suit le champ",
+      await place(CHAMP + "<button>Envoyer</button>"), ["champ", true]);
+    verifier("le badge reste derrière une étiquette flottante",
+      await place(CHAMP + `<label class="flottante">Nom</label><button>Envoyer</button>`),
+      ["flottante", true]);
+    verifier("le badge sort du label qui entoure le champ",
+      await place(`<label class="tour">Nom ${CHAMP}</label><button>Envoyer</button>`),
+      ["tour", true]);
+    verifier("un champ fixe garde le badge en fin de page",
+      await place(`<div style="position:relative;margin:50px"><textarea class="champ" style="position:fixed;top:20px;left:20px;width:300px;height:80px">x</textarea><button>Envoyer</button></div>`),
+      ["DIV", true]);
+    verifier("un éditeur riche garde le badge en fin de parent",
+      await place(`<div style="position:relative"><div class="champ" contenteditable style="width:300px;height:80px">x</div><button class="fin">Envoyer</button></div>`),
+      ["fin", true]);
 
     await ouvrir(pages.configuration);
     await pause();
