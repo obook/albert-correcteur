@@ -6,7 +6,7 @@
 
 L'extension Auguste est en **conformité partielle** avec le RGAA 4.1.2, niveau AA.
 
-Cette évaluation repose sur une lecture du code, des contrastes calculés et des tests au clavier automatisés dans Firefox. Les 106 critères n'ont pas tous été audités et aucun taux de conformité n'est donc annoncé. Aucun essai n'a encore été fait avec un lecteur d'écran.
+Nous avons relu le code, calculé les contrastes et testé le clavier dans Firefox. Nous n'avons pas audité les 106 critères, cette fiche ne donne donc pas de taux de conformité. Il reste à essayer l'extension avec un lecteur d'écran.
 
 ## Technologies
 
@@ -47,7 +47,7 @@ JavaScript, HTML et CSS, avec l'API WebExtensions : Manifest V2 pour Firefox et 
 
 - Dans Firefox et Chromium, les mots soulignés ne reçoivent pas le focus : on passe par le badge.
 - Le contraste des soulignements et du badge dépend du fond de la page visitée.
-- Le contenu et l'accessibilité des sites où Auguste s'affiche ne sont pas couverts par cette déclaration.
+- Cette déclaration ne couvre pas les sites où Auguste s'affiche.
 
 ## À faire
 

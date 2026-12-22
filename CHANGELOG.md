@@ -15,15 +15,16 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 - Le menu Correcteur / Reformuler et le choix du thème étaient inaccessibles au
   clavier.
 - Les boutons "⊘", "✕" et "↻" ont un nom lisible par les lecteurs d'écran.
-- Boutons, croix de fermeture et bordures des champs étaient trop pâles.
+- Les boutons bleus, les croix de fermeture et les bordures des champs étaient
+  trop pâles.
 
 ### Sécurité
 - L'URL de l'API doit être en https://. Le http:// reste accepté vers
-  localhost et 127.0.0.1. Une autre adresse http:// déjà enregistrée ne sert
-  plus : il faut la remplacer dans la configuration.
-- Les champs de carte bancaire, d'IBAN et de code à usage unique ne sont plus
-  envoyés à l'API.
-- Une réponse illisible de l'API n'est plus recopiée dans la console.
+  localhost et 127.0.0.1. Si vous utilisiez une autre adresse http://,
+  remplacez-la dans la configuration.
+- Auguste n'envoie plus à l'API les champs de carte bancaire, d'IBAN et de code
+  à usage unique qu'il reconnaît.
+- Auguste ne recopie plus dans la console les réponses illisibles de l'API.
 
 ## [1.1.0] - 2026-12-21
 

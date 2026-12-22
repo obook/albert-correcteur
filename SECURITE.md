@@ -1,7 +1,7 @@
 # Fiche de sécurité - Auguste
 
 **Date de mise à jour :** 2026-12-22
-**Référentiels :** guide ANSSI de développement sécurisé et règles de développement de la DINUM. Évaluation interne, par lecture du code.
+**Référentiels :** guide ANSSI de développement sécurisé et règles de développement de la DINUM. Nous avons fait cette évaluation nous-mêmes, en relisant le code.
 
 ## Permissions
 
@@ -23,22 +23,22 @@ Sous Firefox et Chromium, les scripts de contenu s'exécutent sur toutes les pag
 ## Réseau
 
 - L'extension n'appelle que l'URL d'API configurée, celle d'Albert par défaut.
-- Cette URL doit être en HTTPS. Le HTTP n'est accepté que vers la machine elle-même. Le contrôle a lieu à l'enregistrement et avant chaque appel (`apiBaseAutorisee`).
+- Cette URL doit être en HTTPS. Auguste n'accepte le HTTP que vers la machine elle-même. Il vérifie l'URL à l'enregistrement et avant chaque appel (`apiBaseAutorisee`).
 - La clé passe dans l'en-tête `Authorization`, jamais dans l'URL.
 - Routes utilisées : `/v1/chat/completions`, `/v1/models`, `/v1/limits` (`/v1/me` en repli) et `/v1/usage`.
-- Aucun CDN, aucun service tiers, aucune télémétrie.
+- L'extension ne contacte aucun service tiers et n'envoie pas de télémétrie.
 - Firefox et Thunderbird cherchent eux-mêmes les mises à jour sur `raw.githubusercontent.com`, puis téléchargent le `.xpi` sur GitHub. Ni texte ni clé n'y sont envoyés.
 
 ## Textes envoyés à l'API
 
-Le texte des champs est envoyé automatiquement pendant la saisie. Le bouton marche/arrêt de la popup suspend toute vérification.
+Auguste envoie le texte des champs à l'API pendant la saisie, sans attendre un clic. Le bouton marche/arrêt de la popup suspend ces envois.
 
-Ne sont pas envoyés :
+Il n'envoie pas :
 
 - les champs autres que le texte (mot de passe, courriel, URL, recherche, nombre) ;
 - les champs `<input>` reconnus comme identifiant, code à usage unique, carte bancaire ou IBAN, d'après `autocomplete`, `id` et `name`.
 
-Limite : un champ sensible que le site ne nomme pas de façon reconnaissable est traité comme un texte ordinaire.
+Limite : si le site ne nomme pas un champ sensible de façon reconnaissable, Auguste le traite comme un texte ordinaire.
 
 ## Stockage
 
@@ -72,8 +72,8 @@ Limites :
 
 - Aucune dépendance dans l'extension livrée. `web-ext`, à version fixée, ne sert qu'à l'envoi à Mozilla.
 - Les identifiants de signature sont dans les secrets GitHub, pas dans le dépôt.
-- Chaque release est testée avant publication et accompagnée des empreintes `SHA256SUMS`.
-- `tests/test-donnees-sensibles.js` vérifie les URL acceptées et les champs exclus. Il n'existe pas de test dédié aux injections.
+- La CI lance les tests avant chaque release et publie les empreintes dans `SHA256SUMS`.
+- `tests/test-donnees-sensibles.js` vérifie les URL acceptées et les champs exclus. Aucun test ne porte sur les injections.
 
 ## Signaler une faille
 
