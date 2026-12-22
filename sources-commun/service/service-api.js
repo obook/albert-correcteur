@@ -265,19 +265,20 @@ async function checkText(text, mode, personaId, langue) {
     const data = await response.json();
     const rawContent = data.choices?.[0]?.message?.content;
     if (typeof rawContent !== "string") {
-      AlbertLog.error("checkText:", mode, "réponse API sans contenu, data=", data);
+      AlbertLog.error("checkText:", mode, "réponse API sans contenu");
       return { error: AlbertI18n.t("erreur.sansContenu") };
     }
     let parsed;
     try {
       parsed = JSON.parse(rawContent);
     } catch (err) {
-      AlbertLog.error("checkText:", mode, "JSON malformé:", err && err.message,
-        "rawContent=", rawContent.slice(0, 500));
+      /* Ni la réponse ni err.message, qui en cite un extrait sous
+         Chromium : elle reprend le texte de l'utilisateur. */
+      AlbertLog.error("checkText:", mode, "JSON malformé, longueur", rawContent.length);
       return { error: AlbertI18n.t("erreur.json") };
     }
     if (!Array.isArray(parsed.corrections)) {
-      AlbertLog.error("checkText:", mode, "corrections manquantes, parsed=", parsed);
+      AlbertLog.error("checkText:", mode, "corrections manquantes");
       return { error: AlbertI18n.t("erreur.sansCorrections") };
     }
     /* Recalibrer les offsets : certains modèles retournent un offset
@@ -399,19 +400,18 @@ async function translateText(text, targetLang) {
     const data = await response.json();
     const rawContent = data.choices?.[0]?.message?.content;
     if (typeof rawContent !== "string") {
-      AlbertLog.error("translateText: réponse API sans contenu, data=", data);
+      AlbertLog.error("translateText: réponse API sans contenu");
       return { error: AlbertI18n.t("erreur.sansContenu") };
     }
     let parsed;
     try {
       parsed = JSON.parse(rawContent);
     } catch (err) {
-      AlbertLog.error("translateText: JSON malformé:", err && err.message,
-        "rawContent=", rawContent.slice(0, 500));
+      AlbertLog.error("translateText: JSON malformé, longueur", rawContent.length);
       return { error: AlbertI18n.t("erreur.json") };
     }
     if (typeof parsed.translation !== "string") {
-      AlbertLog.error("translateText: traduction manquante, parsed=", parsed);
+      AlbertLog.error("translateText: traduction manquante");
       return { error: AlbertI18n.t("erreur.sansTraduction") };
     }
     return {

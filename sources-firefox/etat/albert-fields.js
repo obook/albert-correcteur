@@ -22,22 +22,24 @@
 "use strict";
 
 /**
- * Vérifie si un élément est un champ d'authentification.
+ * Vérifie si un élément est un champ d'authentification ou de paiement.
  *
- * Exclut les champs login et mot de passe pour ne pas envoyer
- * de données sensibles à l'API de correction.
+ * Exclut identifiant, mot de passe, code à usage unique, carte bancaire
+ * et IBAN pour ne pas envoyer de données sensibles à l'API de correction.
  *
  * @param {HTMLElement} el - Élément DOM à tester.
- * @returns {boolean} true si le champ est un champ d'authentification.
+ * @returns {boolean} true si le champ est exclu.
  */
 Albert.isLoginField = function (el) {
   if (!el || !el.tagName || el.tagName.toLowerCase() !== "input") return false;
   const type = (el.type || "text").toLowerCase();
   if (type === "password") return true;
   const ac = (el.autocomplete || "").toLowerCase();
-  if (["username", "current-password", "new-password"].includes(ac)) return true;
+  /* Le jeton peut être précédé d'une section : "billing cc-number". */
+  if (/(^|\s)(username|current-password|new-password|one-time-code|cc-[a-z-]+)(\s|$)/.test(ac)) return true;
   const id = ((el.id || "") + " " + (el.name || "")).toLowerCase();
   if (/\b(login|username|userid|user[-_]?id|user[-_]?name|passwd|password)\b/.test(id)) return true;
+  if (/\b(card[-_]?(number|num|cvc|cvv)|num(ero)?[-_]?carte|cvc|cvv|iban|otp)\b/.test(id)) return true;
   return false;
 };
 

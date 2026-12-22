@@ -35,6 +35,7 @@ Object.assign(globalThis.AlbertI18n.textes.fr, {
   "popup.qrcode": "QR code PayPal pour soutenir Auguste",
   "popup.don": "Auguste est un logiciel libre et gratuit. Si l'extension vous est utile, vous pouvez scanner le QR code avec votre téléphone pour faire un don via PayPal.",
   "popup.aucunModele": "Aucun modèle sélectionné.",
+  "popup.urlRefusee": "URL refusée : elle doit commencer par https://. Le http:// n'est accepté que vers cet ordinateur (localhost, 127.0.0.1).",
   "popup.enregistre": "Configuration enregistrée.",
   "popup.pret": "C'est prêt. Écrivez un texte ou un message : Auguste le vérifie tout seul.",
   "popup.pretRecharger": "C'est prêt. Rechargez les pages déjà ouvertes, puis écrivez un texte : Auguste le vérifie tout seul.",

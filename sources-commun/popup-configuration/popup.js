@@ -114,6 +114,10 @@ form.addEventListener("submit", async (e) => {
 
   const apiKey = apiKeyInput.value.trim();
   const apiBase = apiBaseInput.value.trim() || DEFAULT_API_BASE;
+  if (!apiBaseAutorisee(apiBase)) {
+    showStatus(AlbertI18n.t("popup.urlRefusee"), "err");
+    return;
+  }
 
   let model = modelSelect.value;
 

@@ -50,6 +50,11 @@ const AlbertLog = {
  */
 async function loadConfig() {
   const result = await browser.storage.local.get(["apiKey", "apiBase", "model", "langue"]);
+  /* URL refusée, enregistrée avant ce contrôle : valoir "non configuré"
+     bloque tous les appels, et la popup affiche le motif. */
+  if (result.apiBase && !apiBaseAutorisee(result.apiBase)) {
+    result.apiKey = result.apiBase = result.model = "";
+  }
   return {
     apiKey: result.apiKey || "",
     apiBase: (result.apiBase || DEFAULT_API_BASE).replace(/\/+$/, ""),

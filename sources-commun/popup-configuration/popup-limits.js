@@ -187,6 +187,7 @@ async function fetchAndShowLimits() {
   /* Clé facultative pour un proxy (llm-proxy), qui ajoute la sienne.
      Sans clé ni URL personnalisée, Albert répondrait 401. */
   if (!apiKey && apiBase === DEFAULT_API_BASE) return;
+  if (!apiBaseAutorisee(apiBase)) return;
   try {
     const { status, limits: rawLimits } = await lireLimitesCompte(apiBase,
       apiKey ? { Authorization: `Bearer ${apiKey}` } : {});

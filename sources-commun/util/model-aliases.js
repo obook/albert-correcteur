@@ -31,6 +31,24 @@
    le service worker et dans la popup de configuration. */
 const DEFAULT_API_BASE = "https://albert.api.etalab.gouv.fr";
 
+/**
+ * Indique si la clé et les textes peuvent partir vers cette URL : en HTTPS,
+ * ou en HTTP vers la machine elle-même (llm-proxy, Ollama, LM Studio).
+ *
+ * @param {string} url - URL de l'API.
+ * @returns {boolean}
+ */
+function apiBaseAutorisee(url) {
+  let adresse;
+  try {
+    adresse = new URL(url);
+  } catch {
+    return false;
+  }
+  return adresse.protocol === "https:" || (adresse.protocol === "http:"
+    && ["localhost", "127.0.0.1", "[::1]"].includes(adresse.hostname));
+}
+
 /* Modèle conseillé : présélectionné dans la popup et repli quand le
    modèle enregistré disparaît d'Albert. openweight-medium est nettement
    plus rapide que le large et assez fiable pour la correction courante. */
@@ -204,6 +222,6 @@ function limitsMinimum(rawLimits) {
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     normalizeModelId, limitsForModel, limitsMinimum, lireLimitesCompte,
-    modeleDeRemplacement, DEFAULT_API_BASE, MODELE_CONSEILLE,
+    modeleDeRemplacement, apiBaseAutorisee, DEFAULT_API_BASE, MODELE_CONSEILLE,
   };
 }

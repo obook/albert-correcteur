@@ -35,6 +35,7 @@ Object.assign(globalThis.AlbertI18n.textes.en, {
   "popup.qrcode": "PayPal QR code to support Auguste",
   "popup.don": "Auguste is free software. If you find the extension useful, you can scan the QR code with your phone to donate via PayPal.",
   "popup.aucunModele": "No model selected.",
+  "popup.urlRefusee": "URL refused: it must start with https://. Plain http:// is only accepted for this computer (localhost, 127.0.0.1).",
   "popup.enregistre": "Configuration saved.",
   "popup.pret": "All set. Write a text or a message: Auguste checks it on its own.",
   "popup.pretRecharger": "All set. Reload the pages already open, then write a text: Auguste checks it on its own.",

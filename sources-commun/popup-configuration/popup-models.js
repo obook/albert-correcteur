@@ -201,6 +201,12 @@ async function fetchModels() {
   const apiBase = (document.getElementById("api-base").value.trim()
     || DEFAULT_API_BASE).replace(/\/+$/, "");
 
+  if (!apiBaseAutorisee(apiBase)) {
+    showStatus(AlbertI18n.t("popup.urlRefusee"), "err");
+    remplirListe(AlbertI18n.t("modele.erreurChargement"));
+    return false;
+  }
+
   remplirListe(AlbertI18n.t("modele.chargement"));
 
   try {
