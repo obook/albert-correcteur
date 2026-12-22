@@ -22,7 +22,8 @@
  * Choix conservateur : on n'embarque que des patterns sans ambiguïté
  * contextuelle, pour ne jamais produire de faux positif. Les
  * homophones (a/à, et/est, ou/où, son/sont, on/ont, ce/se) nécessitent
- * une analyse contextuelle plus fine et restent à la charge du modèle.
+ * une analyse contextuelle plus fine et restent à la charge du modèle,
+ * sauf "A quel", "A demain" et "A bientôt" en début de phrase.
  *
  * Auteur : O. Booklage
  * Date : mai 2026
@@ -44,7 +45,7 @@ const VERBES_APRES_CA = "va|vient|fait|marche|ira|fera|donne|reste|tient|tombe";
 
 /*
  * Catalogue des règles. Chaque entrée :
- *   - pattern  : RegExp avec flag /gi, matchant uniquement le mot fautif.
+ *   - pattern  : RegExp avec flag g, matchant uniquement le mot fautif.
  *                Le contexte est validé via lookahead non capturant.
  *   - length   : longueur du mot fautif (sert au champ "length" rendu).
  *   - suggestions / message / type : conformes au format API.
@@ -79,6 +80,15 @@ const REGLES_LOCALES = [
     suggestions: ["ça"],
     message: "Devant un verbe, c'est 'ça' (pronom démonstratif), pas le possessif 'sa'.",
     type: "grammar",
+  },
+  {
+    /* Sans flag i : "Il a quel âge ?" est correct. Début de phrase exigé :
+       "le plan A demain" l'est aussi. */
+    pattern: /(?<=(?:^|[.!?:"(])\s*)A(?=\s+(?:quels?|quelles?|demain|bientôt)(?![\wà-ÿ]))/gm,
+    length: 1,
+    suggestions: ["À"],
+    message: "Il faut la préposition 'À' : les majuscules gardent leur accent.",
+    type: "spelling",
   },
 ];
 

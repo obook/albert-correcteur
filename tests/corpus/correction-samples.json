@@ -232,6 +232,13 @@
       ]
     },
     {
+      "id": "a-majuscule-sans-accent",
+      "text": "A quel endroit ?",
+      "expected": [
+        { "word": "A", "type": "spelling" }
+      ]
+    },
+    {
       "id": "majuscule-debut-correct",
       "text": "Le chat dort sur le canapé.",
       "expected": []

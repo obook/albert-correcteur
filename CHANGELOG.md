@@ -7,6 +7,10 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Corrigé
+- "A quel endroit ?", "A demain" et "A bientôt" en début de phrase n'étaient
+  pas signalés : il faut "À".
+
 ## [1.1.0] - 2026-12-21
 
 ### Ajouté
