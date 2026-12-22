@@ -77,6 +77,6 @@ Limites :
 
 ## Signaler une faille
 
-Ouvrir un [ticket](https://github.com/obook/albert-correcteur/issues) qui demande un contact, sans décrire la faille : les tickets sont publics.
+Utiliser le [signalement privé de GitHub](https://github.com/obook/albert-correcteur/security/advisories/new) (compte GitHub nécessaire). Ne pas ouvrir de ticket : ils sont publics.
 
 En cas de fuite d'une clé API, la révoquer dans son compte Albert puis en enregistrer une nouvelle.
