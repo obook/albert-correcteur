@@ -7,6 +7,8 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+## [1.2.0] - 2026-12-28
+
 ### Ajouté
 - Si Albert ne répond pas après 30 secondes, une notification prévient d'une
   panne possible. Ses boutons ouvrent le choix du modèle et la page d'état

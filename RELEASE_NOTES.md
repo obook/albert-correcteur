@@ -1,13 +1,12 @@
-## Auguste v1.1.0
+## Auguste v1.2.0
 
-Nouveau bouton marche/arrêt, à droite du titre de la fenêtre de réglage. À l'arrêt, Auguste n'envoie plus rien à Albert et le correcteur du navigateur est rétabli.
+Auguste vous prévient quand Albert ne répond pas. La notification propose de changer de modèle ou d'ouvrir la page d'état d'Albert. Si Albert est en panne, Auguste arrête ses envois ; un clic sur le badge relance la vérification.
 
-- La fenêtre de réglage a deux onglets, Connexion et Réglages.
-- Le badge des champs est plus lisible : la coche verte et la croix rouge ne se confondent plus.
-- Dans Firefox, le badge ne reste plus gris quand des fautes sont soulignées.
-- Sur WhatsApp Web, le badge disparaît après l'envoi d'un message.
-- Un mot en capitales sans son accent ("DROLE") est maintenant signalé.
-- La fenêtre de réglage répond de nouveau dans les versions de Chrome antérieures à la 148.
+- La clé et les textes ne partent plus vers une adresse http://, sauf sur votre ordinateur (localhost et 127.0.0.1).
+- Les champs reconnus comme carte bancaire, IBAN ou code à usage unique ne sont plus envoyés.
+- Les corrections s'ouvrent au clavier, avec Entrée ou Espace sur le badge (Firefox et Chromium).
+- "A demain" et "A bientôt" en début de phrase sont maintenant signalés.
+- Les boutons bleus et les bordures des champs sont plus visibles.
 
 ### Téléchargements
 
