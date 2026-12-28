@@ -49,6 +49,7 @@ albert-correcteur/
 
     notification/                         <- Messages temporaires
       toast.js                            <- Toast partagé (icône seulement si ICON_URL défini)
+      panne.js                            <- Notification et arrêt des envois quand Albert est en panne
 
     prompts/                              <- Prompts éditables (fichiers texte)
       correction.txt                      <- Prompt Correcteur (medium et small)
@@ -487,7 +488,7 @@ Les content scripts partagent le namespace `window.Albert` et sont chargés dans
 | 19 | `albert-apply-segments.js` | `correction/` | Recherche d'un nœud texte par offset |
 | 20 | `albert-apply-rich.js` | `correction/` | Éditeurs riches : sélection, événements, repli |
 | 21 | `albert-apply.js` | `correction/` | Orchestration des corrections |
-| 22 | `toast.js` | `notification/ (commun)` | Notification toast, partagée entre les cibles |
+| 22 | `toast.js`, `panne.js` | `notification/ (commun)` | Notification toast, annonce d'une panne d'Albert |
 | 23 | `rolling-window.js` | `verification/ (commun)` | Classe `Albert.RollingWindow` (fenêtre glissante 60 s) |
 | 24 | `albert-limites.js` | `verification/` | Limites rpm/rpd, debounce adaptatif |
 | 25 | `albert-debounce.js` | `verification/` | Double debounce (timer court + timer long) |
@@ -505,7 +506,7 @@ Thunderbird injecte les scripts dans la fenêtre de composition via `tabs.execut
 | 3 | `inner-text.js` | Correspondance offsets innerText <-> nœuds texte (commun) |
 | 4 | `citations.js` | Repérage du texte cité, écarté de la vérification (commun) |
 | 5 | `lang-names.js` | Noms affichables des langues (commun) |
-| 6 | `toast.js` | Notification toast, partagée entre les cibles (commun) |
+| 6 | `toast.js`, `panne.js` | Notification toast, annonce d'une panne d'Albert (commun) |
 | 7 | `compose-badge.js` | Badge (icône fixée dans le coin de l'éditeur) |
 | 8 | `compose-overlay.js` | Soulignements insérés dans le corps du message |
 | 9 | `compose-render.js` | Orchestration du rendu des corrections |

@@ -43,8 +43,10 @@ function fermerToast(toast) {
  *                                sur toutes les cibles, pour qu'un
  *                                portage de code ne produise pas un
  *                                toast invisible ou interminable.
+ * @param {Array<[string, string]>} [actions] - Boutons : libellé et type
+ *                                du message envoyé au script de fond.
  */
-Albert.showToast = function (message, durationMs) {
+Albert.showToast = function (message, durationMs, actions = []) {
   /* Chercher dans le conteneur, pas dans le document : sous shadow DOM
      le toast n'est plus visible depuis document.querySelector. */
   const existant = Albert.uiRoot().querySelector(".albert-toast");
@@ -68,6 +70,22 @@ Albert.showToast = function (message, durationMs) {
   texte.className = "albert-toast-message";
   texte.textContent = message;
   toast.appendChild(texte);
+
+  if (actions.length) {
+    const rangee = document.createElement("span");
+    rangee.className = "albert-toast-actions";
+    for (const [libelle, type] of actions) {
+      const bouton = document.createElement("button");
+      bouton.type = "button";
+      bouton.textContent = libelle;
+      bouton.addEventListener("click", () => {
+        browser.runtime.sendMessage({ type });
+        fermerToast(toast);
+      });
+      rangee.appendChild(bouton);
+    }
+    texte.appendChild(rangee);
+  }
 
   const boutonFermer = document.createElement("button");
   boutonFermer.className = "albert-toast-close";

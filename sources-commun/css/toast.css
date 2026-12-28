@@ -37,6 +37,33 @@
 
 .albert-toast-message {
   flex: 1;
+  white-space: pre-line;
+}
+
+.albert-toast-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.albert-toast-actions button {
+  background: transparent;
+  border: 1px solid #6cb6ff;
+  border-radius: 4px;
+  color: #6cb6ff;
+  cursor: pointer;
+  font: inherit;
+  padding: 4px 8px;
+}
+
+.albert-toast-actions button:hover {
+  background: rgba(108, 182, 255, 0.15);
+}
+
+.albert-toast-actions button:focus-visible {
+  outline: 2px solid #6cb6ff;
+  outline-offset: 1px;
 }
 
 .albert-toast-close {

@@ -154,12 +154,15 @@ Albert.triggerManualCheck = function () {
     }
     /* Forcer une nouvelle requête même si le texte n'a pas changé */
     if (Albert.composeState) Albert.composeState.checkedText = null;
-    Albert.requestCheck(text);
+    /* Après un clic, réafficher l'erreur même si c'est la même. */
+    Albert.lastError = null;
+    Albert.pannePrevenue = false;
+    Albert.requestCheck(text, true);
     return;
   }
 
   /* États ok / has-errors / null : relance manuelle */
   Albert.showToast(AlbertI18n.t("compose.verification"), 3000);
   if (Albert.composeState) Albert.composeState.checkedText = null;
-  Albert.requestCheck(text);
+  Albert.requestCheck(text, true);
 };

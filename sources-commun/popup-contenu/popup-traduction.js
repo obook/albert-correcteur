@@ -25,6 +25,7 @@
  *   - popup-contenu/popup-layout.js (createPopupHeader,
  *                              positionPopupAtClick, initPopupDrag)
  *   - notification/toast.js   (showToast)
+ *   - notification/panne.js   (toastPanne)
  *
  * Auteur : O. Booklage
  * Date : avril 2026
@@ -102,6 +103,10 @@ Albert.doTranslate = async function (texte, langueCible, elements) {
 
   chargement.textContent = "";
 
+  if (reponse && reponse.panne) {
+    Albert.toastPanne(reponse.error);
+    return;
+  }
   if (!reponse || reponse.error) {
     Albert.showToast((reponse && reponse.error) || AlbertI18n.t("traduction.pasDeReponse"), 5000);
     return;

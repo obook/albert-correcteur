@@ -17,9 +17,19 @@
   background: url("../icons/icon-attente.svg") center / contain no-repeat;
 }
 
-.albert-badge.albert-has-errors,
-.albert-badge.albert-error {
+.albert-badge.albert-has-errors {
   background-image: url("../icons/icon-error.svg");
+}
+
+/* Panne d'Albert : encart ambre, comme dans le navigateur. */
+.albert-badge.albert-error {
+  background-color: rgba(217, 119, 6, 0.15);
+}
+
+/* Au clavier, l'anneau de focus de badge-base.css reste visible. */
+.albert-badge.albert-error:not(:focus-visible) {
+  outline: 2px solid #d97706;
+  outline-offset: 1px;
 }
 
 .albert-badge.albert-ok {

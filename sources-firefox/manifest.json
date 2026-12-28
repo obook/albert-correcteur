@@ -106,6 +106,7 @@
         "correction/albert-apply-rich.js",
         "correction/albert-apply.js",
         "notification/toast.js",
+        "notification/panne.js",
         "verification/rolling-window.js",
         "verification/albert-limites.js",
         "verification/albert-debounce.js",

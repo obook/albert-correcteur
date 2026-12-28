@@ -43,6 +43,7 @@ const COMPOSE_JS = [
   "util/citations.js",
   "util/lang-names.js",
   "notification/toast.js",
+  "notification/panne.js",
   "compose/compose-badge.js",
   "compose/compose-overlay.js",
   "compose/compose-render.js",

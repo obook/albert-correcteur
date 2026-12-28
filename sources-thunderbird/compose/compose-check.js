@@ -15,12 +15,18 @@
 
 Albert.pendingAbort = null;
 
-Albert.requestCheck = function (text) {
+/* force : clic sur le badge, seul envoi permis pendant une panne. */
+Albert.requestCheck = function (text, force) {
   const state = Albert.composeState;
   if (!state || !Albert.actif) return;
 
   if (state.checkedText === text) {
     Albert.log("requestCheck ignoré : texte identique au dernier vérifié (", text.length, "car.)");
+    return;
+  }
+
+  if (Albert.panne && !force) {
+    Albert.setBadgeState("error");
     return;
   }
 
@@ -45,12 +51,19 @@ Albert.requestCheck = function (text) {
   Albert.recordRequest();
   Albert.log("requestCheck : envoi au service worker (", text.length, "car.)");
 
-  browser.runtime.sendMessage({ type: "check", text: text, mode: "correction" }).then((result) => {
-    if (controller.signal.aborted) {
+  const lenteur = Albert.surveillerSilence((message) => {
+    if (Albert.pendingAbort === controller) Albert.titrerBadge(message);
+  });
+
+  browser.runtime.sendMessage({
+    type: "check", text: text, mode: "correction",
+  }).finally(() => clearTimeout(lenteur)).then((result) => {
+    /* Requête abandonnée : ne garder que l'annonce d'une panne. */
+    if (controller.signal.aborted && !(result && result.panne)) {
       Albert.log("requestCheck : résultat ignoré (requête abandonnée)");
       return;
     }
-    Albert.pendingAbort = null;
+    if (Albert.pendingAbort === controller) Albert.pendingAbort = null;
 
     Albert.cancelDebounce();
 
@@ -64,17 +77,22 @@ Albert.requestCheck = function (text) {
 
     if (result.error) {
       Albert.warn("requestCheck : erreur API :", result.error, result.retryAfter ? "(retryAfter=" + result.retryAfter + "s)" : "");
+      /* Ne pas réafficher la même erreur à chaque pause de frappe. */
+      const dejaDit = Albert.lastError && Albert.lastError.message === result.error;
       Albert.lastError = { message: result.error, retryAfter: result.retryAfter || null, timestamp: Date.now() };
+      if (result.panne) Albert.suspendre(result.error);
       Albert.setBadgeState("error");
+      if (result.panne) return;
       if (result.retryAfter) {
         Albert.showToast(result.error, result.retryAfter * 1000);
-      } else {
+      } else if (!dejaDit) {
         Albert.showToast(result.error);
       }
       return;
     }
 
     Albert.lastError = null;
+    Albert.finirPanne();
     state.checkedText = text;
 
     /* Les offsets valent pour le texte soumis, amputé des citations :

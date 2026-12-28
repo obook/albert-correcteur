@@ -7,7 +7,22 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Ajouté
+- Si Albert ne répond pas après 30 secondes, une notification prévient d'une
+  panne possible. Ses boutons ouvrent le choix du modèle et la page d'état
+  d'Albert.
+
+### Modifié
+- Quand Albert est en panne, Auguste arrête ses envois automatiques. Un clic
+  sur le badge ambre relance la vérification.
+- Auguste affiche le message de panne de llm-proxy.
+- Auguste distingue un modèle surchargé d'une panne.
+
 ### Corrigé
+- La même erreur s'affichait à chaque vérification.
+- Dans Thunderbird, le badge devenait rouge en cas d'erreur, comme pour une
+  faute. Il est maintenant ambre et explique l'erreur au survol.
+- Le cadre ambre du badge cachait le focus au clavier.
 - "A quel endroit ?", "A demain" et "A bientôt" en début de phrase n'étaient
   pas signalés : il faut "À".
 - Dans Firefox et Chromium, les corrections ne s'ouvraient qu'à la souris.

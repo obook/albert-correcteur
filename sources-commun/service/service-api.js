@@ -91,6 +91,50 @@ function messageErreurReseau(err) {
 }
 
 /**
+ * Réponse à rendre après une erreur HTTP. "panne" arrête les
+ * vérifications automatiques de la page (notification/panne.js).
+ *
+ * @param {Object} config     - Configuration chargée.
+ * @param {string} modele     - Modèle appelé.
+ * @param {Response} response - Réponse reçue.
+ * @param {string} detail     - Corps de la réponse.
+ * @returns {{error: string, panne?: boolean, retryAfter?: number}}
+ */
+function reponseErreurHttp(config, modele, response, detail) {
+  const { status, headers } = response;
+  /* Modèle surchargé : même pause que pour un quota. */
+  if (status === 503 && /too busy/i.test(detail)) {
+    const retryAfter = parseInt(headers.get("Retry-After"), 10) || 30;
+    return {
+      error: AlbertI18n.t("erreur.surcharge", { modele, secondes: retryAfter }),
+      retryAfter,
+    };
+  }
+  /* Message de llm-proxy, reconnu à ses en-têtes. */
+  if (status === 503 && config.apiBase !== DEFAULT_API_BASE
+    && headers.get("x-should-retry") === "false"
+    && (headers.get("Content-Type") || "").startsWith("text/plain")
+    && detail.trim()) {
+    return { error: detail.trim().slice(0, 1000), panne: true };
+  }
+  return { error: messageErreurHttp(status, modele), panne: status >= 500 };
+}
+
+/**
+ * Réponse à rendre après une exception. Un réseau coupé (TypeError)
+ * n'arrête rien : la vérification reprend seule à son retour.
+ *
+ * @param {Error} err - Exception levée pendant l'appel.
+ * @returns {{error: string, panne: boolean}}
+ */
+function reponseException(err) {
+  return {
+    error: messageErreurReseau(err),
+    panne: Boolean(err) && err.name === "TimeoutError",
+  };
+}
+
+/**
  * Ramène une suggestion à une chaîne.
  *
  * Les petits modèles renvoient parfois un objet (ex. { text: "..." },
@@ -258,7 +302,7 @@ async function checkText(text, mode, personaId, langue) {
       if (response.status === 404 && await remplacerModeleDisparu()) {
         return checkText(text, mode, personaId, langue);
       }
-      return { error: messageErreurHttp(response.status, effectiveModel) };
+      return reponseErreurHttp(config, effectiveModel, response, detail);
     }
 
     recordSuccess(config.model);
@@ -329,7 +373,7 @@ async function checkText(text, mode, personaId, langue) {
     return { corrections, lang, duree: Date.now() - debut };
   } catch (err) {
     AlbertLog.error("checkText:", mode, "exception:", err);
-    return { error: messageErreurReseau(err) };
+    return reponseException(err);
   }
 }
 
@@ -393,7 +437,7 @@ async function translateText(text, targetLang) {
       if (response.status === 404 && await remplacerModeleDisparu()) {
         return translateText(text, targetLang);
       }
-      return { error: messageErreurHttp(response.status, effectiveModel) };
+      return reponseErreurHttp(config, effectiveModel, response, detail);
     }
 
     recordSuccess(config.model);
@@ -421,7 +465,7 @@ async function translateText(text, targetLang) {
     };
   } catch (err) {
     AlbertLog.error("translateText: exception:", err);
-    return { error: messageErreurReseau(err) };
+    return reponseException(err);
   }
 }
 

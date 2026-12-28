@@ -45,6 +45,21 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
       .then(sendResponse);
     return true;
   }
+  /* Boutons de la notification de panne. */
+  if (message.type === "ouvrir-configuration") {
+    browser.storage.local.set({ onglet: "onglet-connexion" })
+      .then(() => browser.runtime.openOptionsPage());
+    return;
+  }
+  if (message.type === "ouvrir-etat-albert") {
+    /* Depuis Thunderbird, ouvrir le navigateur. */
+    if (browser.windows && browser.windows.openDefaultBrowser) {
+      browser.windows.openDefaultBrowser(ALBERT_STATUS_URL);
+    } else {
+      browser.tabs.create({ url: ALBERT_STATUS_URL });
+    }
+    return;
+  }
   /* Copie depuis le script de fond : dans le compose Thunderbird, le
      document injecté ne peut pas écrire dans le presse-papiers, ni par
      navigator.clipboard ni par execCommand. Le fond en a le droit avec

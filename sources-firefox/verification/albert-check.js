@@ -23,6 +23,7 @@
  *   - albert-limites.js  (loadLimits, checkRateLimit, recordRequest)
  *   - albert-render.js   (renderCorrections, clearCorrections)
  *   - albert-badge.js    (poserIcone)
+ *   - panne.js           (surveillerSilence, suspendre, finirPanne)
  *
  * Auteur : O. Booklage
  * Date : avril 2026
@@ -41,7 +42,9 @@ Albert.markBadgeApiError = function (el, message) {
   if (!state.badge) return;
   state.badge.classList.remove("albert-loading", "albert-rate-limited");
   state.badge.classList.add("albert-api-error");
-  state.badge.title = AlbertI18n.t("badge.indisponible", { message });
+  state.badge.title = Albert.panne
+    ? AlbertI18n.t("badge.panne", { message })
+    : AlbertI18n.t("badge.indisponible", { message });
   state.badge.setAttribute("aria-label", state.badge.title);
   Albert.poserIcone(state.badge, Albert.ICON_ATTENTE_URL);
 };
@@ -95,6 +98,9 @@ Albert.triggerCheck = async function (el, force) {
   if (force) {
     state.lastCheckedText = null;
     Albert.clearBadgeApiError(el);
+    /* Après un clic, réafficher l'erreur même si c'est la même. */
+    Albert.lastApiError = null;
+    Albert.pannePrevenue = false;
   }
 
   /* Quota atteint : seule une relance manuelle passe, sinon chaque
@@ -102,6 +108,11 @@ Albert.triggerCheck = async function (el, force) {
   if (Albert.rateLimited && !force) return;
 
   if (state.lastCheckedText === text) return;
+
+  if (Albert.panne && !force) {
+    Albert.markBadgeApiError(el, Albert.panne);
+    return;
+  }
 
   /* Verrou par champ posé avant le premier await : sans lui, deux
      appels concurrents (frappe et cycle périodique) se croisent pendant
@@ -168,6 +179,11 @@ Albert._triggerCheckInterne = async function (el, state, text) {
   /* Créer un AbortController pour cette requête */
   const controller = new AbortController();
   state.abortController = controller;
+  const lenteur = Albert.surveillerSilence((message) => {
+    if (!state.badge || state.abortController !== controller) return;
+    state.badge.title = message;
+    state.badge.setAttribute("aria-label", message);
+  });
 
   try {
     Albert.recordRequest();
@@ -176,8 +192,8 @@ Albert._triggerCheckInterne = async function (el, state, text) {
       type: "check", text: checkText, mode: Albert.mode, lang: state.langueChoisie,
     });
 
-    /* Vérifier si la requête a été annulée pendant l'attente */
-    if (controller.signal.aborted) return;
+    /* Requête annulée pendant l'attente : ne garder que l'annonce d'une panne. */
+    if (controller.signal.aborted && !response.panne) return;
 
     if (response.error) {
       console.warn("[Albert]", response.error);
@@ -191,9 +207,14 @@ Albert._triggerCheckInterne = async function (el, state, text) {
         setTimeout(() => { Albert.rateLimited = false; }, delay);
       } else {
         /* Panne API persistante (clé invalide, 5xx, réseau, modèle introuvable...) :
-           afficher un état d'erreur explicite sur le badge et un toast. */
+           afficher l'erreur sur le badge et une seule fois en toast. */
+        const dejaDit = Albert.lastApiError
+          && Albert.lastApiError.message === response.error;
+        if (response.panne) Albert.suspendre(response.error);
+        else if (!dejaDit) {
+          Albert.showToast(AlbertI18n.t("toast.albert", { message: response.error }), 15000);
+        }
         Albert.markBadgeApiError(el, response.error);
-        Albert.showToast(AlbertI18n.t("toast.albert", { message: response.error }), 15000);
       }
       return;
     }
@@ -201,6 +222,7 @@ Albert._triggerCheckInterne = async function (el, state, text) {
     /* Vérification réussie : effacer un éventuel état de panne précédent */
     Albert.clearBadgeApiError(el);
     Albert.lastApiError = null;
+    Albert.finirPanne();
 
     /* Vérifier que le texte n'a pas changé pendant l'appel API */
     if (controller.signal.aborted) return;
@@ -246,6 +268,7 @@ Albert._triggerCheckInterne = async function (el, state, text) {
       }), 15000);
     }
   } finally {
+    clearTimeout(lenteur);
     if (state.abortController === controller) {
       state.abortController = null;
     }

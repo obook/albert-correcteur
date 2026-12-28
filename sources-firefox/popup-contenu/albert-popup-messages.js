@@ -29,7 +29,8 @@ browser.runtime.onMessage.addListener((message) => {
   if (message.type === "reformulateResult") {
     if (message.result.error) {
       Albert.warn("reformulateResult avec erreur :", message.result.error);
-      Albert.showToast(message.result.error, 5000);
+      if (message.result.panne) Albert.toastPanne(message.result.error);
+      else Albert.showToast(message.result.error, 5000);
       return;
     }
     const suggestions = message.result.corrections || [];

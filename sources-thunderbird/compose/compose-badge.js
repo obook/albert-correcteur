@@ -71,6 +71,12 @@ Albert.createBadge = function () {
   return badge;
 };
 
+Albert.titrerBadge = function (titre) {
+  if (!Albert.badge) return;
+  Albert.badge.title = titre;
+  Albert.badge.setAttribute("aria-label", titre);
+};
+
 Albert.setBadgeState = function (state) {
   Albert.badgeState = state || null;
   const badge = Albert.badge;
@@ -80,6 +86,14 @@ Albert.setBadgeState = function (state) {
   /* Le titre d'un résultat ne vaut plus pendant un chargement ou une
      erreur : renderCorrections le repose. */
   if (state !== "ok" && state !== "has-errors") badge.title = "Auguste";
+  badge.setAttribute("aria-label", AlbertI18n.t("badge.cliquer"));
+  if (state !== "error") return;
+  if (Albert.panne) {
+    Albert.titrerBadge(AlbertI18n.t("badge.panne", { message: Albert.panne }));
+  } else if (Albert.lastError) {
+    Albert.titrerBadge(AlbertI18n.t("badge.indisponible",
+      { message: Albert.lastError.message }));
+  }
 };
 
 Albert.removeBadge = function () {

@@ -41,6 +41,7 @@ const MESSAGE_JS = [
   "util/popup-focus.js",
   "popup-contenu/popup-layout.js",
   "notification/toast.js",
+  "notification/panne.js",
   "util/stats.js",
   "popup-contenu/popup-traduction.js",
   "message/message-affichage.js",
