@@ -44,3 +44,24 @@ puces sans case sont des constats, il n'y a rien à y exécuter.
   - La commande `sign` a changé en version 8. Les options à passer pour le canal `unlisted` sont à confirmer.
   - [ ] Lire les notes de version de `web-ext` 8 pour la commande `sign`.
   - [ ] Essayer sur une version de test avant une vraie publication : une erreur bloquerait le `.xpi` Firefox.
+
+- [ ] **R11.** Retirer les secondes des noms de modèles.
+  - "Approfondi, ≈ 30 s" date du 2026-11-18. Le 2026-12-31, le large répondait en 4 à 5 s, le medium en 5 à 6 s et le small en moins de 1 s (deux essais chacun, via llm-proxy).
+  - [ ] Garder "Rapide", "Équilibré" et "Approfondi" dans les clés `modele.*` des quatre langues.
+
+- [ ] **R12.** Vérifier quel modèle recommander.
+  - Le small est environ six fois plus rapide que le medium. On ne sait pas s'il trouve autant de fautes.
+  - [ ] Comparer small, medium et large avec `tests/run-correction-corpus.sh`.
+  - [ ] Refaire les mesures de vitesse un jour ouvré : elles dépendent de la charge d'Albert.
+  - [ ] Changer `MODELE_CONSEILLE` (`sources-commun/util/model-aliases.js`) seulement si les résultats le justifient.
+
+- [ ] **R13.** Finir la popup de configuration.
+  - [ ] Pouvoir annuler le retrait d'un mot ignoré.
+  - [ ] Pouvoir afficher la clé saisie, pour repérer un collage incomplet.
+  - [ ] Avec un autre serveur qu'Albert, dire que la clé est facultative.
+  - [ ] Ajouter le lien "État du service" quand Albert ne répond pas.
+
+- [ ] **R14.** Terminer la publication de la 1.3.0.
+  - [ ] Remplacer les captures de l'ancienne popup sur le Chrome Web Store.
+  - [ ] Cocher "Sponsorships" dans les réglages du dépôt GitHub pour afficher le bouton Sponsor.
+  - [ ] Choisir entre "Albert API" et "IA Albert" dans le README, le site et la description de l'extension. La popup écrit "Albert API".
