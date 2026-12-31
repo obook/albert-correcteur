@@ -29,7 +29,6 @@ Object.assign(globalThis.AlbertI18n.textes.de, {
   "popup.reglages": "Einstellungen",
   "popup.connexion": "Verbindung",
   "popup.retour": "Zurück",
-  "popup.version": "Version {version}",
   "popup.nouvelOnglet": "(neuer Tab)",
   "popup.obtenirCle": "Schlüssel erhalten",
   "popup.cleReservee": "Nur für Bedienstete des französischen Staates.",

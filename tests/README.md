@@ -27,7 +27,7 @@ Les suites simulent les réponses d'Albert et restent au vert quand Albert chang
 | Fichier | Tests | Ce qui est vérifié |
 |---------|-------|--------------------|
 | `test-structure.js` | 62 | Arborescence du projet, manifest.json (permissions, icônes, scripts), dossiers métier, fichiers supprimés, licence |
-| `test-ecrans.js` | 71 | Popup de configuration dans Firefox : première ouverture, états de la connexion, enregistrement, réglages, site ouvert |
+| `test-ecrans.js` | 72 | Popup de configuration dans Firefox : première ouverture, états de la connexion, enregistrement, réglages, site ouvert |
 | `test-contrastes.js` | 4 | Contrastes des textes et des composants de la popup de configuration, dans les deux thèmes |
 | `test-taille-texte.js` | 12 | Réglage de la taille du texte dans Firefox : bornes, mémorisation, popup et notification, défilement |
 | `test-parse-rate-limit-429.js` | 25 | Lecture du Retry-After (en-tête HTTP, champ JSON `retry_after`, message texte), limite journalière alignée sur minuit UTC, type de limite (rpm/rpd/tpm/tpd), message affiché |

@@ -29,7 +29,6 @@ Object.assign(globalThis.AlbertI18n.textes.en, {
   "popup.reglages": "Settings",
   "popup.connexion": "Connection",
   "popup.retour": "Back",
-  "popup.version": "Version {version}",
   "popup.nouvelOnglet": "(new tab)",
   "popup.obtenirCle": "Get a key",
   "popup.cleReservee": "For French State employees only.",

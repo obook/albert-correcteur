@@ -29,7 +29,6 @@ Object.assign(globalThis.AlbertI18n.textes.es, {
   "popup.reglages": "Ajustes",
   "popup.connexion": "Conexión",
   "popup.retour": "Volver",
-  "popup.version": "Versión {version}",
   "popup.nouvelOnglet": "(nueva pestaña)",
   "popup.obtenirCle": "Obtener una clave",
   "popup.cleReservee": "Reservada a los agentes del Estado francés.",

@@ -161,8 +161,8 @@ browser.storage.onChanged.addListener((changements) => {
 
 AlbertI18n.pret.then(async () => {
   AlbertI18n.appliquer(document);
-  document.getElementById("version").textContent = AlbertI18n.t("popup.version",
-    { version: browser.runtime.getManifest().version });
+  document.getElementById("version").textContent =
+    browser.runtime.getManifest().version;
   afficherStats();
   const { apiKey, apiBase, model, actif, ecranDemande } =
     await browser.storage.local.get(

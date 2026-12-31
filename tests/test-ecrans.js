@@ -382,10 +382,11 @@ lancerSuite("=== Écrans de la popup ===", {
   /* --- Réglages --- */
   await charger("enService");
   verifier("l'accueil ne montre aucun réglage", await visible("langues"), false);
+  verifier("la version est à côté du nom", [await texte("titre"), await visible("version")],
+    ["Auguste 0", true]);
   await cliquer("reglages");
-  verifier("Réglages : la liste et la version, focus sur Retour",
-    [await visible("langues"), await texte("version"), await focus()],
-    [true, "Version 0", "retour"]);
+  verifier("Réglages : la liste, focus sur Retour",
+    [await visible("langues"), await focus()], [true, "retour"]);
   verifier("mots ignorés : total et ordre alphabétique", [await texte("mots-total"),
     await lire(`[...document.querySelectorAll("#ignored-words .etiquette")]
       .map((e) => e.firstChild.textContent)`)],

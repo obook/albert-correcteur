@@ -29,7 +29,6 @@ Object.assign(globalThis.AlbertI18n.textes.fr, {
   "popup.reglages": "Réglages",
   "popup.connexion": "Connexion",
   "popup.retour": "Retour",
-  "popup.version": "Version {version}",
   "popup.nouvelOnglet": "(nouvel onglet)",
   "popup.obtenirCle": "Obtenir une clé",
   "popup.cleReservee": "Réservée aux agents de l'État.",
