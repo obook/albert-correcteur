@@ -18,16 +18,9 @@ puces sans case sont des constats, il n'y a rien à y exécuter.
   - [ ] Ramener les offsets vers le champ dans `albert-check.js`, en vérifiant l'interaction avec le chemin incrémental.
   - [ ] Vérifier sur un vrai Zimbra que les marqueurs sont bien ceux attendus : ils n'ont été observés que dans la documentation, pas sur une instance.
 
-- [ ] **R05.** Désactiver Auguste sur un site, depuis la popup (Firefox et Chromium).
-  - Le marche/arrêt vaut pour tous les sites. Or le texte d'un champ part vers Albert dès que le champ reçoit le focus, y compris là où l'on saisit des données d'élèves ou de santé.
-  - `Albert.basculer()` (`sources-firefox/demarrage/albert-main.js`) sait déjà tout retirer d'une page et tout y remettre.
-  - [ ] Ajouter le bouton "Ne pas vérifier sur ce site" et la liste des sites exclus dans l'onglet Réglages.
-  - [ ] Trouver comment la popup connaît le site : Firefox et Chromium n'ont pas la permission `activeTab`.
-  - [ ] Décider du cas des iframes : site de la page ou site du cadre.
-
 - [ ] **R06.** Réglage "Vérification automatique / au clic sur le badge".
   - Au clic, rien ne part vers Albert sans action de l'utilisateur et le quota dure plus longtemps.
-  - À faire avec R05, les deux répondent à la même attente de confidentialité.
+  - Complète "Vérifier sur ce site", qui répond à la même attente de confidentialité.
   - [ ] Couper en mode "au clic" les vérifications au focus, à la frappe, au collage et le cycle périodique.
   - [ ] Garder le badge gris tant que le texte n'est pas vérifié.
 

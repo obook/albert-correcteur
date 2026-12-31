@@ -51,6 +51,7 @@ window.browser = {
     getURL: (f) => "${pathToFileURL(COMMUN).href}/" + f,
     onMessage: { addListener() {} },
     sendMessage: async (m) => {
+      if (m.type === "sitePage") return stockage.pageMuette ? null : "exemple.gouv.fr";
       if (m.type !== "check") return null;
       verifications++;
       return { lang: "fr", corrections: [{ offset: 0, length: 5,
@@ -105,16 +106,23 @@ const releve = () => ({
 const pause = () => new Promise((resolve) => setTimeout(resolve, 500));
 
 lancerSuite("=== Bouton marche/arrêt ===", {
-  popup: pagePopup({}),
-  popupArret: pagePopup({ actif: false }),
+  popup: pagePopup({ apiBase: "http://127.0.0.1:9" }),
+  popupArret: pagePopup({ apiBase: "http://127.0.0.1:9", actif: false }),
   web: pageWeb({}),
   webArret: pageWeb({ actif: false }),
+  webExclu: pageWeb({ sitesExclus: [""] }),
+  cadres: "<!doctype html>" + [{ sitesExclus: ["exemple.gouv.fr"] },
+    { sitesExclus: ["autre.fr"] },
+    { sitesExclus: ["exemple.gouv.fr"], pageMuette: true }]
+    .map((stockage) => `<iframe srcdoc="${pageWeb(stockage)
+      .replaceAll("&", "&amp;").replaceAll('"', "&quot;")}"></iframe>`).join(""),
   compose: pageCompose({}),
   composeArret: pageCompose({ actif: false }),
 }, async ({ ouvrir, lire, centre, souris }, pages) => {
   const etatPopup = () => lire(`{
-    presse: marche.getAttribute("aria-pressed"),
-    libelle: !etat.hidden, stocke: stockage.actif ?? null }`);
+    presse: marche.getAttribute("aria-checked"),
+    libelle: document.getElementById("etat-titre").textContent === "À l'arrêt",
+    stocke: stockage.actif ?? null }`);
 
   await ouvrir(pages.popup);
   await pause();
@@ -171,6 +179,30 @@ lancerSuite("=== Bouton marche/arrêt ===", {
   verifier("page : ouverte à l'arrêt, rien ne se lance",
     await lire("releve()"),
     { badges: 0, soulignes: false, natif: [null, "true"], verifications: 0 });
+
+  /* Une page file:// n'a pas de nom de site : "" l'exclut. */
+  await ouvrir(pages.webExclu);
+  await souris(await centre("#a"));
+  await pause();
+  verifier("site exclu : rien ne se lance",
+    await lire("releve()"),
+    { badges: 0, soulignes: false, natif: [null, "true"], verifications: 0 });
+  await lire("void browser.storage.local.set({ sitesExclus: [] }) ?? 0");
+  await pause();
+  verifier("site rétabli : la vérification reprend sans recharger",
+    await lire("[Albert.actif, releve().badges]"), [true, 1]);
+  await lire(`void browser.storage.local.set({ sitesExclus: [""] }) ?? 0`);
+  await pause();
+  verifier("site exclu pendant l'usage : tout disparaît",
+    await lire("[Albert.actif, releve().badges, releve().soulignes]"), [false, 0, false]);
+
+  await ouvrir(pages.cadres);
+  await pause();
+  verifier("un cadre intégré suit le site de la page, pas le sien",
+    await lire("[frames[0].Albert.actif, frames[1].Albert.actif]"), [false, true]);
+  await new Promise((resolve) => setTimeout(resolve, 5500));
+  verifier("un cadre qui ne connaît pas son site ne vérifie rien",
+    await lire("!!frames[2].Albert.actif"), false);
 
   const texte = "Cette texte est assez long.";
   await ouvrir(pages.compose);

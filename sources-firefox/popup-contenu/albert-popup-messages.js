@@ -6,6 +6,7 @@
  *   - reformulateLoading  → toast « Reformulation en cours… »
  *   - reformulateResult   → showReformulationPopup()
  *   - translateGetSelection → showTranslationPopup()
+ *   - donnerSite          → réponse : site de la page
  *
  * Ces messages sont déclenchés par les menus contextuels
  * "Reformuler avec Auguste" et "Traduire avec Auguste".
@@ -17,9 +18,15 @@
 
 "use strict";
 
-browser.runtime.onMessage.addListener((message) => {
+browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
   Albert.log("onMessage:", message.type,
     window.top !== window ? "(iframe " + location.href + ")" : "");
+
+  /* Demandé par la popup de configuration et par les cadres intégrés. */
+  if (message.type === "donnerSite") {
+    sendResponse(location.host);
+    return;
+  }
 
   if (message.type === "reformulateLoading") {
     Albert.showToast(AlbertI18n.t("toast.reformulationEnCours"), 300000);

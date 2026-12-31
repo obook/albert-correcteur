@@ -47,9 +47,9 @@ function chargerPopupLimits(reponses) {
   const alias = fs.readFileSync(
     path.join(racine, "util", "model-aliases.js"), "utf8"
   );
-  const limits = fs.readFileSync(
-    path.join(racine, "popup-configuration", "popup-limits.js"), "utf8"
-  );
+  /* popup-etat.js fournit saisie(). */
+  const limits = ["popup-etat.js", "popup-limits.js"].map((f) => fs.readFileSync(
+    path.join(racine, "popup-configuration", f), "utf8")).join("\n");
 
   const elements = {};
   for (const id of ["limits-section", "limits-info", "api-key", "api-base", "model"]) {
@@ -159,7 +159,7 @@ async function main() {
 
   await test("Motif affiché si /v1/me échoue", async () => {
     const { fetchAndShowLimits, elements } = chargerPopupLimits({
-      "/v1/me": { ok: false, status: 401, body: {} },
+      "/v1/me": { ok: false, status: 503, body: {} },
     });
     elements["api-key"].value = "sk-test";
     elements["limits-section"].hidden = true;
@@ -167,8 +167,19 @@ async function main() {
     await fetchAndShowLimits();
 
     assert.strictEqual(elements["limits-section"].hidden, false);
-    assert.ok(elements["limits-info"].textContent.includes("401"),
+    assert.ok(elements["limits-info"].textContent.includes("503"),
       "le code HTTP doit apparaître");
+  });
+
+  await test("Clé refusée : section masquée, le bloc d'état le dit déjà", async () => {
+    const { fetchAndShowLimits, elements } = chargerPopupLimits({
+      "/v1/me": { ok: false, status: 401, body: {} },
+    });
+    elements["api-key"].value = "sk-test";
+
+    await fetchAndShowLimits();
+
+    assert.strictEqual(elements["limits-section"].hidden, true);
   });
 
   await test("Endpoint sans /v1/me : message dédié, pas d'erreur", async () => {

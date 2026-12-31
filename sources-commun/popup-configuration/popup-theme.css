@@ -5,93 +5,45 @@
  * Le thème est appliqué via l'attribut data-theme sur <html> par
  * popup-theme.js (lecture de browser.storage.local.popupTheme).
  *
+ * Le bleu est celui du logo, le rouge est réservé aux problèmes.
+ * tests/test-contrastes.js vérifie les contrastes des deux thèmes.
+ *
  * Auteur : O. Booklage
  * Date : mai 2026
  * Licence : MIT
  */
 
 :root {
-  /* Thème clair (défaut) */
-  --pop-bg: #fff;
-  --pop-text: #333;
-  --pop-text-muted: #555;
-  --pop-text-faint: #717171;
-  --pop-text-dim: #6e6e6e;
-  --pop-text-soft: #444;
-  --pop-link: #000091;
-  --pop-link-hover: #0000b8;
-  --pop-link-tint: rgba(0, 0, 145, 0.2);
-  --pop-input-bg: #fff;
-  --pop-input-border: #8c8c8c;
-  --pop-logo-bg: transparent;
-  --pop-back-hover: #f0f0f0;
-  --pop-section-bg: #f6f6f6;
-  --pop-section-hover: #eee;
-  --pop-button-bg: #000091;
-  --pop-button-text: #fff;
-  --pop-button-hover: #0000b8;
-  --pop-footer-border: #eee;
-  --pop-separator: #767676;
-  --pop-tier-border: #ddd;
-  --pop-status-ok: #1e7e45;
-  --pop-status-err: #c0392b;
-  --pop-tag-bg: #f0f0f0;
-  --pop-tag-button: #595959;
-  --pop-preview-border: #ddd;
+  /* Thème clair (défaut). page porte les blocs, fond les remplit.
+     color-scheme accorde les barres de défilement et les listes. */
+  color-scheme: light;
+  --pop-page: #eff0f5;
+  --pop-fond: #fff;
+  --pop-texte: #1d1f2b;
+  --pop-texte-doux: #5a5e70;
+  --pop-trait: #e6e7ee;
+  --pop-bord: #7c8093;
+  --pop-champ: #f0f1f6;
+  --pop-actif: #2845c1;
+  --pop-sur-actif: #fff;
+  --pop-teinte: #e8ecfb;
+  --pop-probleme: #b3261e;
+  --pop-teinte-probleme: #fbe9e7;
 }
 
 :root[data-theme="dark"] {
   /* Thème sombre */
-  --pop-bg: #1e1e2e;
-  --pop-text: #e0e0e0;
-  --pop-text-muted: #aaa;
-  --pop-text-faint: #888;
-  --pop-text-dim: #999;
-  --pop-text-soft: #bbb;
-  --pop-link: #6cb6ff;
-  --pop-link-hover: #8ec5ff;
-  --pop-link-tint: rgba(108, 182, 255, 0.25);
-  --pop-input-bg: #272738;
-  --pop-input-border: #8a8a9a;
-  /* Les logos d'éditeur sont dessinés pour un fond clair (OpenAI en noir). */
-  --pop-logo-bg: #e8e8ee;
-  --pop-back-hover: #2a2a3c;
-  --pop-section-bg: #272738;
-  --pop-section-hover: #2f2f44;
-  --pop-button-bg: #2563eb;
-  --pop-button-text: #fff;
-  --pop-button-hover: #1d4ed8;
-  --pop-footer-border: #3a3a4a;
-  --pop-separator: #8a8a9a;
-  --pop-tier-border: #3a3a4a;
-  --pop-status-ok: #4ade80;
-  --pop-status-err: #f87171;
-  --pop-tag-bg: #272738;
-  --pop-tag-button: #aaa;
-  --pop-preview-border: #4a4a5a;
-}
-
-body {
-  background: var(--pop-bg);
-}
-
-/* Champs de saisie des deux onglets. */
-input[type="text"],
-input[type="password"],
-input[type="url"],
-select {
-  width: 100%;
-  padding: 7px 10px;
-  border: 1px solid var(--pop-input-border);
-  border-radius: 4px;
-  font-size: calc(13px * var(--albert-police, 1));
-  font-family: inherit;
-  background: var(--pop-input-bg);
-  color: var(--pop-text);
-}
-
-input:focus,
-select:focus {
-  outline: 2px solid var(--pop-link);
-  outline-offset: -1px;
+  color-scheme: dark;
+  --pop-page: #15161d;
+  --pop-fond: #1e1f29;
+  --pop-texte: #eceef6;
+  --pop-texte-doux: #b1b5c6;
+  --pop-trait: #323443;
+  --pop-bord: #858a9f;
+  --pop-champ: #2a2c39;
+  --pop-actif: #9db2ff;
+  --pop-sur-actif: #141933;
+  --pop-teinte: #2c335a;
+  --pop-probleme: #ffa198;
+  --pop-teinte-probleme: #4a2a2c;
 }

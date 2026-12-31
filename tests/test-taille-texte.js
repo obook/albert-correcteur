@@ -106,35 +106,43 @@ async function derouler({ ouvrir, lire, centre, souris }, adresses) {
     }
   };
 
-  /* Sans clé enregistrée, la popup s'ouvre sur l'autre onglet. */
+  /* Sans adresse enregistrée, la popup demande la clé et cache les
+     réglages. */
   const ouvrirReglages = async () => {
     await ouvrir(adresses.reglages);
+    await lire(`void browser.storage.local.set({ apiBase: "http://127.0.0.1:9" }) || 1`);
+    await ouvrir(adresses.reglages);
     await pause();
-    await cliquer("onglet-reglages");
+    await cliquer("reglages");
   };
 
   await ouvrirReglages();
-  await verifierBientot("100 % par défaut", etat, ["100 %", "13px", "false", "false"]);
+  await verifierBientot("100 % par défaut", etat, ["100 %", "14px", "false", "false"]);
+  verifier("à 100 %, rien à réinitialiser",
+    await lire(`document.getElementById("taille-raz").hidden`), true);
 
   await cliquer("taille-plus", 2);
   await verifierBientot("+ agrandit la page de réglages",
-    etat, ["120 %", "15.6px", "false", "false"]);
+    etat, ["120 %", "16.8px", "false", "false"]);
 
   await ouvrirReglages();
   await verifierBientot("le choix est retrouvé à la réouverture",
-    etat, ["120 %", "15.6px", "false", "false"]);
+    etat, ["120 %", "16.8px", "false", "false"]);
 
   await cliquer("taille-raz");
   await verifierBientot("Réinitialiser revient à 100 %",
-    etat, ["100 %", "13px", "false", "false"]);
+    etat, ["100 %", "14px", "false", "false"]);
 
   await cliquer("taille-moins", 2);
-  await verifierBientot("- s'arrête à 90 %", etat, ["90 %", "11.7px", "true", "false"]);
+  await verifierBientot("- s'arrête à 90 %", etat, ["90 %", "12.6px", "true", "false"]);
 
   await cliquer("taille-plus", 12);
-  await verifierBientot("+ s'arrête à 200 %", etat, ["200 %", "26px", "false", "true"]);
-  await verifierBientot("à 200 %, rien ne dépasse de la page de réglages",
-    () => lire("document.body.scrollWidth <= document.body.clientWidth"), true);
+  await verifierBientot("+ s'arrête à 200 %", etat, ["200 %", "28px", "false", "true"]);
+  await verifierBientot("à 200 %, rien ne dépasse, sur aucun écran",
+    () => lire(`["premiere", "accueil", "reglages", "connexion", "soutien"].filter((e) => {
+      afficherEcran(e);
+      return document.body.scrollWidth > document.body.clientWidth;
+    })`), []);
 
   /* Les deux pages partagent leur localStorage. */
   await lire("localStorage.clear() || 1");

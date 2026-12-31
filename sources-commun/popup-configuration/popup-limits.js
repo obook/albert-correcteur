@@ -160,7 +160,7 @@ async function fetchDailyUsageForModel(apiBase, apiKey, noms) {
 }
 
 /**
- * Affiche un message unique dans la section, et la déplie.
+ * Affiche un message unique dans la section, laissée repliée.
  *
  * Un échec muet était indiscernable d'une extension cassée : la section
  * disparaissait sans dire pourquoi.
@@ -170,19 +170,59 @@ async function fetchDailyUsageForModel(apiBase, apiKey, noms) {
 function showLimitsMessage(texte) {
   limitsInfo.textContent = texte;
   limitsSection.hidden = false;
-  limitsSection.open = true;
 }
+
+/* Titre d'une partie du détail. */
+function ajouterTitre(texte) {
+  const titre = document.createElement("div");
+  titre.className = "tier-section-title";
+  titre.textContent = texte;
+  limitsInfo.appendChild(titre);
+}
+
+/* Une ligne "libellé, valeur" du détail. */
+function ajouterLigne(type, valeur) {
+  const ligne = document.createElement("div");
+  ligne.className = "limit-row";
+  const libelle = document.createElement("span");
+  libelle.textContent = LIMIT_LABELS[type] || type;
+  const nombre = document.createElement("span");
+  nombre.className = "limit-value";
+  nombre.textContent = valeur;
+  ligne.appendChild(libelle);
+  ligne.appendChild(nombre);
+  limitsInfo.appendChild(ligne);
+}
+
+/**
+ * Affiche la jauge des requêtes du jour, au-dessus du détail replié.
+ *
+ * @param {number} utilise - Requêtes envoyées depuis minuit UTC.
+ * @param {number} plafond - Requêtes permises par jour.
+ */
+function afficherJauge(utilise, plafond) {
+  const jauge = document.getElementById("usage-jauge");
+  jauge.max = plafond;
+  jauge.value = Math.min(utilise, plafond);
+  document.getElementById("usage-texte").textContent = AlbertI18n.tn("limites.jauge",
+    utilise, { n:formatLimitValue(utilise), max: formatLimitValue(plafond) });
+  document.getElementById("usage").hidden = false;
+}
+
+let derniereLectureLimites = 0;
 
 /**
  * Récupère et affiche les limites du compte dans la section dédiée.
  *
  * Deux sections : limites du compte, usage journalier réel pour le
- * modèle sélectionné.
+ * modèle sélectionné. Deux lectures peuvent se croiser quand on change
+ * vite de modèle : seule la dernière lancée s'affiche.
  */
 async function fetchAndShowLimits() {
-  const apiKey = document.getElementById("api-key").value.trim();
-  const apiBase = (document.getElementById("api-base").value.trim()
-    || DEFAULT_API_BASE).replace(/\/+$/, "");
+  const lecture = ++derniereLectureLimites;
+  const depassee = () => lecture !== derniereLectureLimites;
+  const { cle: apiKey, base: apiBase } = saisie();
+  document.getElementById("usage").hidden = true;
 
   /* Clé facultative pour un proxy (llm-proxy), qui ajoute la sienne.
      Sans clé ni URL personnalisée, Albert répondrait 401. */
@@ -191,6 +231,12 @@ async function fetchAndShowLimits() {
   try {
     const { status, limits: rawLimits } = await lireLimitesCompte(apiBase,
       apiKey ? { Authorization: `Bearer ${apiKey}` } : {});
+    if (depassee()) return;
+    if (status === 401 || status === 403) {
+      /* Le bloc d'état dit déjà que la clé est refusée. */
+      limitsSection.hidden = true;
+      return;
+    }
     if (status !== 200) {
       /* Ces routes sont propres à Albert : un endpoint compatible OpenAI
          répond 404 sans que rien ne soit en panne. */
@@ -208,6 +254,7 @@ async function fetchAndShowLimits() {
     const modelSelect = document.getElementById("model");
     const selectedModel = modelSelect ? modelSelect.value : "";
     const models = await listerModelesApi(apiBase, apiKey);
+    if (depassee()) return;
 
     /*
      * Les plafonds du modèle choisi, rattachés par [[limitsForModel]].
@@ -218,28 +265,10 @@ async function fetchAndShowLimits() {
     const merged = parModele || limitsMinimum(rawLimits);
 
     limitsInfo.textContent = "";
-    const titre = document.createElement("div");
-    titre.className = "tier-section-title";
-    titre.textContent = parModele
-      ? AlbertI18n.t("limites.plafondsModele")
-      : AlbertI18n.t("limites.plusBas");
-    limitsInfo.appendChild(titre);
-
+    ajouterTitre(AlbertI18n.t(parModele
+      ? "limites.plafondsModele" : "limites.plusBas"));
     for (const [type, value] of Object.entries(merged)) {
-      const label = LIMIT_LABELS[type] || type;
-      const display = formatLimitValue(value);
-      const cls = value === null
-        ? "limit-value unlimited" : "limit-value";
-      const row = document.createElement("div");
-      row.className = "limit-row";
-      const labelSpan = document.createElement("span");
-      labelSpan.textContent = label;
-      const valueSpan = document.createElement("span");
-      valueSpan.className = cls;
-      valueSpan.textContent = display;
-      row.appendChild(labelSpan);
-      row.appendChild(valueSpan);
-      limitsInfo.appendChild(row);
+      ajouterLigne(type, formatLimitValue(value));
     }
 
     /*
@@ -250,29 +279,15 @@ async function fetchAndShowLimits() {
     if (selectedModel) {
       const noms = modelNames(models, selectedModel);
       const usage = await fetchDailyUsageForModel(apiBase, apiKey, noms);
+      if (depassee()) return;
       if (usage) {
-        const usageTitle = document.createElement("div");
-        usageTitle.className = "tier-section-title";
-        usageTitle.textContent = AlbertI18n.t("limites.usage");
-        limitsInfo.appendChild(usageTitle);
-
-        const usageRow = document.createElement("div");
-        usageRow.className = "tier-grid usage-grid";
-        const rpdLimit = merged.rpd;
-        const tpdLimit = merged.tpd;
-        const rpdText = rpdLimit
-          ? `rpd ${formatLimitValue(usage.rpdUsed)} / ${formatLimitValue(rpdLimit)}`
-          : `rpd ${formatLimitValue(usage.rpdUsed)}`;
-        const tpdText = tpdLimit
-          ? `tpd ${formatLimitValue(usage.tpdUsed)} / ${formatLimitValue(tpdLimit)}`
-          : `tpd ${formatLimitValue(usage.tpdUsed)}`;
-        for (const text of [rpdText, tpdText]) {
-          const cell = document.createElement("span");
-          cell.className = "tier-cell";
-          cell.textContent = text;
-          usageRow.appendChild(cell);
+        /* Le plafond d'un autre modèle fausserait la jauge. */
+        if (parModele && merged.rpd) afficherJauge(usage.rpdUsed, merged.rpd);
+        ajouterTitre(AlbertI18n.t("limites.usage"));
+        for (const [type, utilise] of [["rpd", usage.rpdUsed], ["tpd", usage.tpdUsed]]) {
+          const plafond = merged[type] ? " / " + formatLimitValue(merged[type]) : "";
+          ajouterLigne(type, formatLimitValue(utilise) + plafond);
         }
-        limitsInfo.appendChild(usageRow);
       }
     }
 
@@ -280,6 +295,7 @@ async function fetchAndShowLimits() {
        ne suffit pas, la règle UA [hidden] est en !important. */
     limitsSection.hidden = false;
   } catch (err) {
+    if (depassee()) return;
     showLimitsMessage(AlbertI18n.t("limites.indisponibles", { detail: err.message }));
   }
 }

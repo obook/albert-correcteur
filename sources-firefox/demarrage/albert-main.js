@@ -287,17 +287,45 @@ document.addEventListener("focusin", (e) => {
 // ===============================================================
 //  DÉMARRAGE
 // ===============================================================
+/* Site de la page entière, null s'il reste inconnu. Un cadre intégré ne
+   peut pas le lire : il le demande, en insistant car la page peut être
+   prête après lui. Une page file:// a pour site "". */
+async function siteDeLaPage() {
+  if (window.top === window) return location.host;
+  for (let i = 0; i < 10; i++) {
+    const site = await browser.runtime.sendMessage({ type: "sitePage" })
+      .catch(() => null);
+    if (typeof site === "string") return site;
+    await new Promise((resolve) => setTimeout(resolve, 500));
+  }
+  return null;
+}
+
+let derniereLecture = 0;
+
 /* Après la lecture de la langue : un champ qui a déjà le focus reçoit
    son badge dès ce balayage, avec son infobulle. */
-function lireMarche() {
-  Promise.all([AlbertI18n.pret, browser.storage.local.get("actif")])
-    .then(([, { actif = true }]) => Albert.basculer(actif));
+async function lireMarche() {
+  const lecture = ++derniereLecture;
+  const [{ actif = true, sitesExclus = [] }] = await Promise.all([
+    browser.storage.local.get(["actif", "sitesExclus"]), AlbertI18n.pret]);
+  let permis = actif;
+  if (actif && sitesExclus.length > 0) {
+    const site = await siteDeLaPage();
+    /* Site inconnu : dans le doute, ne rien envoyer. */
+    permis = site !== null && !sitesExclus.includes(site);
+  }
+  /* Un réglage plus récent a pu arriver pendant l'attente. */
+  if (lecture === derniereLecture) Albert.basculer(permis);
 }
 lireMarche();
 /* Une page gardée en mémoire (bouton Précédent) manque les changements. */
 window.addEventListener("pageshow", (e) => { if (e.persisted) lireMarche(); });
 browser.storage.onChanged.addListener((changements) => {
-  if (changements.actif) Albert.basculer(changements.actif.newValue !== false);
+  if (!changements.actif && !changements.sitesExclus) return;
+  /* L'arrêt ne doit attendre aucune lecture. */
+  if (changements.actif && changements.actif.newValue === false) Albert.basculer(false);
+  lireMarche();
 });
 observer.observe(document.body, { childList: true, subtree: true });
 

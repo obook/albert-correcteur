@@ -28,7 +28,7 @@ const Albert = {
   ignoredWords: new Set(),
 
   /* Thème courant */
-  popupTheme: "dark",
+  popupTheme: "auto",
 
   /* Limites API côté client */
   limits: null,
@@ -74,7 +74,7 @@ window.Albert = Albert;
   if (data.ignoredWords) {
     Albert.ignoredWords = new Set(data.ignoredWords);
   }
-  Albert.popupTheme = data.popupTheme || "dark";
+  Albert.popupTheme = data.popupTheme || "auto";
 })();
 
 /* Synchroniser les changements de storage */
@@ -83,6 +83,6 @@ browser.storage.onChanged.addListener((changes) => {
     Albert.ignoredWords = new Set(changes.ignoredWords.newValue || []);
   }
   if (changes.popupTheme) {
-    Albert.popupTheme = changes.popupTheme.newValue || "dark";
+    Albert.popupTheme = changes.popupTheme.newValue || "auto";
   }
 });

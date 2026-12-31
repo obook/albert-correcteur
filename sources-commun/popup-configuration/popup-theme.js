@@ -15,11 +15,10 @@
 
 "use strict";
 
+/* Sans choix enregistré, suivre le système comme en "auto". */
 function resolvePopupTheme(theme) {
-  if (theme === "auto") {
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-  }
-  return theme === "light" ? "light" : "dark";
+  if (theme === "light" || theme === "dark") return theme;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
 function applyPopupTheme(theme) {
@@ -31,13 +30,13 @@ function applyPopupTaille(taille) {
 }
 
 browser.storage.local.get(["popupTheme", "tailleTexte"]).then((result) => {
-  applyPopupTheme(result.popupTheme || "dark");
+  applyPopupTheme(result.popupTheme);
   applyPopupTaille(result.tailleTexte);
 });
 
 browser.storage.onChanged.addListener((changes) => {
   if (changes.popupTheme) {
-    applyPopupTheme(changes.popupTheme.newValue || "dark");
+    applyPopupTheme(changes.popupTheme.newValue);
   }
   if (changes.tailleTexte) {
     applyPopupTaille(changes.tailleTexte.newValue);
@@ -45,8 +44,5 @@ browser.storage.onChanged.addListener((changes) => {
 });
 
 window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", async () => {
-  const result = await browser.storage.local.get("popupTheme");
-  if (result.popupTheme === "auto") {
-    applyPopupTheme("auto");
-  }
+  applyPopupTheme((await browser.storage.local.get("popupTheme")).popupTheme);
 });

@@ -10,144 +10,220 @@
   <script src="popup-theme.js"></script>
 </head>
 <body>
-  <div class="header">
-    <img src="../icons/icon.svg" alt="Auguste" class="logo">
+  <!-- Cinq écrans : premiere (rien de configuré), accueil, reglages,
+       connexion et soutien. data-ecrans liste ceux où l'élément s'affiche
+       (popup-etat.js). -->
+  <header class="tete" data-ecrans="accueil premiere">
+    <img src="../icons/icon.svg" alt="" class="logo">
     <div>
       <h1 id="titre">Auguste</h1>
-      <p class="sous-titre" data-i18n="popup.sousTitre">Le correcteur avec l'IA Albert</p>
+      <p class="sous-titre" data-i18n="popup.sousTitre">Le correcteur avec Albert API</p>
     </div>
-    <span id="etat" class="etat" data-i18n="popup.desactive" hidden>Désactivé</span>
-    <button type="button" id="marche" class="marche" aria-pressed="true" aria-label="Activer Auguste" data-i18n-aria-label="popup.activer">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v9"/><path d="M6.3 5.8a8 8 0 1 0 11.4 0"/></svg>
+    <button type="button" id="marche" class="marche" role="switch" aria-checked="true" aria-label="Auguste" data-ecrans="accueil"></button>
+  </header>
+
+  <header class="tete" data-ecrans="reglages connexion soutien" hidden>
+    <button type="button" id="retour" class="retour" aria-label="Retour" data-i18n-aria-label="popup.retour">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke-width="2.200"/></svg>
     </button>
-  </div>
+    <h1 id="titre-reglages" data-ecrans="reglages" data-i18n="popup.reglages">Réglages</h1>
+    <h1 id="titre-connexion" data-ecrans="connexion" data-i18n="popup.connexion">Connexion</h1>
+    <h1 id="titre-soutien" data-ecrans="soutien" data-i18n="popup.soutenir">Soutenir le projet</h1>
+  </header>
 
-  <div id="stats" class="stats" hidden>
-    <div class="stats-tuiles">
-      <div id="stats-fautes" class="stats-tuile"><strong></strong><span></span></div>
-      <div id="stats-reformulations" class="stats-tuile"><strong></strong><span></span></div>
-      <div id="stats-traductions" class="stats-tuile"><strong></strong><span></span></div>
-    </div>
-    <p id="stats-resume" class="stats-resume"></p>
-    <a href="#" id="stats-soutenir" class="stats-soutenir" data-i18n="popup.soutenir">☕ Soutenir le développement</a>
-  </div>
-
-  <div class="onglets" role="tablist">
-    <button type="button" role="tab" id="onglet-connexion" aria-controls="panneau-connexion" aria-selected="false" tabindex="-1" data-i18n="popup.ongletConnexion">Connexion</button>
-    <button type="button" role="tab" id="onglet-reglages" aria-controls="panneau-reglages" aria-selected="true" data-i18n="popup.ongletReglages">Réglages</button>
-  </div>
-
-  <div id="panneau-reglages" role="tabpanel" aria-labelledby="onglet-reglages">
-    <div class="setting">
-      <label for="langue" data-i18n="reglages.langueCorrection">Langue de correction par défaut</label>
-      <p class="setting-desc" data-i18n="reglages.langueCorrectionAide">En automatique, la langue est devinée sur le texte. Modifiable au cas par cas depuis la popup de correction.</p>
-      <select id="langue">
-        <option value="auto" data-i18n="langue.auto">Automatique</option>
-        <option value="fr" data-i18n="langue.fr">Français</option>
-        <option value="en" data-i18n="langue.en">Anglais</option>
-        <option value="es" data-i18n="langue.es">Espagnol</option>
-        <option value="de" data-i18n="langue.de">Allemand</option>
-      </select>
-    </div>
-
-    <div class="setting">
-      <label data-i18n="reglages.dictionnaire">Dictionnaire personnel</label>
-      <p class="setting-desc" data-i18n="reglages.dictionnaireAide">Mots ignorés par le correcteur.</p>
-      <div id="ignored-words" class="ignored-words"></div>
-      <p id="no-words" class="setting-desc" hidden data-i18n="reglages.aucunMot">Aucun mot ignoré.</p>
-    </div>
-
-    <div class="setting">
-      <label id="theme-libelle" data-i18n="reglages.theme">Thème de la popup de correction</label>
-      <div class="theme-options" role="radiogroup" aria-labelledby="theme-libelle">
-        <label class="theme-option">
-          <input type="radio" name="theme" value="dark">
-          <span class="theme-preview theme-preview-dark"></span>
-          <span data-i18n="reglages.sombre">Sombre</span>
-        </label>
-        <label class="theme-option">
-          <input type="radio" name="theme" value="light">
-          <span class="theme-preview theme-preview-light"></span>
-          <span data-i18n="reglages.clair">Clair</span>
-        </label>
-        <label class="theme-option">
-          <input type="radio" name="theme" value="auto">
-          <span class="theme-preview theme-preview-auto"></span>
-          <span data-i18n="langue.auto">Automatique</span>
-        </label>
+  <main>
+    <div id="etat" class="bloc etat" data-etat="attente" data-ecrans="accueil connexion">
+      <svg class="signe" viewBox="0 0 24 24" aria-hidden="true">
+        <path class="signe-attente" d="M4 12h2M11 12h2M18 12h2"/>
+        <path class="signe-connecte" d="M3 12.500 9.500 19 21 5"/>
+        <path class="signe-arret" d="M8 4v16M16 4v16"/>
+        <path class="signe-probleme" d="M5 5l14 14M19 5 5 19"/>
+      </svg>
+      <div class="etat-texte" role="status">
+        <strong id="etat-titre"></strong>
+        <span id="etat-detail"></span>
+      </div>
+      <div class="etat-actions" data-ecrans="accueil">
+        <button type="button" id="reessayer" class="bouton" data-i18n="popup.reessayer" hidden>Réessayer</button>
+        <button type="button" id="modifier" class="bouton" aria-label="Modifier la connexion" data-i18n-aria-label="popup.modifierConnexion" data-i18n="popup.modifier">Modifier</button>
       </div>
     </div>
 
-    <div class="setting">
-      <label id="taille-libelle" data-i18n="reglages.taille">Taille du texte</label>
-      <p class="setting-desc" data-i18n="reglages.tailleAide">S'applique à toutes les fenêtres d'Auguste, pas au texte des sites.</p>
-      <div class="taille-texte" role="group" aria-labelledby="taille-libelle">
-        <button type="button" id="taille-moins" aria-label="Réduire le texte" data-i18n-aria-label="reglages.tailleMoins">-</button>
-        <output id="taille-valeur"></output>
-        <button type="button" id="taille-plus" aria-label="Agrandir le texte" data-i18n-aria-label="reglages.taillePlus">+</button>
-        <button type="button" id="taille-raz" data-i18n="reglages.tailleRaz">Réinitialiser</button>
+    <!-- Accueil : ce qui change d'un jour à l'autre. -->
+    <div id="ecran-accueil" data-ecrans="accueil">
+      <div id="site" class="bloc site" hidden>
+        <div>
+          <span id="site-libelle" data-i18n="site.verifier">Vérifier sur ce site</span>
+          <span id="site-nom" class="discret"></span>
+          <span id="site-coupe" class="site-coupe" data-i18n="site.coupe" hidden>Vérification arrêtée, clic droit disponible.</span>
+        </div>
+        <button type="button" id="site-marche" class="marche" role="switch" aria-checked="true" aria-labelledby="site-libelle site-nom"></button>
+      </div>
+
+      <p id="debut" class="bloc debut" data-i18n="popup.debut" hidden>Écrivez un texte : Auguste le vérifie tout seul. Pour reformuler ou traduire, sélectionnez un texte, puis faites un clic droit.</p>
+
+      <section id="stats" class="bloc stats" aria-label="Bilan" data-i18n-aria-label="stats.bilan" hidden>
+        <div id="stats-fautes" class="stats-tuile"><strong></strong> <span></span></div>
+        <div id="stats-reformulations" class="stats-tuile"><strong></strong> <span></span></div>
+        <div id="stats-traductions" class="stats-tuile"><strong></strong> <span></span></div>
+        <p id="stats-resume" class="stats-resume"><span></span> <strong></strong></p>
+      </section>
+
+      <div id="usage" class="bloc usage" hidden>
+        <p class="usage-ligne">
+          <span id="usage-libelle" data-i18n="limites.usageJour">Usage du jour</span>
+          <span id="usage-texte" class="discret"></span>
+        </p>
+        <progress id="usage-jauge" aria-labelledby="usage-libelle" aria-describedby="usage-texte"></progress>
       </div>
     </div>
 
-    <div class="setting">
-      <label data-i18n="reglages.stats">Compteurs d'usage</label>
-      <p class="setting-desc" data-i18n="reglages.statsAide">Ces compteurs restent sur votre appareil et ne sont jamais transmis.</p>
-      <button type="button" id="reset-stats" class="reset-stats" data-i18n="reglages.statsRaz">Remettre les compteurs à zéro</button>
-    </div>
-  </div>
-
-  <div id="panneau-connexion" role="tabpanel" aria-labelledby="onglet-connexion" hidden>
-    <form id="config-form" autocomplete="off">
-      <label for="api-base" data-i18n="popup.urlApi">URL de l'API</label>
-      <!-- autocomplete="url" et non off : sans jeton explicite, Firefox prend
-           ce champ pour l'identifiant associé au mot de passe qui suit et
-           propose son gestionnaire d'identifiants. -->
-      <input type="url" id="api-base" placeholder="https://albert.api.etalab.gouv.fr" autocomplete="url">
-
-      <label for="api-key" data-i18n="popup.cleApi">Clé de l'API</label>
-      <!-- new-password et non off : Firefox et Thunderbird ignorent
-           autocomplete="off" sur un champ de mot de passe, et le
-           gestionnaire d'identifiants écrasait la clé chargée depuis le
-           stockage par un mot de passe enregistré. -->
-      <input type="password" id="api-key" placeholder="sk-..." autocomplete="new-password">
-
-      <a class="lien-cle" href="https://ia.numerique.gouv.fr/outils-ia/albert-api/" target="_blank" data-i18n="popup.obtenirCle">Obtenir une clé API</a>
-
-      <label for="model" data-i18n="popup.modele">Modèle</label>
-      <div class="model-row">
-        <img id="model-logo" class="model-logo" alt="" hidden>
-        <select id="model">
-          <option value="" data-i18n="popup.modeleVide">- Entrez la clé API puis rechargez -</option>
-        </select>
-        <button type="button" id="refresh-models" title="Recharger les modèles" data-i18n-title="popup.recharger" aria-label="Recharger les modèles" data-i18n-aria-label="popup.recharger">↻</button>
+    <!-- Réglages : ce qu'on règle une fois. -->
+    <div class="bloc reglages" data-ecrans="reglages" hidden>
+      <div class="rang rang-large">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg>
+        <span id="langue-libelle" class="nom" data-i18n="reglages.langue">Langue des textes à corriger</span>
+        <div id="langues" class="choix" role="radiogroup" aria-labelledby="langue-libelle" aria-describedby="langue-aide">
+          <label><input type="radio" name="langue" value="auto"><span>Auto</span></label>
+          <label><input type="radio" name="langue" value="fr"><span data-i18n="langue.fr">Français</span></label>
+          <label><input type="radio" name="langue" value="en"><span data-i18n="langue.en">Anglais</span></label>
+          <label><input type="radio" name="langue" value="es"><span data-i18n="langue.es">Espagnol</span></label>
+          <label><input type="radio" name="langue" value="de"><span data-i18n="langue.de">Allemand</span></label>
+        </div>
+        <p id="langue-aide" class="discret rang-aide" data-i18n="reglages.langueAide">Auto : la langue est devinée d'après le texte.</p>
       </div>
 
-      <button type="submit" id="save-btn" data-i18n="popup.enregistrer">Enregistrer</button>
+      <div class="rang">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+        <span id="theme-libelle" class="nom" data-i18n="reglages.theme">Thème</span>
+        <div class="choix" role="radiogroup" aria-labelledby="theme-libelle">
+          <label title="Automatique" data-i18n-title="langue.auto"><input type="radio" name="theme" value="auto"><span>Auto</span></label>
+          <label><input type="radio" name="theme" value="light"><span data-i18n="reglages.clair">Clair</span></label>
+          <label><input type="radio" name="theme" value="dark"><span data-i18n="reglages.sombre">Sombre</span></label>
+        </div>
+      </div>
+
+      <div class="rang">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 9 4l7 16M4.500 14.500h9M19 9v11M16 12l3-3 3 3"/></svg>
+        <span id="taille-libelle" class="nom" data-i18n="reglages.taille" title="S'applique à toutes les fenêtres d'Auguste, pas au texte des sites." data-i18n-title="reglages.tailleAide">Taille du texte</span>
+        <button type="button" id="taille-raz" class="symbole" title="Réinitialiser" data-i18n-title="reglages.tailleRaz" aria-label="Réinitialiser" data-i18n-aria-label="reglages.tailleRaz" hidden>
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v6h6M5.500 10a8 8 0 1 1-1 5"/></svg>
+        </button>
+        <div class="taille-texte" role="group" aria-labelledby="taille-libelle">
+          <button type="button" id="taille-moins" aria-label="Réduire le texte" data-i18n-aria-label="reglages.tailleMoins">-</button>
+          <output id="taille-valeur"></output>
+          <button type="button" id="taille-plus" aria-label="Agrandir le texte" data-i18n-aria-label="reglages.taillePlus">+</button>
+        </div>
+      </div>
+
+      <div class="rang rang-liste">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 3v18M12 8h4M12 12h4"/></svg>
+        <span id="mots-libelle" class="nom" tabindex="-1" data-i18n="reglages.dictionnaire">Mots ignorés</span>
+        <span id="mots-total" class="discret"></span>
+        <div id="ignored-words" class="liste" role="group" aria-labelledby="mots-libelle"></div>
+      </div>
+
+      <div id="rang-sites" class="rang rang-liste" hidden>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.600 5.600l12.800 12.800"/></svg>
+        <span id="sites-libelle" class="nom" tabindex="-1" data-i18n="site.exclus">Sites non vérifiés</span>
+        <div id="sites-exclus" class="liste" role="group" aria-labelledby="sites-libelle"></div>
+      </div>
+
+      <div id="rang-compteurs" class="rang" hidden>
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg>
+        <span id="compteurs-libelle" class="nom" tabindex="-1" data-i18n="reglages.stats" title="Ces compteurs restent sur votre appareil et ne sont jamais transmis." data-i18n-title="reglages.statsAide">Bilan de l'accueil</span>
+        <button type="button" id="reset-stats" class="bouton" data-i18n="reglages.statsRaz">Remettre à zéro</button>
+        <div id="reset-choix" class="reset-choix" role="group" aria-labelledby="compteurs-libelle" hidden>
+          <button type="button" id="reset-confirmer" class="bouton danger" data-i18n="reglages.statsConfirmer">Effacer</button>
+          <button type="button" id="reset-annuler" class="bouton" data-i18n="reglages.annuler">Annuler</button>
+        </div>
+      </div>
+    </div>
+    <div class="pied" data-ecrans="reglages" hidden>
+      <span id="version"></span>
+      <a href="https://github.com/obook/albert-correcteur" target="_blank"><span data-i18n="popup.codeSource">Code source</span> <span class="masque" data-i18n="popup.nouvelOnglet">(nouvel onglet)</span></a>
+    </div>
+
+    <div class="bloc corps" data-ecrans="connexion" hidden>
+      <div>
+        <div class="intitule">
+          <label for="model" data-i18n="popup.modele">Modèle</label>
+          <span id="model-confirmation" class="confirmation" aria-hidden="true"></span>
+        </div>
+        <div class="model-row">
+          <img id="model-logo" class="model-logo" alt="" hidden>
+          <select id="model" aria-describedby="model-id">
+            <option value="" data-i18n="popup.modeleVide">- Entrez la clé API puis rechargez -</option>
+          </select>
+          <button type="button" id="refresh-models" class="symbole" title="Recharger les modèles" data-i18n-title="popup.recharger" aria-label="Recharger les modèles" data-i18n-aria-label="popup.recharger">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v6h-6M4 20v-6h6M5 9a8 8 0 0 1 14-1l1 2M19 15a8 8 0 0 1-14 1l-1-2"/></svg>
+          </button>
+        </div>
+        <p id="model-id" class="discret aide" hidden></p>
+      </div>
+      <details id="limits-section" hidden>
+        <summary data-i18n="popup.limites">Limites du compte</summary>
+        <div id="limits-info" class="limits-info"></div>
+      </details>
+    </div>
+
+    <!-- novalidate : le contrôle de popup.js affiche son message dans la
+         langue de l'interface, y compris quand l'URL est repliée. -->
+    <form id="config-form" class="bloc corps" data-ecrans="premiere connexion" autocomplete="off" novalidate hidden>
+      <div>
+        <label for="api-key" data-i18n="popup.cleApi">Clé de l'API</label>
+        <!-- new-password et non off : Firefox et Thunderbird ignorent
+             autocomplete="off" sur un champ de mot de passe, et le
+             gestionnaire d'identifiants écrasait la clé chargée depuis le
+             stockage par un mot de passe enregistré. -->
+        <input type="password" id="api-key" placeholder="sk-..." autocomplete="new-password" aria-describedby="api-key-erreur cle-aide">
+        <p id="api-key-erreur" class="erreur" hidden></p>
+        <p class="discret aide"><span id="cle-aide" data-i18n="popup.cleReservee">Réservée aux agents de l'État.</span>
+          <a href="https://ia.numerique.gouv.fr/outils-ia/albert-api/" target="_blank"><span data-i18n="popup.obtenirCle">Obtenir une clé</span> <span class="masque" data-i18n="popup.nouvelOnglet">(nouvel onglet)</span></a></p>
+      </div>
+
+      <button type="button" id="autre-serveur" class="lien" aria-expanded="false" aria-controls="champ-url" data-ecrans="premiere" data-i18n="popup.autreServeur">Utiliser un autre serveur</button>
+      <div id="champ-url">
+        <label for="api-base" data-i18n="popup.urlApi">URL de l'API</label>
+        <!-- autocomplete="url" et non off : sans jeton explicite, Firefox
+             peut prendre ce champ pour l'identifiant associé au mot de
+             passe et proposer son gestionnaire d'identifiants. -->
+        <input type="url" id="api-base" placeholder="https://albert.api.etalab.gouv.fr" autocomplete="url" spellcheck="false" aria-describedby="api-base-erreur">
+        <p id="api-base-erreur" class="erreur" hidden></p>
+      </div>
+
+      <p id="form-erreur" class="erreur" role="alert"></p>
+      <button type="submit" id="save-btn" class="principal">
+        <span data-ecrans="premiere" data-i18n="popup.connecter">Connecter Auguste</span>
+        <span data-ecrans="connexion" data-i18n="popup.enregistrer">Enregistrer</span>
+        <span id="save-etat"></span>
+      </button>
     </form>
 
-    <details id="limits-section" class="limits-section" hidden>
-      <summary data-i18n="popup.limites">Limites du compte</summary>
-      <div id="limits-info" class="limits-info"></div>
-    </details>
-  </div>
+    <div class="bloc corps soutien" data-ecrans="soutien" hidden>
+      <p id="soutien-bilan" class="soutien-bilan" hidden></p>
+      <p data-i18n="popup.don">Auguste est un logiciel libre et gratuit, développé par Olivier Booklage. S'il vous est utile, vous pouvez soutenir son développement.</p>
+      <a href="https://paypal.me/obooklage" target="_blank" class="principal"><span data-i18n="popup.paypal">Contribuer avec PayPal</span> <span class="masque" data-i18n="popup.nouvelOnglet">(nouvel onglet)</span></a>
+      <div class="soutien-code">
+        <img src="qrcode.png" alt="QR code PayPal pour soutenir Auguste" class="soutien-qr" data-i18n-alt="popup.qrcode">
+        <p class="discret" data-i18n="popup.scanner">Ou scannez ce code avec votre téléphone.</p>
+      </div>
+    </div>
 
-  <div id="status" class="status" role="status"></div>
-
-  <div class="footer">
-    <a href="https://github.com/obook/albert-correcteur" target="_blank" data-i18n="popup.codeSource">Code source</a>
-  </div>
-  <div class="credits">
-    <span data-i18n="popup.auteur">Développé par Olivier Booklage - </span><a href="https://github.com/obook/albert-correcteur" target="_blank">github.com</a>
-  </div>
-
-  <div id="donate" class="donate">
-    <div class="donate-title" data-i18n="popup.soutenir">☕ Soutenir le développement</div>
-    <img src="qrcode.png" alt="QR code PayPal pour soutenir Auguste" class="donate-qr" data-i18n-alt="popup.qrcode">
-    <p class="donate-help" data-i18n="popup.don">
-      Auguste est un logiciel libre et gratuit. Si l'extension vous est utile,
-      vous pouvez scanner le QR code avec votre téléphone pour faire un don via PayPal.
+    <p id="ligne-destinataire" class="destinataire" data-ecrans="premiere" hidden>
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500 20 5v7c0 5-3.500 8-8 9.500C7.500 20 4 17 4 12V5zM8 12l3 3 5-6"/></svg>
+      <span><span data-i18n="popup.destinataire">Vos textes seront envoyés uniquement à</span> <strong id="destinataire"></strong></span>
     </p>
-  </div>
+  </main>
+
+  <footer class="pied" data-ecrans="accueil premiere">
+    <button type="button" id="reglages" class="lien" data-i18n="popup.reglages">Réglages</button>
+    <a href="https://obook.github.io/albert-correcteur/" target="_blank"><span data-i18n="popup.aide">Aide</span> <span class="masque" data-i18n="popup.nouvelOnglet">(nouvel onglet)</span></a>
+    <button type="button" id="soutenir" class="lien" data-i18n="popup.soutenir">Soutenir le projet</button>
+  </footer>
+
+  <!-- Confirmations lues par les lecteurs d'écran (popup-status.js). -->
+  <div id="annonce" class="masque" role="status"></div>
 
   <script src="../util/i18n.js"></script>
   <script src="../util/i18n/fr.js"></script>
@@ -156,10 +232,12 @@
   <script src="../util/i18n/de.js"></script>
   <script src="../util/model-aliases.js"></script>
   <script src="popup-status.js"></script>
+  <script src="popup-etat.js"></script>
   <script src="popup-models.js"></script>
   <script src="popup-limits.js"></script>
   <script src="popup-stats.js"></script>
   <script src="popup-settings.js"></script>
+  <script src="popup-site.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

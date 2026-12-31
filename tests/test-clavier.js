@@ -156,6 +156,7 @@ lancerSuite("=== Clavier ===", { page: PAGE, configuration: CONFIGURATION },
     await ouvrir(pages.configuration);
     await pause();
     verifier("les choix de thème reçoivent le focus", await lire(`(() => {
+      afficherEcran("reglages");
       const r = document.querySelector('input[name="theme"][value="light"]');
       r.focus();
       return document.activeElement === r;
@@ -164,5 +165,20 @@ lancerSuite("=== Clavier ===", { page: PAGE, configuration: CONFIGURATION },
       document.querySelector("#ignored-words button"),
       document.querySelector("#refresh-models"),
     ].map((b) => b.getAttribute("aria-label"))`),
-    ["Retirer du dictionnaire : Pronote", "Recharger les modèles"]);
+    ["Ne plus ignorer : Pronote", "Recharger les modèles"]);
+    verifier("tout élément au clavier a un nom et 24 px de côté", await lire(`(() => {
+      const petits = [];
+      for (const e of ["premiere", "accueil", "reglages", "connexion", "soutien"]) {
+        afficherEcran(e);
+        for (const el of document.querySelectorAll("button, input, select, summary")) {
+          const cible = el.type === "radio" ? el.nextElementSibling : el;
+          const r = cible.getBoundingClientRect();
+          if (!r.height || el.classList.contains("lien")) continue;
+          const nom = el.getAttribute("aria-label") || el.textContent.trim()
+            || (el.labels && el.labels[0] && el.labels[0].textContent.trim());
+          if (!nom || r.height < 24 || r.width < 24) petits.push(e + " " + (el.id || nom));
+        }
+      }
+      return petits;
+    })()`), []);
   });

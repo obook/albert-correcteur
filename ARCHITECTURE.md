@@ -76,12 +76,14 @@ albert-correcteur/
       browser-shim.js                     <- Alias maison : expose browser.* à partir de chrome.* (pas de dépendance externe)
 
     popup-configuration/                  <- Interface de configuration (partagée)
-      popup.html / .css / .js             <- Bouton marche/arrêt, onglets, formulaire de connexion (clé API, modèle, URL)
+      popup.html / .css / .js             <- Interrupteur marche/arrêt, navigation, formulaire de connexion (clé API, modèle, URL)
+      popup-etat.js                       <- Écrans et état de la connexion
       popup-status.js                     <- Messages de statut
       popup-models.js                     <- Chargement des modèles
       popup-limits.js                     <- Limites du compte
-      popup-stats.js                      <- Compteurs d'usage et temps gagné
-      popup-settings.js / .css            <- Onglet Réglages (langue, dictionnaire, thème, taille du texte, compteurs)
+      popup-stats.js                      <- Bilan de l'accueil et temps gagné
+      popup-site.js                       <- "Vérifier sur ce site" (Firefox et Chromium)
+      popup-settings.js / .css            <- Écran Réglages (langue, thème, taille du texte, mots ignorés, sites non vérifiés, bilan)
 
   sources-firefox/                        <- Code spécifique Firefox
     manifest.json                         <- Manifeste Firefox (Manifest V2)

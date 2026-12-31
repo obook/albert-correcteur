@@ -1,159 +1,275 @@
-/* Onglet Réglages de popup.html. Le socle est dans popup.css. */
+/* Écrans Accueil et Réglages de popup.html. Le socle est dans popup.css. */
 
-.setting {
-  margin-bottom: 20px;
-}
-
-.setting > label {
-  display: block;
-  font-weight: 600;
-  font-size: calc(12px * var(--albert-police, 1));
-  color: var(--pop-text-muted);
-  margin-bottom: 8px;
-}
-
-.setting-desc {
-  font-size: calc(12px * var(--albert-police, 1));
-  color: var(--pop-text-faint);
-  margin-bottom: 6px;
-}
-
-/* --- Thème --- */
-.theme-options {
+/* --- Ce site (popup-site.js) --- */
+.site {
   display: flex;
-  gap: 10px;
+  align-items: center;
+  gap: 0.8em;
 }
 
-.theme-option {
+.site > div {
+  flex: 1;
+  min-width: 0;
+}
+
+#site-nom,
+.site-coupe {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 0.92em;
+}
+
+/* --- Usage du jour (popup-limits.js) --- */
+.usage-ligne {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 0.8em;
+  margin-bottom: 0.45em;
+}
+
+.usage-ligne .discret {
+  font-size: 0.92em;
+}
+
+/* --- Bilan (popup-stats.js) --- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  column-gap: 0.8em;
+}
+
+.stats-tuile strong {
+  display: block;
+  font-size: 1.45em;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats-tuile span,
+.stats-resume {
+  font-size: 0.92em;
+  color: var(--pop-texte-doux);
+}
+
+.stats-tuile.zero,
+.stats-resume {
+  cursor: help;
+}
+
+.stats-tuile.zero strong {
+  color: var(--pop-texte-doux);
+}
+
+.stats-resume {
+  grid-column: 1 / -1;
+  margin-top: 0.5em;
+}
+
+.stats-resume strong {
+  color: var(--pop-texte);
+}
+
+/* --- Une ligne par réglage, dans un même bloc --- */
+.reglages {
+  padding: 0;
+}
+
+.rang {
   position: relative;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 6px;
-  cursor: pointer;
-  font-size: calc(12px * var(--albert-police, 1));
-  font-weight: 400;
-  color: var(--pop-text-muted);
+  gap: 0.6em;
+  min-height: 3em;
+  padding: 0.35em 0.9em;
 }
 
-/* Masqué sans display: none, qui retirerait le choix du clavier. */
-.theme-option input[type="radio"] {
+/* Le filet part du texte, pas de l'icône. */
+.rang + .rang::before {
+  content: "";
   position: absolute;
+  top: 0;
+  left: 2.8em;
+  right: 0;
+  border-top: 1px solid var(--pop-trait);
+}
+
+.rang > .ico {
+  color: var(--pop-texte-doux);
+}
+
+.nom {
+  flex: 1;
+}
+
+/* Choix exclusifs : boutons radio natifs, masqués sans display: none, qui
+   les retirerait du clavier. */
+.choix,
+.taille-texte {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 0.65em;
+  background: var(--pop-champ);
+}
+
+.choix label {
+  position: relative;
+  cursor: pointer;
+}
+
+.choix input {
+  position: absolute;
+  inset: 0;
   opacity: 0;
+  cursor: pointer;
 }
 
-.theme-option input[type="radio"]:focus-visible + .theme-preview {
-  outline: 2px solid var(--pop-link);
-  outline-offset: 3px;
+.choix input + span {
+  display: block;
+  min-width: 2.3em;
+  padding: 0.2em 0.6em;
+  border-radius: 0.45em;
+  text-align: center;
 }
 
-.theme-preview {
-  width: 80px;
-  height: 50px;
-  border-radius: 6px;
-  border: 2px solid var(--pop-preview-border);
-  transition: border-color 0.15s;
+.choix input:not(:checked) + span:hover {
+  background: var(--pop-fond);
 }
 
-.theme-option input[type="radio"]:checked + .theme-preview {
-  border-color: var(--pop-link);
-  box-shadow: 0 0 0 2px var(--pop-link-tint);
+.choix input:checked + span {
+  background: var(--pop-actif);
+  color: var(--pop-sur-actif);
+  font-weight: 600;
 }
 
-.theme-preview-dark {
-  background: linear-gradient(135deg, #1e1e2e 60%, #272738 100%);
+.choix input:focus-visible + span {
+  outline: 2px solid var(--pop-actif);
+  outline-offset: 2px;
 }
 
-.theme-preview-light {
-  background: linear-gradient(135deg, #fff 60%, #f6f6f6 100%);
+/* Les noms des langues ne tiennent pas à côté de l'intitulé. */
+.rang-large {
+  flex-wrap: wrap;
+  padding-block: 0.7em;
 }
 
-.theme-preview-auto {
-  background: linear-gradient(135deg, #fff 50%, #1e1e2e 50%);
+.rang-large .choix,
+.rang-aide {
+  flex-basis: 100%;
+}
+
+.rang-aide {
+  font-size: 0.92em;
+}
+
+/* Deux boutons : ils prennent leur ligne si l'intitulé est long. */
+#rang-compteurs {
+  flex-wrap: wrap;
+}
+
+.reset-choix {
+  display: flex;
+  gap: 0.5em;
+}
+
+.rang-large label {
+  flex: auto;
+}
+
+.rang-large input + span {
+  padding: 0.3em 0.35em;
+  font-size: 0.92em;
 }
 
 /* --- Taille du texte --- */
-.taille-texte {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
 .taille-texte output {
-  min-width: 4em;
+  min-width: 4.2em;
+  padding: 0.2em 0;
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
 
 .taille-texte button {
-  font: inherit;
-  min-width: 2.2em;
-  padding: 4px 10px;
-  border: 1px solid var(--pop-input-border);
-  border-radius: 4px;
-  background: none;
-  color: var(--pop-text);
-  cursor: pointer;
+  width: 2.2em;
+  border-radius: 0.45em;
+  font-weight: 600;
 }
 
 .taille-texte button:hover {
-  background: var(--pop-back-hover);
-}
-
-.taille-texte button:focus-visible {
-  outline: 2px solid var(--pop-link);
-  outline-offset: 1px;
+  background: var(--pop-fond);
 }
 
 .taille-texte button[aria-disabled="true"] {
   opacity: 0.4;
+  background: none;
   cursor: default;
 }
 
-/* --- Dictionnaire --- */
-.ignored-words {
+/* --- Mots ignorés et sites non vérifiés --- */
+.rang-liste {
+  flex-wrap: wrap;
+  padding-block: 0.7em;
+}
+
+/* Une longue liste défile sans allonger la popup. */
+.liste {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 0.4em;
+  flex-basis: 100%;
+  max-height: 6em;
+  padding: 2px 0 2px 1.9em;
+  overflow-y: auto;
 }
 
-.ignored-word {
+.etiquette {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  background: var(--pop-tag-bg);
-  border-radius: 4px;
-  padding: 3px 8px;
-  font-size: calc(12px * var(--albert-police, 1));
+  max-width: 100%;
+  padding-left: 0.6em;
+  border-radius: 0.5em;
+  background: var(--pop-champ);
+  overflow-wrap: anywhere;
 }
 
-.ignored-word button {
-  background: none;
-  border: none;
-  color: var(--pop-tag-button);
-  cursor: pointer;
-  font-size: calc(14px * var(--albert-police, 1));
-  padding: 0 2px;
-  line-height: 1;
+.etiquette button {
+  min-width: 26px;
+  min-height: 26px;
+  font-size: 0.85em;
+  color: var(--pop-texte-doux);
 }
 
-.ignored-word button:hover {
-  color: var(--pop-status-err);
+.etiquette button:hover {
+  color: var(--pop-probleme);
 }
 
-/* --- Compteurs d'usage --- */
-.reset-stats {
-  font: inherit;
-  font-size: calc(12px * var(--albert-police, 1));
-  padding: 4px 10px;
-  border: 1px solid var(--pop-input-border);
-  border-radius: 4px;
-  background: none;
-  color: var(--pop-text-muted);
-  cursor: pointer;
+.etiquette button:focus-visible {
+  outline-offset: -2px;
 }
 
-.reset-stats.confirmer {
-  border-color: var(--pop-status-err);
-  color: var(--pop-status-err);
+/* --- Destinataire des textes --- */
+.destinataire {
+  display: flex;
+  gap: 0.6em;
+  padding: 0.1em 1.3em 0.6em;
+  font-size: 0.92em;
+  color: var(--pop-texte-doux);
+}
+
+.destinataire strong {
+  overflow-wrap: anywhere;
+  color: var(--pop-texte);
+}
+
+/* Contraste élevé de Windows : les fonds sont retirés, le choix en cours
+   doit rester visible. */
+@media (forced-colors: active) {
+  .choix input:checked + span {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
 }

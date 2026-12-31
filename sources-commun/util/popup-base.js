@@ -38,7 +38,7 @@ Albert.ecrireAvecExtrait = function (element, cle, nom, valeur, langue) {
  *                   en thème sombre (le style par défaut).
  */
 Albert.getPopupThemeClass = function () {
-  const theme = Albert.popupTheme || "dark";
+  const theme = Albert.popupTheme || "auto";
   if (theme === "light") return "albert-theme-light";
   if (theme === "dark") return "";
   return window.matchMedia("(prefers-color-scheme: light)").matches

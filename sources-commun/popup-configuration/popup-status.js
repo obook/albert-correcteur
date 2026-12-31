@@ -1,11 +1,12 @@
 /*
- * popup-status.js - Affichage des messages de statut dans la popup.
+ * popup-status.js - Messages de la popup, à l'endroit de l'action.
  *
- * Fournit la fonction showStatus() utilisée par popup.js,
- * popup-models.js et popup-limits.js pour afficher des messages
- * de confirmation ("ok") ou d'erreur ("err") à l'utilisateur.
- * Les messages "ok" disparaissent automatiquement, après 3 secondes par
- * défaut.
+ * Aucun message flottant : il cacherait toujours quelque chose dans une
+ * fenêtre aussi petite.
+ *   - annoncer()     : pour les lecteurs d'écran, quand le changement se
+ *                      voit déjà.
+ *   - confirmer()    : texte bref, à une place réservée.
+ *   - erreurChamp()  : sous le champ concerné, jusqu'à sa correction.
  *
  * Auteur : O. Booklage
  * Date : avril 2026
@@ -14,26 +15,43 @@
 
 "use strict";
 
-const statusDiv = document.getElementById("status");
+const DUREE_CONFIRMATION_MS = 2500;
 
-/* Minuterie d'effacement du dernier message "ok". Sans cette référence,
-   le message de succès affiché trois secondes plus tôt effaçait l'erreur
-   qui venait de le remplacer. */
-let effacement = null;
+/* Minuteries d'effacement, par élément. Sans elles, l'effacement d'un
+   premier message emporterait celui qui vient de le remplacer. */
+const effacements = new Map();
+
+function afficherBriefement(element, texte, dureeMs) {
+  clearTimeout(effacements.get(element));
+  element.textContent = texte;
+  effacements.set(element,
+    setTimeout(() => { element.textContent = ""; }, dureeMs));
+}
+
+function annoncer(texte) {
+  afficherBriefement(document.getElementById("annonce"), texte, 5000);
+}
 
 /**
- * Affiche un message de statut dans la popup de configuration.
+ * Affiche un texte bref dans l'élément prévu, et l'annonce.
  *
- * @param {string} text - Message à afficher.
- * @param {string} type - Type de message : "ok" (succès) ou "err" (erreur).
- * @param {number} [dureeMs] - Durée d'affichage d'un message "ok".
+ * @param {string} id - Élément dont la place est réservée.
+ * @param {string} texte
  */
-function showStatus(text, type, dureeMs = 3000) {
-  statusDiv.textContent = text;
-  statusDiv.className = `status ${type}`;
-  clearTimeout(effacement);
-  effacement = null;
-  if (type === "ok") {
-    effacement = setTimeout(() => { statusDiv.textContent = ""; }, dureeMs);
-  }
+function confirmer(id, texte) {
+  afficherBriefement(document.getElementById(id), texte, DUREE_CONFIRMATION_MS);
+  annoncer(texte);
+}
+
+/**
+ * Affiche ou retire l'erreur d'un champ, dans l'élément "<id>-erreur".
+ *
+ * @param {string} id - Champ de saisie.
+ * @param {string} texte - Vide pour retirer l'erreur.
+ */
+function erreurChamp(id, texte) {
+  const erreur = document.getElementById(id + "-erreur");
+  erreur.textContent = texte;
+  erreur.hidden = !texte;
+  document.getElementById(id).setAttribute("aria-invalid", String(!!texte));
 }

@@ -107,11 +107,11 @@ async function test(nom, fn) {
     assert.strictEqual(d(223567, "en"), "155 days");
   });
 
-  await test("au-delà de 1 000 : k puis M, tronqué, unité identique partout", () => {
+  await test("à partir de 10 000 : k puis M, tronqué, unité identique partout", () => {
     const { api } = chargerPopupStats();
     assert.strictEqual(api.formaterNombre(999, "fr"), "999");
-    assert.strictEqual(api.formaterNombre(1248, "fr"), "1,2 k");
-    assert.strictEqual(api.formaterNombre(1999, "fr"), "1,9 k");
+    assert.strictEqual(api.formaterNombre(1248, "fr"), "1\u202f248");
+    assert.strictEqual(api.formaterNombre(19990, "fr"), "19,9 k");
     assert.strictEqual(api.formaterNombre(999999, "fr"), "999,9 k");
     assert.strictEqual(api.formaterNombre(1250000, "en"), "1.2 M");
     assert.strictEqual(api.formaterNombre(15400, "de"), "15,4 k");
@@ -126,27 +126,32 @@ async function test(nom, fn) {
 
   await test("trois tuiles, celles à zéro expliquent la fonction", async () => {
     const { api, elements } = chargerPopupStats({
-      depuis: "2026-09-03T10:00:00Z", fautes: 1248, traductions: 1,
+      depuis: "2026-09-03T10:00:00Z", fautes: 12480, traductions: 1,
     });
     await api.afficherStats();
     assert.strictEqual(elements.stats.hidden, false);
     const tuile = (nom) => elements["stats-" + nom];
     const lire = (nom) => [tuile(nom).querySelector("strong").textContent,
       tuile(nom).querySelector("span").textContent];
-    assert.deepStrictEqual(lire("fautes"), ["1,2 k", "fautes corrigées"]);
-    assert.strictEqual(tuile("fautes").title, "1\u202f248");
+    assert.deepStrictEqual(lire("fautes"), ["12,4 k", "fautes corrigées"]);
+    assert.strictEqual(tuile("fautes").title, "12\u202f480");
     assert.deepStrictEqual(lire("traductions"), ["1", "texte traduit"]);
     assert.deepStrictEqual(lire("reformulations"), ["0", "texte reformulé"]);
     assert.deepStrictEqual(tuile("reformulations").classList.liste, ["zero"]);
     assert.match(tuile("reformulations").title, /"Reformuler avec Auguste"/);
-    assert.strictEqual(elements["stats-resume"].textContent.replace(/\s/g, " "),
-      "≈ 3 h 29 min de relecture économisée depuis le 3 sept. 2026");
+    const resume = elements["stats-resume"];
+    assert.strictEqual(resume.querySelector("span").textContent,
+      "Temps de relecture économisé");
+    assert.strictEqual(
+      resume.querySelector("strong").textContent.replace(/\s/g, " "), "≈ 1 j 10 h");
+    assert.match(resume.title, /^Depuis le 3 sept\. 2026\. Estimation/);
   });
 
   await test("sans temps gagné, seule la date de départ", async () => {
     const { api, elements } = chargerPopupStats({ depuis: "2026-09-03T10:00:00Z", fautes: 2 });
     await api.afficherStats();
-    assert.strictEqual(elements["stats-resume"].textContent, "Depuis le 3 sept. 2026");
+    assert.strictEqual(elements["stats-resume"].querySelector("span").textContent,
+      "Depuis le 3 sept. 2026");
   });
 
   console.log(`\n${passes} réussis, ${echecs} en échec`);

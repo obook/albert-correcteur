@@ -1,306 +1,439 @@
+/* Socle de popup.html : écrans, en-tête, état, formulaire et pied.
+   Les réglages de l'accueil sont dans popup-settings.css.
+
+   Des blocs arrondis sur un fond gris. Le navigateur arrondit la popup et
+   l'entoure d'un filet clair : aucun fond de couleur ne doit toucher les
+   bords. */
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
+/* Les règles display plus bas l'emporteraient sinon sur hidden. */
+[hidden] {
+  display: none !important;
+}
+
 html {
-  width: calc(350px * var(--albert-police, 1));
-  min-height: 380px;
-  /* Place du message collé en bas (.status), pour qu'il ne cache pas
-     l'élément qui reçoit le focus. */
-  scroll-padding-bottom: calc(40px * var(--albert-police, 1));
+  width: calc(380px * var(--albert-police, 1));
+  background: var(--pop-page);
 }
 
+/* Toutes les tailles sont en em : elles suivent --albert-police. */
 body {
-  width: calc(350px * var(--albert-police, 1));
+  /* Garde la marge du dernier bloc dans la hauteur de la popup. */
+  display: flow-root;
+  width: calc(380px * var(--albert-police, 1));
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-size: calc(13px * var(--albert-police, 1));
-  color: var(--pop-text);
-  padding: 16px;
+  font-size: calc(14px * var(--albert-police, 1));
+  line-height: 1.4;
+  background: var(--pop-page);
+  color: var(--pop-texte);
 }
 
-.header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 16px;
+button,
+input,
+select,
+output {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  border-radius: 0.5em;
 }
 
-.sous-titre {
-  font-size: calc(12px * var(--albert-police, 1));
-  color: var(--pop-text-muted);
+button {
+  background: none;
+  cursor: pointer;
 }
 
-/* --- Compteurs d'usage (popup-stats.js) --- */
-.stats {
-  margin: -6px 0 14px;
-  padding: 10px;
-  background: var(--pop-section-bg);
-  border: 1px solid var(--pop-link-tint);
-  border-radius: 10px;
-  text-align: center;
-  font-size: calc(11px * var(--albert-police, 1));
-  color: var(--pop-text-dim);
+:focus-visible {
+  outline: 2px solid var(--pop-actif);
+  outline-offset: 2px;
+  border-radius: 0.3em;
 }
 
-.stats-tuiles {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
+/* Lu par les lecteurs d'écran, invisible à l'écran. */
+.masque {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-.stats-tuile {
-  display: flex;
-  flex-direction: column;
-  padding: 6px 4px;
-  background: var(--pop-bg);
-  border: 1px solid var(--pop-link-tint);
-  border-radius: 6px;
+.discret {
+  color: var(--pop-texte-doux);
 }
 
-.stats-tuile strong {
-  font-size: calc(19px * var(--albert-police, 1));
-  color: var(--pop-link);
+.ico {
+  width: 1.3em;
+  height: 1.3em;
+  flex: none;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-.stats-tuile.zero {
-  cursor: help;
+a,
+.lien {
+  color: var(--pop-actif);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
 }
 
-.stats-tuile.zero strong {
-  color: var(--pop-text-dim);
+a:hover,
+.lien:hover {
+  text-decoration-thickness: 2px;
 }
 
-.stats-resume {
-  margin: 6px 0 2px;
-  cursor: help;
-}
-
-.stats-soutenir {
-  color: var(--pop-link);
-  text-decoration: none;
+.bouton {
+  padding: 0.4em 0.9em;
+  border-radius: 0.5em;
+  background: var(--pop-teinte);
+  color: var(--pop-actif);
   font-weight: 600;
 }
 
-.stats-soutenir:hover {
-  text-decoration: underline;
+.bouton:hover {
+  background: var(--pop-actif);
+  color: var(--pop-sur-actif);
+}
+
+.bouton.danger {
+  background: var(--pop-probleme);
+  color: var(--pop-fond);
+}
+
+.symbole {
+  flex: none;
+  padding: 0.45em;
+  border-radius: 0.5em;
+  color: var(--pop-texte-doux);
+}
+
+.symbole:hover {
+  background: var(--pop-champ);
+}
+
+.retour:hover {
+  background: var(--pop-fond);
+}
+
+.bloc {
+  margin: 0 1em 0.7em;
+  padding: 0.75em 0.9em;
+  border-radius: 0.8em;
+  background: var(--pop-fond);
+}
+
+/* --- En-tête --- */
+.tete {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  padding: 1em 1.15em 0.7em;
+}
+
+.tete > div {
+  flex: 1;
 }
 
 .logo {
-  width: 32px;
-  height: 32px;
-  flex-shrink: 0;
+  width: 2.3em;
+  height: 2.3em;
+  flex: none;
 }
 
 h1 {
-  font-size: calc(16px * var(--albert-police, 1));
+  font-size: 1.2em;
+  line-height: 1.25;
+}
+
+.sous-titre {
+  font-size: 0.92em;
+  color: var(--pop-texte-doux);
+}
+
+.retour {
+  margin-left: -0.4em;
+  padding: 0.4em;
+}
+
+/* Interrupteur : 24 px de haut pour le clic, 20 px visibles grâce à la
+   bordure transparente. */
+.marche {
+  display: flex;
+  width: 2.9em;
+  height: 1.72em;
+  min-height: 24px;
+  flex: none;
+  padding: 2px;
+  border: 2px solid transparent;
+  border-radius: 1em;
+  background: var(--pop-bord) padding-box;
+}
+
+.marche::before {
+  content: "";
+  height: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--pop-fond);
+}
+
+.marche[aria-checked="true"] {
+  justify-content: flex-end;
+  background-color: var(--pop-actif);
+}
+
+.marche:focus-visible {
+  outline-offset: 0;
+  border-radius: 1em;
+}
+
+/* --- État de la connexion --- */
+.etat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6em 0.8em;
+}
+
+.signe {
+  width: 2.3em;
+  height: 2.3em;
+  padding: 0.55em;
+  flex: none;
+  border-radius: 50%;
+  background: var(--pop-teinte);
+  fill: none;
+  stroke: var(--pop-actif);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.signe path {
+  display: none;
+}
+
+[data-etat="attente"] .signe-attente,
+[data-etat="connecte"] .signe-connecte,
+[data-etat="arret"] .signe-arret,
+[data-etat="modele"] .signe-probleme,
+[data-etat="cle"] .signe-probleme,
+[data-etat="panne"] .signe-probleme,
+[data-etat="erreur"] .signe-probleme {
+  display: inline;
+}
+
+[data-etat="attente"] .signe,
+[data-etat="arret"] .signe {
+  background: var(--pop-champ);
+  stroke: var(--pop-texte-doux);
+}
+
+.etat-texte {
+  flex: 1;
+  min-width: 0;
+}
+
+.etat-texte strong {
+  display: block;
+  line-height: 1.3;
+}
+
+.etat-texte span {
+  overflow-wrap: anywhere;
+  font-size: 0.92em;
+  color: var(--pop-texte-doux);
+}
+
+[data-etat="modele"] .signe,
+[data-etat="cle"] .signe,
+[data-etat="panne"] .signe,
+[data-etat="erreur"] .signe {
+  background: var(--pop-teinte-probleme);
+  stroke: var(--pop-probleme);
+}
+
+[data-etat="modele"] #etat-titre,
+[data-etat="cle"] #etat-titre,
+[data-etat="panne"] #etat-titre,
+[data-etat="erreur"] #etat-titre {
+  color: var(--pop-probleme);
+}
+
+.etat-actions {
+  display: flex;
+  gap: 0.6em;
+}
+
+/* Deux boutons : ils passent sous le texte, alignés sur lui. */
+[data-etat="panne"] .etat-actions,
+[data-etat="erreur"] .etat-actions {
+  flex-basis: 100%;
+  padding-left: 3.1em;
+}
+
+/* --- Formulaire de connexion --- */
+.corps {
+  display: grid;
+  gap: 0.8em;
+  padding: 0.9em;
+}
+
+.corps label {
+  display: block;
+  margin-bottom: 0.35em;
   font-weight: 600;
 }
 
-form label {
-  display: block;
-  margin: 10px 0 4px;
-  font-weight: 500;
-  font-size: calc(12px * var(--albert-police, 1));
-  color: var(--pop-text-muted);
+.corps > .lien {
+  justify-self: start;
 }
 
-form label:first-of-type {
-  margin-top: 0;
+.corps input,
+.corps select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0.5em 0.7em;
+  border: 1px solid var(--pop-bord);
+  background: var(--pop-fond);
+}
+
+.corps input:focus-visible,
+.corps select:focus-visible {
+  outline-offset: 0;
+  border-radius: 0.5em;
+}
+
+.corps input[aria-invalid="true"] {
+  border-color: var(--pop-probleme);
+  box-shadow: 0 0 0 1px var(--pop-probleme);
+}
+
+/* Sans couleur imposée, la liste déroulée reste blanche en thème sombre. */
+.corps option {
+  background: var(--pop-fond);
+  color: var(--pop-texte);
+}
+
+.corps ::placeholder {
+  color: var(--pop-texte-doux);
+  opacity: 1;
+}
+
+.aide {
+  margin-top: 0.35em;
+  font-size: 0.92em;
 }
 
 .model-row {
   display: flex;
-  gap: 6px;
+  align-items: center;
+  gap: 0.4em;
 }
 
-.model-row select {
-  flex: 1;
-}
-
+/* Les logos d'éditeur sont dessinés pour un fond clair (OpenAI en noir). */
 .model-logo {
-  width: 24px;
-  height: 24px;
+  width: 1.9em;
+  height: 1.9em;
   padding: 2px;
-  align-self: center;
-  flex-shrink: 0;
-  border-radius: 4px;
-  background: var(--pop-logo-bg);
+  flex: none;
+  border-radius: 0.4em;
+  background: #fff;
 }
 
-.model-row button {
-  width: calc(36px * var(--albert-police, 1));
-  margin-top: 0;
-  padding: 0;
-  font-size: calc(18px * var(--albert-police, 1));
-  line-height: 1;
-  flex-shrink: 0;
+/* Erreur sous son champ, ou au-dessus du bouton si elle n'en a pas. */
+.erreur {
+  margin-top: 0.35em;
+  font-size: 0.92em;
+  color: var(--pop-probleme);
 }
 
-form button {
-  display: block;
-  width: 100%;
-  margin-top: 14px;
-  padding: 8px;
-  background: var(--pop-button-bg);
-  color: var(--pop-button-text);
-  border: none;
-  border-radius: 4px;
-  font-size: calc(13px * var(--albert-police, 1));
-  font-family: inherit;
-  cursor: pointer;
+#form-erreur {
+  margin: 0;
 }
 
-form button:hover {
-  background: var(--pop-button-hover);
+#form-erreur:empty {
+  display: none;
 }
 
-/* --- Bouton marche/arrêt --- */
-.etat {
-  margin-left: auto;
-  font-size: calc(12px * var(--albert-police, 1));
-  color: var(--pop-text-muted);
-}
-
-.marche {
-  flex-shrink: 0;
-  width: calc(26px * var(--albert-police, 1));
-  height: calc(26px * var(--albert-police, 1));
-  margin: 0 0 0 auto;
-  padding: 4px;
-  background: transparent;
-  color: var(--pop-text-muted);
-  border: 1px solid var(--pop-input-border);
-  border-radius: 50%;
-  cursor: pointer;
-}
-
-.etat:not([hidden]) + .marche {
-  margin-left: 0;
-}
-
-.marche:hover {
-  background: var(--pop-back-hover);
-}
-
-.marche[aria-pressed="true"] {
-  background: var(--pop-link-tint);
-  border-color: transparent;
-  color: var(--pop-link);
-}
-
-.marche:focus-visible {
-  outline: 2px solid var(--pop-link);
-  outline-offset: 2px;
-}
-
-.marche svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-/* --- Onglets --- */
-.onglets {
+/* La confirmation prend place sur la ligne de l'intitulé : rien ne bouge. */
+.intitule {
   display: flex;
-  margin-bottom: 14px;
-  border-bottom: 1px solid var(--pop-input-border);
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.8em;
 }
 
-.onglets button {
-  flex: 1;
-  margin-bottom: -1px;
-  padding: 8px;
-  background: none;
-  border: none;
-  border-bottom: 2px solid transparent;
-  color: var(--pop-text-muted);
-  font: inherit;
-  cursor: pointer;
+.confirmation {
+  font-size: 0.92em;
+  color: var(--pop-actif);
 }
 
-.onglets button:hover {
-  background: var(--pop-back-hover);
+/* "Connexion en cours" et "Enregistré" remplacent l'intitulé du bouton. */
+.principal.en-message [data-ecrans] {
+  display: none;
 }
 
-.onglets button[aria-selected="true"] {
-  border-bottom-color: var(--pop-link);
-  color: var(--pop-link);
+.principal {
+  padding: 0.65em;
+  border-radius: 0.5em;
+  background: var(--pop-actif);
+  color: var(--pop-sur-actif);
   font-weight: 600;
 }
 
-.onglets button:focus-visible {
-  outline: 2px solid var(--pop-link);
-  outline-offset: -2px;
-}
-
-.lien-cle {
-  display: inline-block;
-  margin-top: 4px;
-  color: var(--pop-link);
-  font-size: calc(12px * var(--albert-police, 1));
-  text-decoration: none;
-}
-
-.lien-cle:hover {
+.principal:hover {
   text-decoration: underline;
 }
 
-/* Commun aux deux onglets et collé en bas de la fenêtre : le message
-   reste visible quand la page défile. */
-.status {
-  position: sticky;
-  bottom: 0;
-  pointer-events: none;
-  margin-top: 8px;
-  font-size: calc(12px * var(--albert-police, 1));
-  text-align: center;
-  min-height: 18px;
+.principal[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: progress;
 }
 
-.status:not(:empty) {
-  padding: 4px;
-  background: var(--pop-bg);
-}
-
-.status.ok { color: var(--pop-status-ok); }
-.status.err { color: var(--pop-status-err); }
-
-.limits-section {
-  margin-top: 14px;
-  background: var(--pop-section-bg);
-  border-radius: 4px;
+progress {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 0.6em;
   overflow: hidden;
+  border: 1px solid var(--pop-bord);
+  border-radius: 1em;
+  background: var(--pop-champ);
 }
 
-.limits-section summary {
-  font-size: calc(12px * var(--albert-police, 1));
-  font-weight: 600;
-  color: var(--pop-text-muted);
-  padding: 8px 10px;
+progress::-moz-progress-bar {
+  background: var(--pop-actif);
+}
+
+progress::-webkit-progress-bar {
+  background: var(--pop-champ);
+}
+
+progress::-webkit-progress-value {
+  background: var(--pop-actif);
+}
+
+summary {
+  padding: 0.25em 0;
   cursor: pointer;
-  user-select: none;
-  list-style: none;
-}
-
-.limits-section summary::before {
-  content: "▸ ";
-}
-
-.limits-section[open] summary::before {
-  content: "▾ ";
-}
-
-.limits-section summary:hover {
-  background: var(--pop-section-hover);
 }
 
 .limits-info {
-  font-size: calc(12px * var(--albert-police, 1));
-  color: var(--pop-text);
-  line-height: 1.6;
-  padding: 6px 10px 10px;
+  padding-bottom: 0.5em;
+  font-size: 0.92em;
 }
 
 .limits-info .limit-row {
@@ -310,101 +443,74 @@ form button:hover {
 
 .limits-info .limit-value {
   font-weight: 600;
-}
-
-.limits-info .limit-value.unlimited {
-  color: var(--pop-status-ok);
-}
-
-.limits-info .tier-section-title {
-  margin-top: 10px;
-  padding-top: 8px;
-  border-top: 1px dashed var(--pop-tier-border);
-  font-weight: 600;
-  font-size: calc(11px * var(--albert-police, 1));
-  color: var(--pop-text-muted);
-}
-
-.limits-info .tier-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2px 10px;
-  font-size: calc(11px * var(--albert-police, 1));
-  color: var(--pop-text-soft);
-  margin-left: 6px;
-}
-
-.limits-info .tier-cell {
   font-variant-numeric: tabular-nums;
 }
 
-.limits-info .usage-grid {
-  margin-left: 0;
-  margin-top: 4px;
+.limits-info .tier-section-title {
+  margin-top: 0.5em;
   font-weight: 600;
-  color: var(--pop-link);
+  color: var(--pop-texte-doux);
 }
 
-.footer {
-  margin-top: 16px;
-  padding-top: 10px;
-  border-top: 1px solid var(--pop-footer-border);
+/* --- Soutien --- */
+.soutien-bilan {
+  font-weight: 600;
+}
+
+.soutien .principal {
   text-align: center;
-}
-
-.footer a {
-  color: var(--pop-link);
-  text-decoration: none;
-  font-size: calc(12px * var(--albert-police, 1));
-}
-
-.footer a:hover {
-  text-decoration: underline;
-}
-
-.credits {
-  margin-top: 8px;
-  text-align: center;
-  font-size: calc(11px * var(--albert-police, 1));
-  color: var(--pop-text-dim);
-}
-
-.credits a {
-  color: var(--pop-link);
   text-decoration: none;
 }
 
-.credits a:hover {
-  text-decoration: underline;
+.soutien-code {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
 }
 
-.donate {
-  margin-top: 14px;
-  padding-top: 12px;
-  border-top: 1px solid var(--pop-footer-border);
-  text-align: center;
-}
-
-.donate-title {
-  font-size: calc(12px * var(--albert-police, 1));
-  font-weight: 600;
-  color: var(--pop-text-muted);
-  margin-bottom: 8px;
-}
-
-.donate-qr {
-  width: 160px;
-  height: 160px;
+/* Fond blanc dans les deux thèmes : un téléphone lit mal un QR code
+   inversé. L'image porte déjà sa marge. */
+.soutien-qr {
   display: block;
-  margin: 0 auto 8px;
-  border: 1px solid var(--pop-input-border);
-  border-radius: 6px;
+  flex: none;
+  width: 9.5em;
+  height: 9.5em;
+  border-radius: 0.6em;
   background: #fff;
-  padding: 4px;
 }
 
-.donate-help {
-  font-size: calc(11px * var(--albert-police, 1));
-  color: var(--pop-text-dim);
-  line-height: 1.45;
+/* --- Pied --- */
+.pied {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2em 1.1em;
+  padding: 0.2em 1.3em 0.9em;
+  font-size: 0.92em;
+  color: var(--pop-texte-doux);
+}
+
+.pied > :first-child {
+  margin-right: auto;
+}
+
+/* Contraste élevé de Windows : les fonds sont retirés, l'état doit
+   rester visible. */
+@media (forced-colors: active) {
+  .marche {
+    border-color: ButtonText;
+  }
+
+  .marche::before {
+    forced-color-adjust: none;
+    background: ButtonText;
+  }
+
+  .bouton,
+  .principal {
+    border: 1px solid ButtonText;
+  }
+
+  .signe {
+    stroke: CanvasText;
+  }
 }

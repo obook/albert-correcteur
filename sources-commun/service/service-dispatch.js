@@ -9,6 +9,7 @@
  *   - "check"     -> checkText()      (service-api.js)
  *   - "translate" -> translateText()  (service-api.js)
  *   - "getLimits" -> fetchLimits()    (service-limites.js)
+ *   - "sitePage"  -> site de la page qui contient le cadre appelant
  *
  * Chaque branche renvoie true pour garder le canal ouvert le temps de
  * la promesse : sans ce retour, sendResponse serait appelé après la
@@ -45,9 +46,17 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
       .then(sendResponse);
     return true;
   }
+  /* Un cadre intégré ne peut pas lire l'adresse de la page : le cadre
+     principal la donne. null si Auguste n'y est pas encore chargé. */
+  if (message.type === "sitePage") {
+    browser.tabs.sendMessage(sender.tab.id, { type: "donnerSite" }, { frameId: 0 })
+      .then(sendResponse, () => sendResponse(null));
+    return true;
+  }
   /* Boutons de la notification de panne. */
   if (message.type === "ouvrir-configuration") {
-    browser.storage.local.set({ onglet: "onglet-connexion" })
+    /* Lu puis effacé par popup.js : ne vaut que pour cette ouverture. */
+    browser.storage.local.set({ ecranDemande: "connexion" })
       .then(() => browser.runtime.openOptionsPage());
     return;
   }

@@ -46,20 +46,19 @@ function chargerPopupModels() {
       createElement: () => elementFactice(),
     },
     browser: { storage: { local: { get: async () => ({}) } } },
-    showStatus: () => {},
   };
   const usine = new Function(
-    "document", "browser", "showStatus",
+    "document", "browser",
     alias + "\n" + models
     + "\nreturn { RECOMMENDED_MODEL, MODEL_DESCRIPTIONS, modelLabel,"
-    + " preferredIdFor, estModeleDeChat };"
+    + " preferredIdFor, estModeleDeChat, comparerModeles };"
   );
-  return usine(contexte.document, contexte.browser, contexte.showStatus);
+  return usine(contexte.document, contexte.browser);
 }
 
 const {
   RECOMMENDED_MODEL, MODEL_DESCRIPTIONS, modelLabel, preferredIdFor,
-  estModeleDeChat,
+  estModeleDeChat, comparerModeles,
 } = chargerPopupModels();
 
 /* Reproduit les trois lignes de sélection de loadModels() : le modèle
@@ -132,18 +131,15 @@ test("Alias hors convention ignoré", () => {
 
 /* --- Libellés --- */
 
-test("Libellé : identifiant, description et mention recommandé", () => {
-  const label = modelLabel(RECOMMENDED_MODEL, RECOMMENDED_MODEL);
-  assert.strictEqual(
-    label,
-    `${RECOMMENDED_MODEL} - ${MODEL_DESCRIPTIONS[RECOMMENDED_MODEL]} (recommandé)`
-  );
+test("Libellé : ce que le modèle apporte et mention recommandé", () => {
+  assert.strictEqual(modelLabel(RECOMMENDED_MODEL, RECOMMENDED_MODEL),
+    "Équilibré, ≈ 6 s (recommandé)");
 });
 
-test("Libellé : séparateur en tiret simple, pas en tiret cadratin", () => {
-  const label = modelLabel("openweight-medium", RECOMMENDED_MODEL);
-  assert.ok(label.includes(" - "), `séparateur inattendu dans : ${label}`);
-  assert.ok(!label.includes("—"), `tiret cadratin dans : ${label}`);
+test("Ordre : recommandé, rapide, approfondi, puis les autres", () => {
+  assert.deepStrictEqual(["zeta", "openweight-large", "alpha", "openweight-small",
+    RECOMMENDED_MODEL].sort(comparerModeles),
+  [RECOMMENDED_MODEL, "openweight-small", "openweight-large", "alpha", "zeta"]);
 });
 
 test("Libellé : pas de mention recommandé pour les autres modèles", () => {

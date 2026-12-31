@@ -24,12 +24,12 @@ window.Albert = window.Albert || {};
 window.albertTraductionPrete = true;
 
 browser.storage.local.get("popupTheme").then((r) => {
-  Albert.popupTheme = r.popupTheme || "dark";
+  Albert.popupTheme = r.popupTheme || "auto";
 });
 
 browser.storage.onChanged.addListener((changes) => {
   if (changes.popupTheme) {
-    Albert.popupTheme = changes.popupTheme.newValue || "dark";
+    Albert.popupTheme = changes.popupTheme.newValue || "auto";
   }
 });
 

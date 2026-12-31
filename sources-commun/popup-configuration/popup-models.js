@@ -115,12 +115,17 @@ const EDITEURS = [
 const nomsReels = new Map();
 
 /**
- * Affiche à gauche du <select> le logo de l'éditeur du modèle choisi.
+ * Affiche à gauche du <select> le logo de l'éditeur du modèle choisi, et
+ * dessous son identifiant technique, cité par les messages d'erreur.
  * Un <option> natif ne peut pas porter d'image.
  */
 function majLogoModele() {
   const id = modelSelect.value;
   modelLogo.hidden = !id;
+  const technique = document.getElementById("model-id");
+  technique.textContent = id;
+  /* Sans description, le libellé est déjà l'identifiant. */
+  technique.hidden = !(id in MODEL_DESCRIPTIONS);
   if (!id) return;
   const reel = nomsReels.get(id) || id;
   const trouve = EDITEURS.find(([, motif]) => motif.test(reel));
@@ -161,18 +166,26 @@ function preferredIdFor(m) {
 }
 
 /**
- * Construit le libellé affiché pour un modèle dans le <select>.
+ * Construit le libellé affiché pour un modèle : ce qu'il apporte, ou son
+ * identifiant s'il n'est pas documenté.
  *
- * @param {string} id            - Identifiant du modèle (alias de préférence).
- * @param {string} recommendedId - Id du modèle recommandé.
- * @returns {string} Libellé formaté (ex. : "openweight-large - Complexe (120B) (recommandé)").
+ * @param {string} id              - Identifiant du modèle (alias de préférence).
+ * @param {string} [recommendedId] - Id du modèle recommandé.
+ * @returns {string} Libellé (ex. : "Équilibré, ≈ 6 s (recommandé)").
  */
 function modelLabel(id, recommendedId) {
-  const desc = MODEL_DESCRIPTIONS[id];
-  const parts = [id];
-  if (desc) parts.push(`- ${desc}`);
-  if (id === recommendedId) parts.push(AlbertI18n.t("modele.recommande"));
-  return parts.join(" ");
+  const nom = MODEL_DESCRIPTIONS[id] || id;
+  return id === recommendedId
+    ? `${nom} ${AlbertI18n.t("modele.recommande")}` : nom;
+}
+
+/* Le conseillé en tête, puis du plus rapide au plus lent, puis les autres. */
+const ORDRE_MODELES = [RECOMMENDED_MODEL, "openweight-small", "openweight-large"];
+
+function comparerModeles(a, b) {
+  const rang = (id) => (ORDRE_MODELES.includes(id)
+    ? ORDRE_MODELES.indexOf(id) : ORDRE_MODELES.length);
+  return rang(a) - rang(b) || a.localeCompare(b);
 }
 
 /* Remplace la liste par une seule entrée sans valeur (état ou erreur). */
@@ -184,6 +197,18 @@ function remplirListe(texte) {
   modelSelect.appendChild(option);
 }
 
+/* Au-delà, le serveur est tenu pour en panne. */
+const DELAI_MODELES_S = 10;
+
+/* Essai de connexion en cours. Un nouvel essai ou Retour l'annule : sa
+   réponse, arrivée trop tard, ne doit plus rien changer. */
+let essai = null;
+
+function annulerEssai() {
+  if (essai) essai.abort();
+  essai = null;
+}
+
 /**
  * Charge les modèles disponibles depuis l'API et remplit le <select>.
  *
@@ -192,21 +217,27 @@ function remplirListe(texte) {
  * présélectionne le modèle sauvegardé (après normalisation) ou le
  * modèle recommandé.
  *
- * @returns {Promise<boolean>} Vrai si la liste a été remplie. En cas
- *   d'échec, le motif exact est déjà affiché par showStatus : l'appelant
- *   n'a rien à ajouter.
+ * @returns {Promise<boolean>} Vrai si la liste a été remplie. Faux en
+ *   cas d'échec, dont signalerServeur a déjà affiché le motif, ou si
+ *   l'essai a été annulé : l'appelant n'a rien à ajouter.
  */
 async function fetchModels() {
-  const apiKey = document.getElementById("api-key").value.trim();
-  const apiBase = (document.getElementById("api-base").value.trim()
-    || DEFAULT_API_BASE).replace(/\/+$/, "");
+  annulerEssai();
+  const { cle: apiKey, base: apiBase } = Object.assign(essayee, saisie());
+
+  const echec = (etat, motif, liste = "modele.erreurChargement") => {
+    signalerServeur(etat, motif);
+    remplirListe(AlbertI18n.t(liste));
+    return false;
+  };
 
   if (!apiBaseAutorisee(apiBase)) {
-    showStatus(AlbertI18n.t("popup.urlRefusee"), "err");
-    remplirListe(AlbertI18n.t("modele.erreurChargement"));
-    return false;
+    return echec("erreur", AlbertI18n.t("popup.urlRefusee"));
   }
 
+  const courant = essai = new AbortController();
+  const delai = setTimeout(() => courant.abort(), DELAI_MODELES_S * 1000);
+  signalerServeur("attente");
   remplirListe(AlbertI18n.t("modele.chargement"));
 
   try {
@@ -215,16 +246,27 @@ async function fetchModels() {
        le ferait répondre 401. */
     const response = await fetch(`${apiBase}/v1/models`, {
       headers: apiKey ? { Authorization: `Bearer ${apiKey}` } : {},
+      signal: courant.signal,
     });
+    if (essai !== courant) return false;
 
     if (!response.ok) {
-      showStatus(AlbertI18n.t("modele.erreurApi", { statut: response.status }), "err");
-      remplirListe(AlbertI18n.t("modele.erreurChargement"));
-      return false;
+      const { status } = response;
+      if (status === 401 || status === 403) return echec("cle", "");
+      const motif = AlbertI18n.t("modele.erreurApi", { statut: status });
+      if (status >= 500) return echec("panne", motif);
+      return echec("erreur", status === 404
+        ? AlbertI18n.t("popup.reponseInattendue") + " " + motif : motif);
     }
 
-    const data = await response.json();
-    const rawModels = (data.data || []).filter(estModeleDeChat);
+    /* Un portail d'accès au réseau répond 200 avec une page HTML. */
+    const data = await response.json().catch(() => null);
+    if (essai !== courant) return false;
+    if (courant.signal.aborted) throw new Error("délai dépassé");
+    if (!data || !Array.isArray(data.data)) {
+      return echec("erreur", AlbertI18n.t("popup.reponseInattendue"));
+    }
+    const rawModels = data.data.filter(estModeleDeChat);
 
     /* Déduplique au cas où plusieurs entrées partageraient le même alias. */
     const seen = new Set();
@@ -236,56 +278,63 @@ async function fetchModels() {
       models.push(id);
       nomsReels.set(id, [m.id, ...(m.aliases || [])].join(" "));
     }
-    models.sort();
+    models.sort(comparerModeles);
 
     if (models.length === 0) {
       /* Seul chemin d'échec qui restait muet : le bouton de rechargement
          semblait sans effet, et l'enregistrement accusait la clé API
          alors que la réponse était valide mais vide après filtrage. */
-      showStatus(
-        AlbertI18n.t("modele.aucunUtilisable", { n: (data.data || []).length }),
-        "err"
-      );
-      remplirListe(AlbertI18n.t("modele.aucunDisponible"));
-      return false;
+      return echec("erreur",
+        AlbertI18n.t("modele.aucunUtilisable", { n: data.data.length }),
+        "modele.aucunDisponible");
     }
 
     const saved = normalizeModelId(
       (await browser.storage.local.get("model")).model || ""
     );
+    if (essai !== courant) return false;
     const savedAvailable = saved && models.includes(saved);
 
     const recommendedId = models.includes(RECOMMENDED_MODEL)
       ? RECOMMENDED_MODEL
       : "";
 
-    modelSelect.innerHTML = "";
+    /* Le modèle enregistré n'est pas servi et rien ne le remplace : ne
+       pas laisser le navigateur montrer le premier de la liste, qui n'est
+       pas celui en service. */
+    const introuvable = saved && !savedAvailable && !recommendedId;
+    if (introuvable) remplirListe(AlbertI18n.t("modele.choisir"));
+    else modelSelect.innerHTML = "";
     for (const id of models) {
       const opt = document.createElement("option");
       opt.value = id;
       opt.textContent = modelLabel(id, recommendedId);
-      if (savedAvailable && id === saved) {
-        opt.selected = true;
-      } else if (!savedAvailable && id === recommendedId) {
-        opt.selected = true;
-      }
+      opt.selected = id === (savedAvailable ? saved : recommendedId);
       modelSelect.appendChild(opt);
     }
 
+    signalerServeur(introuvable ? "modele" : "connecte");
     return true;
-  } catch (err) {
-    showStatus(AlbertI18n.t("modele.erreurReseauDetail", { detail: err.message }), "err");
-    remplirListe(AlbertI18n.t("modele.erreurReseau"));
-    return false;
+  } catch {
+    if (essai !== courant) return false;
+    if (courant.signal.aborted) {
+      return echec("panne", AlbertI18n.t("popup.delai", { secondes: DELAI_MODELES_S }));
+    }
+    /* Réseau coupé : le serveur n'y est pour rien. */
+    return echec(navigator.onLine ? "panne" : "erreur",
+      AlbertI18n.t("modele.erreurReseau") + ".", "modele.erreurReseau");
   } finally {
-    majLogoModele();
+    clearTimeout(delai);
+    if (essai === courant) majLogoModele();
   }
 }
 
 refreshBtn.addEventListener("click", async () => {
+  /* Un nouvel essai annulerait l'enregistrement en cours. */
+  if (enregistrementEnCours) return;
   if (await fetchModels()) {
-    showStatus(
-      AlbertI18n.tn("modele.disponibles", modelSelect.options.length), "ok");
+    const n = [...modelSelect.options].filter((o) => o.value).length;
+    confirmer("model-confirmation", AlbertI18n.tn("modele.disponibles", n));
   }
   /* Rafraîchir aussi les limites : une sélection programmatique du
      <select> ne déclenche pas l'event 'change'. */
