@@ -1,12 +1,13 @@
-## Auguste v1.2.0
+## Auguste v1.3.0
 
-Auguste vous prévient quand Albert ne répond pas. La notification propose de changer de modèle ou d'ouvrir la page d'état d'Albert. Si Albert est en panne, Auguste arrête ses envois ; un clic sur le badge relance la vérification.
+La fenêtre de réglages a été refaite. Elle s'ouvre sur l'état de la connexion, votre bilan et votre usage du jour. Les réglages, la connexion et le soutien au projet ont chacun leur écran.
 
-- La clé et les textes ne partent plus vers une adresse http://, sauf sur votre ordinateur (localhost et 127.0.0.1).
-- Les champs reconnus comme carte bancaire, IBAN ou code à usage unique ne sont plus envoyés.
-- Les corrections s'ouvrent au clavier, avec Entrée ou Espace sur le badge (Firefox et Chromium).
-- "A demain" et "A bientôt" en début de phrase sont maintenant signalés.
-- Les boutons bleus et les bordures des champs sont plus visibles.
+- "Vérifier sur ce site" coupe la vérification sur le site ouvert (Firefox et Chromium). Le clic droit pour reformuler ou traduire reste disponible.
+- Si la connexion échoue, Auguste dit si la clé est refusée, si le modèle n'existe plus ou si le serveur ne répond pas.
+- Une clé ou une adresse modifiée est testée avant d'être enregistrée.
+- La liste des modèles indique ce que chacun apporte : équilibré, rapide ou approfondi.
+- Si vous n'avez jamais choisi de thème, Auguste suit celui de votre ordinateur. Il était sombre jusqu'ici.
+- Un bouton ouvre PayPal pour soutenir le projet.
 
 ### Téléchargements
 

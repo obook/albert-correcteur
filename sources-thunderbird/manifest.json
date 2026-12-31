@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Auguste",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "default_locale": "fr",
   "description": "__MSG_descriptionThunderbird__",
   "author": "Olivier Booklage",

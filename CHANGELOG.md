@@ -7,6 +7,33 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+## [1.3.0] - 2026-12-31
+
+### Ajouté
+- Dans Firefox et Chromium, "Vérifier sur ce site" coupe la vérification sur
+  le site ouvert, cadres intégrés compris. Le clic droit pour reformuler ou
+  traduire reste disponible. Les sites exclus sont listés dans les réglages.
+- La popup de configuration dit si Auguste est connecté, à l'arrêt, si le
+  modèle n'est plus servi, si la clé est refusée ou si le serveur ne répond pas.
+- À la première ouverture, elle indique à quel serveur partiront les textes.
+- L'usage du jour s'affiche en jauge.
+- Un bouton ouvre PayPal pour soutenir le projet, à côté du QR code.
+
+### Modifié
+- L'accueil de la popup montre l'état, le site ouvert, le bilan et l'usage du
+  jour. Les réglages, la connexion et le soutien au projet ont chacun leur
+  écran, à la place des onglets.
+- À la première ouverture, seule la clé est demandée. Le modèle conseillé est
+  choisi d'office.
+- Une clé ou une URL modifiée est vérifiée avant d'être enregistrée.
+- Le modèle est enregistré dès qu'il est choisi. La liste dit ce que chacun
+  apporte (équilibré, rapide, approfondi) et le conseillé vient en tête.
+- Sans choix enregistré, le thème suit celui du système. Il était sombre.
+- Les limites du compte n'affichent plus les sigles rpd et tpd.
+- Dans la popup de configuration, chaque message s'affiche à l'endroit de
+  l'action. Plus aucun ne recouvre la page.
+- Le sous-titre devient "Le correcteur avec Albert API".
+
 ## [1.2.0] - 2026-12-28
 
 ### Ajouté
