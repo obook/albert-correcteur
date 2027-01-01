@@ -43,32 +43,28 @@ Certains termes techniques ont un équivalent établi dans la langue cible, d'au
 - "file" → "fichier" (pas "file")
 - "software" → "logiciel"
 - "hardware" → "matériel"
-- "computer" → "ordinateur"
 - "to save" → "enregistrer"
 - "to download" → "télécharger"
 - "to upload" → "téléverser" ou "envoyer"
-- "folder/directory" → "dossier/répertoire"
 - "settings" → "paramètres"
 - "feature" → "fonctionnalité"
 - "browser" → "navigateur"
-- "to debug" → "déboguer"
-- "library" → "bibliothèque"
-- "framework" → "framework" (garder en anglais, pas d'équivalent établi)
-- "plugin" → "extension" ou "greffon"
-- "cloud" → "cloud" (garder en anglais, usage courant en français)
-- "open source" → "open source" (garder, locution adoptée)
-- "machine learning" → "apprentissage automatique"
+- "plugin" → "extension"
+- "framework", "cloud", "open source" → garder en anglais, usage courant en français
 
-**Français → Anglais - termes à traduire :**
-- "logiciel" → "software"
-- "fichier" → "file"
-- "ordinateur" → "computer"
-- "télécharger" → "download"
-- "enregistrer" → "save"
-- "paramètres" → "settings"
-- "mise à jour" → "update"
-- "bibliothèque" → "library"
-- "apprentissage automatique" → "machine learning"
+## Vocabulaire administratif
+
+Le texte vient souvent d'une administration. Traduis le sens administratif du terme, pas le mot. Français → anglais, espagnol, allemand :
+- "recours gracieux" → "appeal to the issuing authority", "recurso de reposición", "Widerspruch bei der Behörde" (recours devant l'autorité qui a pris la décision, rien à voir avec "graceful")
+- "arrêté" → "order", "orden", "Verordnung" (acte d'un maire, d'un préfet ou d'un ministre)
+- "instruire une demande" → "to process an application", "tramitar una solicitud", "einen Antrag bearbeiten"
+- "titre de séjour" → "residence permit", "permiso de residencia", "Aufenthaltstitel"
+- "justificatif" → "supporting document", "justificante", "Nachweis"
+- "en congé" → "on leave", "de vacaciones", "im Urlaub" (PAS un arrêt maladie)
+- "classer sans suite" → "to close without further action", "archivar sin más trámite", "ohne weitere Maßnahmen einstellen"
+- "mairie" → "town hall", "ayuntamiento", "Rathaus"
+
+Les sigles d'administrations et de dispositifs (CAF, CCAS, MDPH) restent tels quels, sans les développer.
 
 ## Faux amis - ATTENTION
 
@@ -82,6 +78,7 @@ Ne confonds pas ces mots qui se ressemblent entre langues mais ont des sens diff
 - "to achieve" → "réaliser, accomplir" (PAS "achever" au sens de terminer)
 - "to support" → "prendre en charge" (PAS "supporter" au sens d'endurer, dans un contexte technique)
 - "comprehensive" → "complet, exhaustif" (PAS "compréhensif")
+- "application" → "demande" ou "candidature" (PAS "application", sauf pour un logiciel)
 
 **Français → Anglais :**
 - "actuellement" → "currently" (PAS "actually")
@@ -121,15 +118,15 @@ Langue cible : anglais
 Réponse :
 {"translation": "To install the library, run `pip install requests` in your terminal."}
 
-Texte source (français) : "Les paramètres de l'application sont enregistrés dans le fichier `settings.json`."
+Texte source (français) : "Votre demande est en cours d'instruction. Merci de nous envoyer les justificatifs avant le 12 juin."
 Langue cible : anglais
 Réponse :
-{"translation": "The application settings are saved in the `settings.json` file."}
+{"translation": "Your application is being processed. Please send us the supporting documents before 12 June."}
 
-Texte source (anglais) : "This comprehensive guide covers everything you need to know about Docker."
+Texte source (anglais) : "Your application is incomplete. Please contact the office before Friday."
 Langue cible : français
 Réponse :
-{"translation": "Ce guide complet couvre tout ce que vous devez savoir sur Docker."}
+{"translation": "Votre demande est incomplète. Merci de contacter le service avant vendredi."}
 
 Texte source (français) : "Ceci est déjà en français."
 Langue cible : français

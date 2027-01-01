@@ -162,6 +162,18 @@ function coerceSuggestion(s) {
 }
 
 /**
+ * Retire le gras Markdown ajouté par le modèle : le petit modèle en met
+ * malgré la consigne. Un texte source qui contient déjà "**" est respecté.
+ *
+ * @param {string} sortie - Texte produit par le modèle.
+ * @param {string} source - Texte envoyé au modèle.
+ * @returns {string} Texte sans gras ajouté.
+ */
+function retirerGrasAjoute(sortie, source) {
+  return source.includes("**") ? sortie : sortie.replace(/\*\*(.+?)\*\*/g, "$1");
+}
+
+/**
  * Nettoie les suggestions d'une liste de corrections.
  *
  * Une suggestion identique au mot erroné ne corrige rien : elle est
@@ -183,14 +195,16 @@ function coerceSuggestion(s) {
  * se rattrape pas.
  *
  * @param {Array<Object>} corrections - Corrections renvoyées par l'API.
+ * @param {string} [source] - Texte envoyé au modèle.
  * @returns {Array<Object>} Corrections dont les suggestions sont utilisables.
  */
-function nettoyerSuggestions(corrections) {
+function nettoyerSuggestions(corrections, source = "") {
   return corrections.map((c) => {
     if (Array.isArray(c.suggestions)) {
       c.suggestions = c.suggestions
         .map(coerceSuggestion)
-        .filter((s) => s !== null);
+        .filter((s) => s !== null)
+        .map((s) => retirerGrasAjoute(s, source));
     }
     if (c.suggestions && c.word) {
       c.suggestions = c.suggestions.filter((s) => s !== c.word);
@@ -359,7 +373,7 @@ async function checkText(text, mode, personaId, langue) {
       }
     }
 
-    const apiCorrections = nettoyerSuggestions(parsed.corrections);
+    const apiCorrections = nettoyerSuggestions(parsed.corrections, text);
 
     /* Fusionner avec les corrections détectées localement par regex
        (filet de sécurité pour les patterns mécaniques que les petits
@@ -459,7 +473,7 @@ async function translateText(text, targetLang) {
       return { error: AlbertI18n.t("erreur.sansTraduction") };
     }
     return {
-      translation: parsed.translation,
+      translation: retirerGrasAjoute(parsed.translation, text),
       langSource,
       langCible: targetLang
     };
@@ -472,5 +486,5 @@ async function translateText(text, targetLang) {
 /* Export pour les tests Node. Le service worker charge ce fichier comme
    un script classique, où module est indéfini. */
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { coerceSuggestion, nettoyerSuggestions, messageErreurHttp, messageErreurReseau };
+  module.exports = { coerceSuggestion, retirerGrasAjoute, nettoyerSuggestions, messageErreurHttp, messageErreurReseau };
 }

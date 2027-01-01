@@ -15,7 +15,7 @@
 const assert = require("assert");
 const path = require("path");
 
-const { coerceSuggestion, nettoyerSuggestions } =
+const { coerceSuggestion, retirerGrasAjoute, nettoyerSuggestions } =
   require(path.join(__dirname, "..", "sources-commun", "service", "service-api.js"));
 
 let passed = 0;
@@ -107,6 +107,23 @@ test("objet sans clé connue : première chaîne non vide", () => {
 
 test("objet sans aucune chaîne : null", () => {
   assert.strictEqual(coerceSuggestion({ n: 3 }), null);
+});
+
+console.log("\nGras Markdown ajouté par le modèle :");
+
+test("le gras absent de la source est retiré", () => {
+  assert.strictEqual(retirerGrasAjoute("une **multa coercitiva** le **12 avril**", "une astreinte"),
+    "une multa coercitiva le 12 avril");
+});
+
+test("le gras de la source est gardé", () => {
+  assert.strictEqual(retirerGrasAjoute("the **web framework**", "le **framework web**"),
+    "the **web framework**");
+});
+
+test("les suggestions de reformulation sont nettoyées aussi", () => {
+  const sortie = nettoyerSuggestions([correction("", ["un **PAP**"])], "un PAP accordé");
+  assert.deepStrictEqual(sortie[0].suggestions, ["un PAP"]);
 });
 
 console.log(`\n${passed} passé(s), ${failed} échoué(s)`);
