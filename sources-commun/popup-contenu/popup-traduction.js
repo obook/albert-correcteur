@@ -78,6 +78,7 @@ Albert.closeTranslationPopup = function () {
  */
 Albert.doTranslate = async function (texte, langueCible, elements) {
   const { resultat, copie, chargement, direction } = elements;
+  const demande = Albert.demandeTraduction = {};
 
   chargement.textContent = AlbertI18n.t("traduction.enCours");
   direction.textContent = "";
@@ -100,6 +101,9 @@ Albert.doTranslate = async function (texte, langueCible, elements) {
        affiché sans fin et sans explication. */
     reponse = { error: AlbertI18n.t("traduction.pasDeReponseDetail", { detail: err && err.message }) };
   }
+
+  /* Une autre langue a été choisie pendant l'attente. */
+  if (Albert.demandeTraduction !== demande) return;
 
   chargement.textContent = "";
 
