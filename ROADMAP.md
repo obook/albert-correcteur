@@ -65,3 +65,12 @@ puces sans case sont des constats, il n'y a rien à y exécuter.
   - [ ] Remplacer les captures de l'ancienne popup sur le Chrome Web Store.
   - [ ] Cocher "Sponsorships" dans les réglages du dépôt GitHub pour afficher le bouton Sponsor.
   - [ ] Choisir entre "Albert API" et "IA Albert" dans le README, le site et la description de l'extension. La popup écrit "Albert API".
+
+- [ ] **R15.** Rédiger un brouillon à partir d'une consigne, dans le champ ou le courriel.
+  - À faire après R09, dont le ton servira aussi à la rédaction.
+  - Risque principal : le modèle invente une date, un délai ou un article de loi.
+  - Le message auquel on répond n'est pas transmis, il contient les données d'un tiers.
+  - [ ] Écrire le prompt : une information absente devient `[date à préciser]`.
+  - [ ] L'essayer sur une dizaine de consignes réelles. Abandonner R15 si les modèles d'Albert inventent encore des faits.
+  - [ ] Ajouter un clic droit "Rédiger..." qui ouvre une fenêtre avec une consigne et un ton.
+  - [ ] Afficher le brouillon dans la fenêtre et l'insérer seulement au clic.
