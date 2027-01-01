@@ -32,7 +32,7 @@ async function test(nom, fn) {
 function ouvrir() {
   const element = () => ({ textContent: "", style: {}, setAttribute() {},
     closest: () => ({ isConnected: false }) });
-  const p = { demandes: {}, toasts: [], comptes: 0, elements: {
+  const p = { demandes: {}, envois: [], toasts: [], comptes: 0, elements: {
     resultat: element(), copie: element(), chargement: element(), direction: element() } };
   const { Albert } = charger(["sources-commun/popup-contenu/popup-traduction.js"], {
     Albert: { nomLangue: (code) => code, showToast: (m) => p.toasts.push(m),
@@ -42,11 +42,15 @@ function ouvrir() {
       storage: { local: { set: async () => {}, get: async () => ({}) },
         onChanged: { addListener() {} } },
       runtime: { sendMessage: ({ targetLang }) => new Promise((repondre) => {
+        p.envois.push(targetLang);
         p.demandes[targetLang] = repondre;
       }) },
     },
   });
-  p.traduire = (langue) => { Albert.doTranslate("Bonjour", langue, p.elements); };
+  p.traduire = async (langue) => {
+    Albert.doTranslate("Bonjour", langue, p.elements);
+    await new Promise((r) => setImmediate(r));
+  };
   p.repondre = async (langue, reponse) => {
     p.demandes[langue](reponse);
     await new Promise((r) => setImmediate(r));
@@ -91,6 +95,49 @@ async function main() {
     await p.repondre("en", { translation: "Hello", langSource: "fr" });
     assert.strictEqual(p.elements.resultat.textContent, "Hello");
     assert.strictEqual(p.elements.chargement.textContent, "");
+  });
+
+  console.log("Langue déjà traduite :");
+
+  await test("Y revenir l'affiche sans nouvel envoi", async () => {
+    const p = ouvrir();
+    await p.traduire("en");
+    await p.repondre("en", { translation: "Hello", langSource: "fr" });
+    await p.traduire("es");
+    await p.repondre("es", { translation: "Hola", langSource: "fr" });
+    await p.traduire("en");
+    assert.strictEqual(p.elements.resultat.textContent, "Hello");
+    assert.strictEqual(p.elements.chargement.textContent, "");
+    assert.deepStrictEqual([p.envois, p.comptes], [["en", "es"], 2]);
+  });
+
+  await test("Une réponse arrivée trop tard sert si on y revient", async () => {
+    const p = ouvrir();
+    await p.traduire("en");
+    await p.traduire("es");
+    await p.repondre("en", { translation: "Hello", langSource: "fr" });
+    await p.traduire("en");
+    assert.strictEqual(p.elements.resultat.textContent, "Hello");
+    assert.deepStrictEqual(p.envois, ["en", "es"]);
+  });
+
+  await test("Choisir la langue affichée relance la traduction", async () => {
+    const p = ouvrir();
+    await p.traduire("en");
+    await p.repondre("en", { translation: "Hello", langSource: "fr" });
+    await p.traduire("en");
+    await p.repondre("en", { translation: "Hi", langSource: "fr" });
+    assert.strictEqual(p.elements.resultat.textContent, "Hi");
+    assert.deepStrictEqual(p.envois, ["en", "en"]);
+  });
+
+  await test("Un échec n'est pas gardé", async () => {
+    const p = ouvrir();
+    await p.traduire("en");
+    await p.repondre("en", { error: "Limite atteinte." });
+    await p.traduire("en");
+    await p.repondre("en", { translation: "Hello", langSource: "fr" });
+    assert.strictEqual(p.elements.resultat.textContent, "Hello");
   });
 
   console.log(`\n${passed} passé(s), ${failed} échoué(s)`);

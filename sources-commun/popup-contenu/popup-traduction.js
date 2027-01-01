@@ -69,8 +69,28 @@ Albert.closeTranslationPopup = function () {
   Albert.restoreFocus();
 };
 
+/* Demande une traduction au script de fond. Ne lève jamais d'erreur. */
+async function demanderTraduction(texte, langueCible) {
+  try {
+    return await browser.runtime.sendMessage({
+      type: "translate",
+      text: texte,
+      targetLang: langueCible,
+    });
+  } catch (err) {
+    /* Script de fond injoignable (extension en cours de mise à jour,
+       par exemple). Sans ce rattrapage, "Traduction en cours" restait
+       affiché sans fin et sans explication. */
+    return { error: AlbertI18n.t("traduction.pasDeReponseDetail", { detail: err && err.message }) };
+  }
+}
+
 /**
  * Traduit le texte et met à jour la popup.
+ *
+ * Les langues déjà demandées sont gardées dans elements, donc jusqu'à la
+ * fermeture de la popup : y revenir ne refait pas d'appel. Choisir la
+ * langue affichée en refait un, pour obtenir une autre version.
  *
  * @param {string} texte      - Texte d'origine.
  * @param {string} langueCible - Code de la langue visée.
@@ -88,19 +108,15 @@ Albert.doTranslate = async function (texte, langueCible, elements) {
   Albert.lastTranslationLang = langueCible;
   browser.storage.local.set({ lastTranslationLang: langueCible });
 
-  let reponse;
-  try {
-    reponse = await browser.runtime.sendMessage({
-      type: "translate",
-      text: texte,
-      targetLang: langueCible,
-    });
-  } catch (err) {
-    /* Script de fond injoignable (extension en cours de mise à jour,
-       par exemple). Sans ce rattrapage, "Traduction en cours" restait
-       affiché sans fin et sans explication. */
-    reponse = { error: AlbertI18n.t("traduction.pasDeReponseDetail", { detail: err && err.message }) };
+  const demandees = elements.demandees ??= new Map();
+  if (elements.affichee === langueCible) demandees.delete(langueCible);
+  elements.affichee = null;
+  if (!demandees.has(langueCible)) {
+    demandees.set(langueCible, demanderTraduction(texte, langueCible));
   }
+  const reponse = await demandees.get(langueCible);
+  /* Un échec se retente. */
+  if (!reponse || reponse.error) demandees.delete(langueCible);
 
   /* Une autre langue a été choisie pendant l'attente. */
   if (Albert.demandeTraduction !== demande) return;
@@ -121,7 +137,9 @@ Albert.doTranslate = async function (texte, langueCible, elements) {
       + " → " + Albert.nomLangue(langueCible, true);
   }
   resultat.textContent = reponse.translation;
-  Albert.compterUsage("traductions");
+  elements.affichee = langueCible;
+  if (!reponse.comptee) Albert.compterUsage("traductions");
+  reponse.comptee = true;
   resultat.setAttribute("lang", langueCible);
   resultat.style.display = "block";
   copie.style.display = "inline-block";

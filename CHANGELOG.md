@@ -7,6 +7,10 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Modifié
+- Revenir à une langue déjà traduite l'affiche aussitôt, sans nouvel appel, tant
+  que la fenêtre de traduction est ouverte.
+
 ### Corrigé
 - Dans Firefox et Chromium, modifier un texte qui contient des lignes vides ne
   décale plus les corrections et n'en fait plus disparaître.

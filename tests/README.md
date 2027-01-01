@@ -38,7 +38,7 @@ Les suites simulent les réponses d'Albert et restent au vert quand Albert chang
 | `test-pannes.js` | 12 | Panne d'Albert : notification après 30 s, arrêt des envois, reprise au clic, message de llm-proxy, modèle surchargé, coche réservée à un texte vérifié |
 | `test-verification-partielle.js` | 4 | Un seul paragraphe modifié : corrections sur le bon mot, avec ou sans lignes vides |
 | `test-consignes.js` | 5 | Consigne envoyée selon le modèle qui répond et la langue reconnue |
-| `test-traduction-ordre.js` | 4 | Deux traductions demandées de suite, réponses dans le désordre |
+| `test-traduction-ordre.js` | 8 | Deux traductions demandées de suite, réponses dans le désordre, langue déjà traduite |
 | `test-modele-autre-serveur.js` | 5 | Nom du modèle envoyé à Albert ou à un autre serveur |
 | `test-prompt-templates.js` | 18 | Fichiers prompts (correction, reformulation, traduction), placeholders, substitution des langues |
 | `test-detect-language.js` | 16 | Détection de langue (FR/EN/ES/DE), repli sur le français, casse, ponctuation, mélanges |
