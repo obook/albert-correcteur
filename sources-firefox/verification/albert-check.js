@@ -156,9 +156,12 @@ Albert._triggerCheckInterne = async function (el, state, text) {
       const ctxStart = Math.max(0, modIdx - 1);
       const ctxEnd = Math.min(newParas.length - 1, modIdx + 1);
       const contextParas = newParas.slice(ctxStart, ctxEnd + 1);
-      const sendText = contextParas.map((p) => p.text).join("\n");
       /* Offset du premier paragraphe du contexte dans le texte complet */
       const baseOffset = contextParas[0].offset;
+      /* Découpé dans le texte, lignes vides comprises : recoller les
+         paragraphes décalait les corrections d'un caractère par ligne. */
+      const dernier = contextParas[contextParas.length - 1];
+      const sendText = text.slice(baseOffset, dernier.offset + dernier.text.length);
       incremental = {
         sendText,
         baseOffset,
