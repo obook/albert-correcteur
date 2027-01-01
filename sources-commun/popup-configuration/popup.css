@@ -199,14 +199,20 @@ h1 {
   border-radius: 1em;
 }
 
-/* Un problème de connexion bloque tout : il passe devant le bilan. */
+/* Le bilan passe devant l'état, sauf si un problème de connexion bloque
+   tout (classe posée par popup-etat.js). */
 main {
   display: flex;
   flex-direction: column;
 }
 
-.etat:is([data-etat="modele"], [data-etat="cle"], [data-etat="panne"], [data-etat="erreur"]) {
+.etat:not(.devant) + .bilan {
   order: -1;
+}
+
+/* À l'arrêt, "Auguste le vérifie tout seul" serait faux. */
+[data-etat="arret"] + .bilan .debut {
+  display: none;
 }
 
 /* --- État de la connexion --- */

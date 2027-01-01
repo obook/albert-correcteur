@@ -18,7 +18,8 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 - La liste des modèles n'affiche plus de durée, trop variable.
 - L'accueil s'ouvre sur le bilan. Un problème de connexion s'affiche avant lui.
 - Sous "Connecté", l'accueil écrit "Modèle : Équilibré" au lieu de "Équilibré".
-- Le temps économisé s'écrit "environ 44 min", sans le symbole "≈".
+- Le temps économisé s'écrit "environ 44 min", sans le symbole "≈". Le message
+  de quota épuisé ne l'utilise plus non plus.
 - Sur un site coupé, l'accueil explique mieux ce qui reste possible par le clic
   droit.
 - Réglages, Aide, Soutenir le projet et Code source sont des boutons, à la

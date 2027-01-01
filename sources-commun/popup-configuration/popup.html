@@ -32,19 +32,6 @@
   </header>
 
   <main>
-    <!-- Accueil : le bilan d'abord, ou le mode d'emploi avant tout usage.
-         En cas de problème, l'état passe devant (popup.css). -->
-    <div data-ecrans="accueil">
-      <p id="debut" class="bloc debut" data-i18n="popup.debut" hidden>Écrivez un texte : Auguste le vérifie tout seul. Pour reformuler ou traduire, sélectionnez un texte, puis faites un clic droit.</p>
-
-      <section id="stats" class="bloc stats" aria-label="Bilan" data-i18n-aria-label="stats.bilan" hidden>
-        <div id="stats-fautes" class="stats-tuile"><strong></strong> <span></span></div>
-        <div id="stats-reformulations" class="stats-tuile"><strong></strong> <span></span></div>
-        <div id="stats-traductions" class="stats-tuile"><strong></strong> <span></span></div>
-        <p id="stats-resume" class="stats-resume"><span></span> <strong></strong></p>
-      </section>
-    </div>
-
     <div id="etat" class="bloc etat" data-etat="attente" data-ecrans="accueil connexion">
       <svg class="signe" viewBox="0 0 24 24" aria-hidden="true">
         <path class="signe-attente" d="M4 12h2M11 12h2M18 12h2"/>
@@ -60,6 +47,20 @@
         <button type="button" id="reessayer" class="bouton" data-i18n="popup.reessayer" hidden>Réessayer</button>
         <button type="button" id="modifier" class="bouton" aria-label="Modifier la connexion" data-i18n-aria-label="popup.modifierConnexion" data-i18n="popup.modifier">Modifier</button>
       </div>
+    </div>
+
+    <!-- Le bilan, ou le mode d'emploi avant tout usage. Affiché au-dessus
+         de l'état quand la connexion va bien (popup.css). Il le suit ici
+         pour qu'un lecteur d'écran lise un problème en premier. -->
+    <div class="bilan" data-ecrans="accueil">
+      <p id="debut" class="bloc debut" data-i18n="popup.debut" hidden>Écrivez un texte : Auguste le vérifie tout seul. Pour reformuler ou traduire, sélectionnez un texte, puis faites un clic droit.</p>
+
+      <section id="stats" class="bloc stats" aria-label="Bilan" data-i18n-aria-label="stats.bilan" hidden>
+        <div id="stats-fautes" class="stats-tuile"><strong></strong> <span></span></div>
+        <div id="stats-reformulations" class="stats-tuile"><strong></strong> <span></span></div>
+        <div id="stats-traductions" class="stats-tuile"><strong></strong> <span></span></div>
+        <p id="stats-resume" class="stats-resume"><span></span> <strong></strong></p>
+      </section>
     </div>
 
     <!-- Accueil : ce qui change d'un jour à l'autre. -->

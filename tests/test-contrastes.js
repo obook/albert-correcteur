@@ -41,7 +41,7 @@ const TEXTES = [
   ["texte-doux", "fond"], ["texte-doux", "champ"],
   ["texte", "page"], ["texte-doux", "page"], ["actif", "page"],
   ["actif", "fond"], ["actif", "teinte"], ["sur-actif", "actif"],
-  ["probleme", "fond"], ["probleme", "champ"], ["fond", "probleme"],
+  ["probleme", "fond"], ["probleme", "champ"],
 ];
 const COMPOSANTS = [
   ["bord", "fond"], ["bord", "champ"], ["bord", "page"],

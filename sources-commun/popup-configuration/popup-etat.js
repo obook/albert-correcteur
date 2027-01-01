@@ -104,7 +104,10 @@ function afficherEtat() {
   const etat = ecran === "accueil" && !enService.actif ? "arret" : etatServeur;
   const [titre, detail] = texteEtat(etat);
   const sansProbleme = ["attente", "connecte", "arret"].includes(etat);
-  document.getElementById("etat").dataset.etat = etat;
+  const bloc = document.getElementById("etat");
+  bloc.dataset.etat = etat;
+  /* Un nouvel essai ne déplace pas le bloc : son résultat décidera. */
+  if (etat !== "attente") bloc.classList.toggle("devant", !sansProbleme);
   document.getElementById("etat-titre").textContent = titre;
   document.getElementById("etat-detail").textContent =
     (ecran === "accueil" && (sansProbleme || noteUrgente) && noteEtat) || detail;

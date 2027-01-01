@@ -83,7 +83,7 @@ lancerSuite("=== Écrans de la popup ===", {
   panne: page({ ...CONFIG, stats: STATS }),
   horsLigne: page(CONFIG,
     `Object.defineProperty(navigator, "onLine", { value: false });`),
-  retablie: page(CONFIG, api({ statut: 503 })),
+  retablie: page({ ...CONFIG, stats: STATS }, api({ statut: 503 })),
   refusee: page(CONFIG, api({ statut: 403 })),
   portail: page(CONFIG, api({ html: true })),
   enService: page({ ...CONFIG, stats: STATS,
@@ -204,7 +204,10 @@ lancerSuite("=== Écrans de la popup ===", {
 
   /* --- États de la connexion --- */
   await charger("panne");
-  verifier("panne : l'état passe devant le bilan", await ordre("etat", "stats"), true);
+  verifier("panne : l'état passe devant le bilan, à l'écran et à la lecture",
+    [await ordre("etat", "stats"), await lire(`document.getElementById("etat")
+      .compareDocumentPosition(document.getElementById("stats"))
+      === Node.DOCUMENT_POSITION_FOLLOWING`)], [true, true]);
   verifier("panne : le serveur est nommé, avec le motif", await etat(),
     ["127.0.0.1:9 ne répond pas", "Vos réglages sont conservés. Erreur réseau."]);
   verifier("panne : Réessayer et Modifier",
@@ -226,11 +229,14 @@ lancerSuite("=== Écrans de la popup ===", {
   await charger("retablie");
   verifier("erreur 503 : panne, avec le code", await etat(),
     ["127.0.0.1:9 ne répond pas", "Vos réglages sont conservés. Erreur API (503)"]);
-  await lire("(reponse.statut = 200, 1)");
+  await lire("(reponse.statut = 200, reponse.delai = 800, 1)");
   await cliquer("reessayer");
+  verifier("Réessayer : l'état reste devant le bilan pendant l'essai",
+    [(await etat())[0], await ordre("etat", "stats")], ["Connexion en cours", true]);
+  await pause(800);
   verifier("Réessayer rétablit la connexion et garde le focus",
-    [(await etat())[0], await visible("reessayer"), await focus()],
-    ["Connecté", false, "modifier"]);
+    [(await etat())[0], await visible("reessayer"), await focus(),
+      await ordre("stats", "etat")], ["Connecté", false, "modifier", true]);
 
   await charger("refusee");
   verifier("clé refusée : ce n'est pas une panne",
@@ -239,13 +245,17 @@ lancerSuite("=== Écrans de la popup ===", {
   verifier("clé refusée : Modifier mène au champ de la clé", await focus(), "api-key");
 
   await charger("arretee");
-  verifier("à l'arrêt : aucun texte envoyé, pas de ligne du site",
-    [await etat(), await visible("modifier"), await visible("site")],
-    [["À l'arrêt", "Aucun texte n'est envoyé."], true, false]);
+  verifier("à l'arrêt : aucun texte envoyé, ni ligne du site ni mode d'emploi",
+    [await etat(), await visible("modifier"), await visible("site"),
+      await visible("debut")],
+    [["À l'arrêt", "Aucun texte n'est envoyé."], true, false, false]);
   await lire("(window.ecritureImpossible = true, 1)");
   await cliquer("marche");
   verifier("écriture impossible : l'interrupteur ne ment pas",
     await etat(), ["À l'arrêt", "Le changement n'a pas pu être enregistré."]);
+  await lire("(window.ecritureImpossible = false, 1)");
+  await cliquer("marche");
+  verifier("remis en marche : le mode d'emploi revient", await visible("debut"), true);
 
   /* --- Modèle --- */
   await charger("modeleAbsent");

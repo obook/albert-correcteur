@@ -164,7 +164,7 @@ Object.assign(globalThis.AlbertI18n.textes.es, {
   "quota.tpm": "tokens/minuto (tpm)",
   "quota.tpd": "tokens/día (tpd)",
   "quota.journalier": "diaria",
-  "quota.epuise": "Cuota agotada: {quota}. Se restablece a medianoche UTC, hacia las {heure}, hora local.",
+  "quota.epuise": "Cuota agotada: {quota}. Se restablece a medianoche UTC (hora local: {heure}).",
   "quota.limite": "Límite superado: {type}. Pausa de {secondes}s.",
   "quota.debit": "Límite de frecuencia superado. Pausa de {secondes}s.",
   "menu.reformuler": "Reformular con Auguste",
