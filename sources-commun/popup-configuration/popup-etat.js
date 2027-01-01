@@ -65,7 +65,8 @@ function texteEtat(etat) {
       if (!estEnService(essayee)) {
         return [t("popup.etatVerifie"), t("popup.etatVerifieAide", { serveur: hote })];
       }
-      return [t("popup.etatConnecte"), ecran === "accueil" ? modelLabel(enService.modele) : hote];
+      return [t("popup.etatConnecte"), ecran === "accueil"
+        ? t("popup.etatConnecteAide", { modele: modelLabel(enService.modele) }) : hote];
     case "modele":
       return [t("popup.etatModele"), t("popup.etatModeleAide")];
     case "arret":

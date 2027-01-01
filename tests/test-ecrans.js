@@ -102,6 +102,12 @@ lancerSuite("=== Écrans de la popup ===", {
   const texte = (id) => lire(`document.getElementById("${id}").textContent`);
   const etat = async () => [await texte("etat-titre"), await texte("etat-detail")];
   const focus = () => lire("document.activeElement.id");
+  /* Vrai si les deux blocs sont affichés, le premier au-dessus du second. */
+  const ordre = (haut, bas) => lire(`(() => {
+    const [h, b] = ["${haut}", "${bas}"].map((id) =>
+      document.getElementById(id).getBoundingClientRect());
+    return h.height > 0 && b.height > 0 && h.bottom <= b.top;
+  })()`);
   const saisir = (id, valeur) => lire(`(() => {
     const champ = document.getElementById("${id}");
     champ.value = ${JSON.stringify(valeur)};
@@ -165,7 +171,7 @@ lancerSuite("=== Écrans de la popup ===", {
   await cliquer("save-btn");
   verifier("connexion réussie : l'accueil s'affiche",
     [await visible("ecran-accueil"), await etat()],
-    [true, ["Connecté", "Équilibré"]]);
+    [true, ["Connecté", "Modèle : Équilibré"]]);
   verifier("et dit quoi faire ensuite",
     [(await texte("debut")).startsWith("Écrivez un texte"), await visible("debut")],
     [true, true]);
@@ -198,6 +204,7 @@ lancerSuite("=== Écrans de la popup ===", {
 
   /* --- États de la connexion --- */
   await charger("panne");
+  verifier("panne : l'état passe devant le bilan", await ordre("etat", "stats"), true);
   verifier("panne : le serveur est nommé, avec le motif", await etat(),
     ["127.0.0.1:9 ne répond pas", "Vos réglages sont conservés. Erreur réseau."]);
   verifier("panne : Réessayer et Modifier",
@@ -260,7 +267,7 @@ lancerSuite("=== Écrans de la popup ===", {
   await charger("modeleDisparu");
   verifier("modèle disparu : son remplaçant est enregistré, pas seulement montré",
     [await lire("stockage.model"), await etat()],
-    ["openweight-medium", ["Connecté", "Équilibré"]]);
+    ["openweight-medium", ["Connecté", "Modèle : Équilibré"]]);
 
   /* --- Écran Connexion --- */
   await charger("demandee");
@@ -278,6 +285,8 @@ lancerSuite("=== Écrans de la popup ===", {
 
   await charger("enService");
   verifier("ouverture normale : rien d'annoncé", await texte("annonce"), "");
+  verifier("ouverture normale : le bilan, puis l'état et l'usage du jour",
+    [await ordre("stats", "etat"), await ordre("etat", "usage")], [true, true]);
   verifier("l'accueil ne répète pas le destinataire",
     await visible("ligne-destinataire"), false);
   verifier("usage du jour en jauge et en toutes lettres", await lire(`[
@@ -313,7 +322,7 @@ lancerSuite("=== Écrans de la popup ===", {
   await cliquer("retour");
   verifier("le modèle choisi survit à Retour",
     [await lire("stockage.model"), await etat()],
-    ["openweight-large", ["Connecté", "Approfondi"]]);
+    ["openweight-large", ["Connecté", "Modèle : Approfondi"]]);
 
   await cliquer("modifier");
   await saisir("api-base", "http://127.0.0.1:4000");
@@ -417,7 +426,7 @@ lancerSuite("=== Écrans de la popup ===", {
   await cliquer("reset-stats");
   await cliquer("reset-confirmer");
   await cliquer("retour");
-  verifier("Effacer : le bilan laisse place au mode d'emploi",
+  verifier("Confirmer : le bilan laisse place au mode d'emploi",
     [await lire(`"stats" in stockage`), await visible("stats"), await visible("debut"),
       await focus()], [false, false, true, "reglages"]);
 

@@ -16,6 +16,15 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
   Professionnel, Concis et Clair.
 - "Vérifier sur ce site" devient "Activé sur ce site".
 - La liste des modèles n'affiche plus de durée, trop variable.
+- L'accueil s'ouvre sur le bilan. Un problème de connexion s'affiche avant lui.
+- Sous "Connecté", l'accueil écrit "Modèle : Équilibré" au lieu de "Équilibré".
+- Sur un site coupé, l'accueil explique mieux ce qui reste possible par le clic
+  droit.
+- Réglages, Aide, Soutenir le projet et Code source sont des boutons, à la
+  place des liens. "Code source" passe des réglages à "Soutenir le projet".
+- Le texte des boutons est noir au lieu de bleu, clair en thème sombre.
+- Pour remettre les compteurs à zéro, le bouton rouge "Effacer" devient
+  "Confirmer", sans couleur d'alerte.
 - La traduction connaît des termes administratifs courants : recours gracieux,
   arrêté, titre de séjour.
 

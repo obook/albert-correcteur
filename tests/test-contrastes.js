@@ -37,7 +37,7 @@ function contraste(a, b) {
 }
 
 const TEXTES = [
-  ["texte", "fond"], ["texte", "champ"],
+  ["texte", "fond"], ["texte", "champ"], ["texte", "teinte"],
   ["texte-doux", "fond"], ["texte-doux", "champ"],
   ["texte", "page"], ["texte-doux", "page"], ["actif", "page"],
   ["actif", "fond"], ["actif", "teinte"], ["sur-actif", "actif"],

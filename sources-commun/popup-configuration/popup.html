@@ -32,6 +32,19 @@
   </header>
 
   <main>
+    <!-- Accueil : le bilan d'abord, ou le mode d'emploi avant tout usage.
+         En cas de problème, l'état passe devant (popup.css). -->
+    <div data-ecrans="accueil">
+      <p id="debut" class="bloc debut" data-i18n="popup.debut" hidden>Écrivez un texte : Auguste le vérifie tout seul. Pour reformuler ou traduire, sélectionnez un texte, puis faites un clic droit.</p>
+
+      <section id="stats" class="bloc stats" aria-label="Bilan" data-i18n-aria-label="stats.bilan" hidden>
+        <div id="stats-fautes" class="stats-tuile"><strong></strong> <span></span></div>
+        <div id="stats-reformulations" class="stats-tuile"><strong></strong> <span></span></div>
+        <div id="stats-traductions" class="stats-tuile"><strong></strong> <span></span></div>
+        <p id="stats-resume" class="stats-resume"><span></span> <strong></strong></p>
+      </section>
+    </div>
+
     <div id="etat" class="bloc etat" data-etat="attente" data-ecrans="accueil connexion">
       <svg class="signe" viewBox="0 0 24 24" aria-hidden="true">
         <path class="signe-attente" d="M4 12h2M11 12h2M18 12h2"/>
@@ -55,19 +68,10 @@
         <div>
           <span id="site-libelle" data-i18n="site.verifier">Activé sur ce site</span>
           <span id="site-nom" class="discret"></span>
-          <span id="site-coupe" class="site-coupe" data-i18n="site.coupe" hidden>Vérification arrêtée, clic droit disponible.</span>
+          <span id="site-coupe" class="site-coupe" data-i18n="site.coupe" hidden>Vos textes ne sont plus vérifiés ici. Le clic droit permet toujours de reformuler ou de traduire.</span>
         </div>
         <button type="button" id="site-marche" class="marche" role="switch" aria-checked="true" aria-labelledby="site-libelle site-nom"></button>
       </div>
-
-      <p id="debut" class="bloc debut" data-i18n="popup.debut" hidden>Écrivez un texte : Auguste le vérifie tout seul. Pour reformuler ou traduire, sélectionnez un texte, puis faites un clic droit.</p>
-
-      <section id="stats" class="bloc stats" aria-label="Bilan" data-i18n-aria-label="stats.bilan" hidden>
-        <div id="stats-fautes" class="stats-tuile"><strong></strong> <span></span></div>
-        <div id="stats-reformulations" class="stats-tuile"><strong></strong> <span></span></div>
-        <div id="stats-traductions" class="stats-tuile"><strong></strong> <span></span></div>
-        <p id="stats-resume" class="stats-resume"><span></span> <strong></strong></p>
-      </section>
 
       <div id="usage" class="bloc usage" hidden>
         <p class="usage-ligne">
@@ -134,13 +138,10 @@
         <span id="compteurs-libelle" class="nom" tabindex="-1" data-i18n="reglages.stats" title="Ces compteurs restent sur votre appareil et ne sont jamais transmis." data-i18n-title="reglages.statsAide">Bilan de l'accueil</span>
         <button type="button" id="reset-stats" class="bouton" data-i18n="reglages.statsRaz">Remettre à zéro</button>
         <div id="reset-choix" class="reset-choix" role="group" aria-labelledby="compteurs-libelle" hidden>
-          <button type="button" id="reset-confirmer" class="bouton danger" data-i18n="reglages.statsConfirmer">Effacer</button>
+          <button type="button" id="reset-confirmer" class="bouton" data-i18n="reglages.statsConfirmer">Confirmer</button>
           <button type="button" id="reset-annuler" class="bouton" data-i18n="reglages.annuler">Annuler</button>
         </div>
       </div>
-    </div>
-    <div class="pied" data-ecrans="reglages" hidden>
-      <a href="https://github.com/obook/albert-correcteur" target="_blank"><span data-i18n="popup.codeSource">Code source</span> <span class="masque" data-i18n="popup.nouvelOnglet">(nouvel onglet)</span></a>
     </div>
 
     <div class="bloc corps" data-ecrans="connexion" hidden>
@@ -201,12 +202,15 @@
 
     <div class="bloc corps soutien" data-ecrans="soutien" hidden>
       <p id="soutien-bilan" class="soutien-bilan" hidden></p>
-      <p data-i18n="popup.don">Auguste est un logiciel libre et gratuit, développé par Olivier Booklage. S'il vous est utile, vous pouvez soutenir son développement.</p>
+      <p data-i18n="popup.don">Auguste est un logiciel libre et gratuit, développé par Olivier Booklage. Avec votre contribution, Auguste pourra continuer à vous être utile.</p>
       <a href="https://paypal.me/obooklage" target="_blank" class="principal"><span data-i18n="popup.paypal">Contribuer avec PayPal</span> <span class="masque" data-i18n="popup.nouvelOnglet">(nouvel onglet)</span></a>
       <div class="soutien-code">
         <img src="qrcode.png" alt="QR code PayPal pour soutenir Auguste" class="soutien-qr" data-i18n-alt="popup.qrcode">
         <p class="discret" data-i18n="popup.scanner">Ou scannez ce code avec votre téléphone.</p>
       </div>
+    </div>
+    <div class="actions" data-ecrans="soutien" hidden>
+      <a href="https://github.com/obook/albert-correcteur" target="_blank" class="bouton"><span data-i18n="popup.codeSource">Code source</span> <span class="masque" data-i18n="popup.nouvelOnglet">(nouvel onglet)</span></a>
     </div>
 
     <p id="ligne-destinataire" class="destinataire" data-ecrans="premiere" hidden>
@@ -215,10 +219,10 @@
     </p>
   </main>
 
-  <footer class="pied" data-ecrans="accueil premiere">
-    <button type="button" id="reglages" class="lien" data-i18n="popup.reglages">Réglages</button>
-    <a href="https://obook.github.io/albert-correcteur/documentation.pdf" target="_blank"><span data-i18n="popup.aide">Aide</span> <span class="masque" data-i18n="popup.nouvelOnglet">(nouvel onglet)</span></a>
-    <button type="button" id="soutenir" class="lien" data-i18n="popup.soutenir">Soutenir le projet</button>
+  <footer class="actions" data-ecrans="accueil premiere">
+    <button type="button" id="reglages" class="bouton" data-i18n="popup.reglages">Réglages</button>
+    <a href="https://obook.github.io/albert-correcteur/documentation.pdf" target="_blank" class="bouton"><span data-i18n="popup.aide">Aide</span> <span class="masque" data-i18n="popup.nouvelOnglet">(nouvel onglet)</span></a>
+    <button type="button" id="soutenir" class="bouton" data-i18n="popup.soutenir">Soutenir le projet</button>
   </footer>
 
   <!-- Confirmations lues par les lecteurs d'écran (popup-status.js). -->
