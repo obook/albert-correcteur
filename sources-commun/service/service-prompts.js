@@ -100,13 +100,14 @@ async function buildPrompt(mode, lang, modelAlias, personaId) {
 /**
  * Construit le prompt système pour la traduction.
  *
- * @param {string} langSource - Code langue source (fr, en, es, de).
+ * @param {?string} langSource - Code langue source (fr, en, es, de), null
+ *                               si elle n'est pas reconnue.
  * @param {string} langCible  - Code langue cible.
  * @returns {Promise<string>} Prompt système prêt à envoyer.
  */
 async function buildTranslationPrompt(langSource, langCible) {
   const template = await loadPromptTemplate("traduction");
-  const srcName = LANG_NAMES[langSource] || "français";
+  const srcName = LANG_NAMES[langSource] || "inconnue";
   const tgtName = LANG_NAMES[langCible] || "français";
   return template
     .replace(/\{\{LANG_SOURCE\}\}/g, srcName)

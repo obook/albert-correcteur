@@ -53,7 +53,8 @@ const LANG_NAMES = {
  * Détecte la langue d'un texte par comptage de mots-marqueurs.
  *
  * @param {string} text - Texte à analyser.
- * @param {?string} [defaut="fr"] - Valeur rendue sous le seuil.
+ * @param {?string} [defaut="fr"] - Valeur rendue sous le seuil. Avec null,
+ *   deux langues à égalité rendent aussi null.
  * @returns {?string} Code langue détecté (fr, en, es, de) ou defaut.
  */
 function detectLanguage(text, defaut = "fr") {
@@ -67,8 +68,10 @@ function detectLanguage(text, defaut = "fr") {
     scores[lang] = words.filter((w) => markers.includes(w)).length;
   }
 
-  const best = Object.entries(scores).sort((a, b) => b[1] - a[1])[0];
+  const [best, second] = Object.entries(scores).sort((a, b) => b[1] - a[1]);
   /* Seuil minimum : au moins 2 mots reconnus */
   if (best[1] < 2) return defaut;
+  /* "de", "en" et "la" sont français et espagnols. */
+  if (defaut === null && second[1] === best[1]) return null;
   return best[0];
 }
