@@ -20,7 +20,7 @@ puces sans case sont des constats, il n'y a rien à y exécuter.
 
 - [ ] **R06.** Réglage "Vérification automatique / au clic sur le badge".
   - Au clic, rien ne part vers Albert sans action de l'utilisateur et le quota dure plus longtemps.
-  - Complète "Vérifier sur ce site", qui répond à la même attente de confidentialité.
+  - Complète "Activé sur ce site", qui répond à la même attente de confidentialité.
   - [ ] Couper en mode "au clic" les vérifications au focus, à la frappe, au collage et le cycle périodique.
   - [ ] Garder le badge gris tant que le texte n'est pas vérifié.
 

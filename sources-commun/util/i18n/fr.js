@@ -57,7 +57,7 @@ Object.assign(globalThis.AlbertI18n.textes.fr, {
   "popup.abandon": "Modifications non enregistrées, abandonnées.",
   "popup.echecEnregistrement": "Le changement n'a pas pu être enregistré.",
   "popup.debut": "Écrivez un texte : Auguste le vérifie tout seul. Pour reformuler ou traduire, sélectionnez un texte, puis faites un clic droit.",
-  "site.verifier": "Vérifier sur ce site",
+  "site.verifier": "Activé sur ce site",
   "site.coupe": "Vérification arrêtée, clic droit disponible.",
   "site.remis": "Vérification rétablie sur ce site.",
   "site.exclus": "Sites non vérifiés",

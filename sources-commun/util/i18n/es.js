@@ -57,7 +57,7 @@ Object.assign(globalThis.AlbertI18n.textes.es, {
   "popup.abandon": "Cambios sin guardar descartados.",
   "popup.echecEnregistrement": "No se pudo guardar el cambio.",
   "popup.debut": "Escriba un texto: Auguste lo revisa solo. Para reformular o traducir, seleccione un texto y haga clic derecho.",
-  "site.verifier": "Revisar en este sitio",
+  "site.verifier": "Activado en este sitio",
   "site.coupe": "Revisión detenida, clic derecho disponible.",
   "site.remis": "Revisión restablecida en este sitio.",
   "site.exclus": "Sitios sin revisión",

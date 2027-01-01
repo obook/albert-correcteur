@@ -57,7 +57,7 @@ Object.assign(globalThis.AlbertI18n.textes.en, {
   "popup.abandon": "Unsaved changes discarded.",
   "popup.echecEnregistrement": "The change could not be saved.",
   "popup.debut": "Write a text: Auguste checks it on its own. To rephrase or translate, select some text, then right-click.",
-  "site.verifier": "Check on this site",
+  "site.verifier": "Enabled on this site",
   "site.coupe": "Checking stopped, right-click available.",
   "site.remis": "Checking resumed on this site.",
   "site.exclus": "Sites not checked",

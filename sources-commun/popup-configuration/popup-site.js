@@ -1,5 +1,5 @@
 /*
- * popup-site.js - Interrupteur "Vérifier sur ce site" de l'accueil.
+ * popup-site.js - Interrupteur "Activé sur ce site" de l'accueil.
  *
  * L'extension n'a pas le droit de lire l'adresse de l'onglet. Le script
  * d'Auguste présent dans la page la donne (albert-popup-messages.js).

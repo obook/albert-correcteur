@@ -57,7 +57,7 @@ Object.assign(globalThis.AlbertI18n.textes.de, {
   "popup.abandon": "Nicht gespeicherte Änderungen verworfen.",
   "popup.echecEnregistrement": "Die Änderung konnte nicht gespeichert werden.",
   "popup.debut": "Schreiben Sie einen Text: Auguste prüft ihn automatisch. Zum Umformulieren oder Übersetzen Text markieren und rechtsklicken.",
-  "site.verifier": "Auf dieser Website prüfen",
+  "site.verifier": "Auf dieser Website aktiviert",
   "site.coupe": "Prüfung beendet, Rechtsklick verfügbar.",
   "site.remis": "Prüfung auf dieser Website wieder aktiv.",
   "site.exclus": "Nicht geprüfte Websites",

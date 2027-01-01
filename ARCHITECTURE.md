@@ -82,7 +82,7 @@ albert-correcteur/
       popup-models.js                     <- Chargement des modèles
       popup-limits.js                     <- Limites du compte
       popup-stats.js                      <- Bilan de l'accueil et temps gagné
-      popup-site.js                       <- "Vérifier sur ce site" (Firefox et Chromium)
+      popup-site.js                       <- "Activé sur ce site" (Firefox et Chromium)
       popup-settings.js / .css            <- Écran Réglages (langue, thème, taille du texte, mots ignorés, sites non vérifiés, bilan)
 
   sources-firefox/                        <- Code spécifique Firefox
