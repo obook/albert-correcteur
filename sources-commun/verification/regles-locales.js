@@ -34,14 +34,27 @@
 
 const DETERMINANTS_PLURIELS = "les|mes|tes|ses|nos|vos|leurs|ces";
 
+/* Limites de mot : \b s'arrête aux lettres accentuées et trouvait "sa"
+   dans "Thérésa". */
+const DEBUT_MOT = "(?<![\\p{L}\\p{N}_])";
+const FIN_MOT = "(?![\\p{L}\\p{N}_])";
+
+/* "tout" est correct après ces mots ("avant tout les élèves"), et devant
+   "les" pronom ("tout les oppose"). */
+const TOUT_INVARIABLE = `(?<!${DEBUT_MOT}(?:avant|après|malgré|par-dessus|du)\\s+)`;
+const VERBES_APRES_TOUT_LES = "oppose|sépare|rapproche|intéresse";
+
 /*
- * Liste de verbes après lesquels "sa" est presque toujours une erreur
- * pour "ça" (le possessif "sa" attend un nom, pas un verbe conjugué).
- * On reste sur des verbes très usuels pour éviter les faux positifs sur
- * des cas ambigus : « sa varicelle » n'est pas signalé, car « va » y est
- * immédiatement suivi de « ricelle » et non d'une limite de mot.
+ * Verbes après lesquels "sa" est une erreur pour "ça" (le possessif "sa"
+ * attend un nom, pas un verbe conjugué). Les verbes qui sont aussi des
+ * noms féminins sont exclus : "sa marche", "sa donne", "sa tombe".
  */
-const VERBES_APRES_CA = "va|vient|fait|marche|ira|fera|donne|reste|tient|tombe";
+const VERBES_APRES_CA = "va|vient|fait|ira|fera|reste|tient";
+
+/* Mots sans pluriel qui peuvent suivre "tout les". */
+const INVARIABLES = new Set(("quatre cinq sept huit neuf onze douze treize quatorze "
+  + "quinze seize vingt trente quarante cinquante soixante cent mille "
+  + "trop peu bien " + VERBES_APRES_TOUT_LES.replaceAll("|", " ")).split(" "));
 
 /*
  * Catalogue des règles. Chaque entrée :
@@ -53,8 +66,9 @@ const VERBES_APRES_CA = "va|vient|fait|marche|ira|fera|donne|reste|tient|tombe";
 const REGLES_LOCALES = [
   {
     pattern: new RegExp(
-      `\\btout(?=\\s+(?:${DETERMINANTS_PLURIELS})\\b)`,
-      "gi"
+      `${TOUT_INVARIABLE}${DEBUT_MOT}tout(?=\\s+(?:${DETERMINANTS_PLURIELS})${FIN_MOT}`
+        + `(?!\\s+(?:${VERBES_APRES_TOUT_LES})${FIN_MOT}))`,
+      "giu"
     ),
     length: 4,
     suggestions: ["tous"],
@@ -63,8 +77,8 @@ const REGLES_LOCALES = [
   },
   {
     pattern: new RegExp(
-      `\\btoute(?=\\s+(?:${DETERMINANTS_PLURIELS})\\b)`,
-      "gi"
+      `${DEBUT_MOT}toute(?=\\s+(?:${DETERMINANTS_PLURIELS})${FIN_MOT})`,
+      "giu"
     ),
     length: 5,
     suggestions: ["toutes"],
@@ -72,9 +86,10 @@ const REGLES_LOCALES = [
     type: "grammar",
   },
   {
+    /* Sans flag i : "la SA fait appel" parle d'une société. */
     pattern: new RegExp(
-      `\\bsa(?=\\s+(?:${VERBES_APRES_CA})\\b)`,
-      "gi"
+      `${DEBUT_MOT}[Ss]a(?=\\s+(?:${VERBES_APRES_CA})${FIN_MOT})`,
+      "gu"
     ),
     length: 2,
     suggestions: ["ça"],
@@ -115,7 +130,7 @@ const EXCEPTIONS_AL_ALS = new Set([
  * @returns {string|null}
  */
 function pluralForm(word) {
-  if (!word || !/^[a-zàâçéèêëîïôûùüÿ]+$/i.test(word)) return null;
+  if (!word || !/^[a-zàâçéèêëîïôûùüÿœæ]+$/i.test(word)) return null;
   /* Mots se terminant par s, x, z : déjà au pluriel, invariables. */
   if (/[sxz]$/i.test(word)) return null;
   const lower = word.toLowerCase();
@@ -123,7 +138,7 @@ function pluralForm(word) {
   if (/eau$/i.test(word)) return word + "x";
   if (/au$/i.test(word) && !EXCEPTIONS_AU_AUX.has(lower)) return word + "x";
   /* -eu -> +x (sauf bleu, pneu, émeu). */
-  if (/eu$/i.test(word) && !EXCEPTIONS_EU_EUX.has(lower)) return word + "x";
+  if (/[eœ]u$/i.test(word) &&!EXCEPTIONS_EU_EUX.has(lower)) return word + "x";
   /* -al -> -aux (sauf bal, carnaval, chacal, festival, récital, régal). */
   if (/al$/i.test(word) && !EXCEPTIONS_AL_ALS.has(lower)) {
     return word.slice(0, -2) + "aux";
@@ -148,11 +163,17 @@ function pluralForm(word) {
  * @returns {Array}
  */
 function findNounsAfterToutLes(text) {
-  const pattern = /\btout(?:e)?\s+(?:les|mes|tes|ses|nos|vos|leurs|ces)\s+([a-zàâçéèêëîïôûùüÿ]+)/gi;
+  /* Un mot composé est laissé au modèle : "porte-documents" n'accorde pas
+     "porte". */
+  const pattern = new RegExp(
+    `${DEBUT_MOT}toute?\\s+(?:${DETERMINANTS_PLURIELS})\\s+(\\p{L}+)(?![\\p{L}'\\u2019-])`,
+    "giu"
+  );
   const corrections = [];
   let m;
   while ((m = pattern.exec(text)) !== null) {
     const noun = m[1];
+    if (INVARIABLES.has(noun.toLowerCase())) continue;
     const plural = pluralForm(noun);
     if (!plural || plural === noun) continue;
     /* Offset du nom = fin du match - longueur du nom. */
@@ -183,12 +204,14 @@ function findLocalCorrections(text) {
     rule.pattern.lastIndex = 0;
     let m;
     while ((m = rule.pattern.exec(text)) !== null) {
+      const majuscule = /^\p{Lu}/u.test(m[0]);
       corrections.push({
         word: m[0],
         offset: m.index,
         length: rule.length,
         message: rule.message,
-        suggestions: rule.suggestions.slice(),
+        suggestions: rule.suggestions.map((s) =>
+          majuscule ? s.charAt(0).toUpperCase() + s.slice(1) : s),
         type: rule.type,
       });
     }
