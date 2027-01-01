@@ -17,9 +17,9 @@ Extension indépendante, non éditée par la DINUM.
 
 **Téléchargement .xpi (signé par Mozilla)** : [RELEASES](https://github.com/obook/albert-correcteur/releases) | **Sécurité** : [SECURITE](SECURITE.md) | **Accessibilité** : [RGAA](ACCESSIBILITE.md)
 
-| Correction et reformulation | Traduction multi-langues |
-|:---:|:---:|
-| ![Correction](media/Screenshot_20260317_212610.png) | ![Traduction](media/Screenshot_20260317_212505.png) |
+| Correction | Reformulation | Traduction |
+|:---:|:---:|:---:|
+| ![Fautes soulignées dans un champ et fenêtre qui propose "envoie" à la place de "envois"](docs/images/correction.png) | ![Fenêtre de reformulation avec deux versions d'un message dans le ton Clair](docs/images/reformulation.png) | ![Fenêtre de traduction d'un texte français vers l'espagnol](docs/images/traduction.png) |
 
 ## Fonctionnalités
 

@@ -169,7 +169,7 @@ albert-correcteur/
   exemple/                                <- Pages de test (à servir en HTTP, voir plus bas)
     test.html                             <- Page de test multilingue + éditeurs React
     test-react-editors.js                 <- Simulation re-rendu React (Draft.js/Lexical)
-  media/                                  <- Captures d'écran pour le README
+  docs/                                   <- Documentation (LaTeX, PDF) et captures d'écran
   images/                                 <- Logo PNG pour GitHub
 
   README.md                               <- Documentation principale

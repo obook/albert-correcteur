@@ -113,7 +113,7 @@ vérifier manuellement la détection et le remplacement.
 | `docs/` | Documentation en LaTeX et PDF, ouverte par le lien "Aide" |
 | `exemple/` | Page de test manuel |
 | `tests/` | Ressources de test |
-| `badges/`, `images/`, `media/` | Illustrations et badges du README |
+| `badges/`, `images/` | Illustrations et badges du README |
 
 Le détail des flux et des modules figure dans [ARCHITECTURE.md](ARCHITECTURE.md).
 
