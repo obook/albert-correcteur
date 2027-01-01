@@ -11,6 +11,8 @@
  *   - createUnderlineSpan() : crée un span accessible pour une erreur.
  *   - buildTextNodeMap()    : construit la correspondance offset ↔ nœud.
  *   - applyUnderlines()     : insère les spans dans le DOM.
+ *   - garderCurseur()       : laisse le curseur en place pendant ces
+ *                             changements.
  *
  * Auteur : O. Booklage
  * Date : avril 2026
@@ -26,16 +28,68 @@ Albert.UNDERLINE_CLASSES = {
   style: "albert-error-style",
 };
 
+/**
+ * Exécute une action qui pose ou retire des spans, sans bouger le curseur.
+ *
+ * Changer les nœuds renvoie le curseur au bord du mot : la frappe
+ * continuait au mauvais endroit. Le texte, lui, ne change pas : la
+ * position en caractères depuis le début du message reste juste.
+ *
+ * @param {Function} agir - Action qui garde le texte identique.
+ */
+Albert.garderCurseur = function (agir) {
+  const textes = function* () {
+    const parcours = document.createTreeWalker(
+      Albert.getComposeBody(), NodeFilter.SHOW_TEXT);
+    let debut = 0;
+    while (parcours.nextNode()) {
+      const noeud = parcours.currentNode;
+      yield { noeud, debut, fin: debut + noeud.length };
+      debut += noeud.length;
+    }
+  };
+  /* Hors d'un texte (ligne vide), le navigateur suit très bien tout seul. */
+  const mesurer = (cible, decalage) => {
+    for (const { noeud, debut } of textes()) {
+      if (noeud === cible) return { rang: debut + decalage, enTete: decalage === 0 };
+    }
+    return null;
+  };
+  /* Entre deux nœuds, rester du même côté : fin d'un paragraphe et début
+     du suivant ont le même rang. */
+  const retrouver = ({ rang, enTete }) => {
+    for (const { noeud, debut, fin } of textes()) {
+      if (enTete ? rang < fin : rang <= fin) return [noeud, rang - debut];
+    }
+    return null;
+  };
+
+  const sel = document.getSelection();
+  const bornes = sel && sel.rangeCount
+    ? [mesurer(sel.anchorNode, sel.anchorOffset), mesurer(sel.focusNode, sel.focusOffset)]
+    : [null];
+  agir();
+  if (bornes.includes(null)) return;
+  const [ancre, foyer] = bornes.map(retrouver);
+  if (!ancre || !foyer) return;
+  /* Ne rien toucher si le curseur n'a pas bougé : Gecko oublierait le gras
+     choisi pour la frappe à venir. */
+  if (sel.anchorNode === ancre[0] && sel.anchorOffset === ancre[1]
+    && sel.focusNode === foyer[0] && sel.focusOffset === foyer[1]) return;
+  sel.setBaseAndExtent(...ancre, ...foyer);
+};
+
 Albert.clearUnderlines = function () {
   const marks = document.querySelectorAll("span.albert-error");
-  marks.forEach((mark) => {
+  if (marks.length === 0) return;
+  Albert.garderCurseur(() => marks.forEach((mark) => {
     const parent = mark.parentNode;
     while (mark.firstChild) {
       parent.insertBefore(mark.firstChild, mark);
     }
     parent.removeChild(mark);
     parent.normalize();
-  });
+  }));
 };
 
 Albert.createUnderlineSpan = function (correction, index) {
@@ -64,7 +118,10 @@ Albert.applyUnderlines = function (corrections) {
 
   const body = Albert.getComposeBody();
   if (!body) return;
+  Albert.garderCurseur(() => Albert.poserSoulignements(body, corrections));
+};
 
+Albert.poserSoulignements = function (body, corrections) {
   const innerText = body.innerText;
   const textNodes = Albert.buildTextNodeMap(body);
 
