@@ -275,10 +275,14 @@ Albert._triggerCheckInterne = async function (el, state, text) {
     if (state.badge) {
       state.badge.classList.remove("albert-loading");
     }
-    if (state.badge && !state.badge.classList.contains("albert-api-error")) {
+    /* Quota, abandon ou texte modifié entre-temps : rien n'a été vérifié,
+       donc pas de coche (renderCorrections la pose). Des fautes encore
+       soulignées gardent leur icône. */
+    if (state.badge && state.lastCheckedText !== text
+      && !state.badge.classList.contains("albert-api-error")) {
       const hasErrors = state.corrections && state.corrections.length > 0;
       Albert.poserIcone(state.badge,
-        hasErrors ? Albert.ICON_ERROR_URL : Albert.ICON_OK_URL);
+        hasErrors ? Albert.ICON_ERROR_URL : Albert.ICON_ATTENTE_URL);
     }
   }
 };

@@ -102,7 +102,12 @@ function chargerPage(repondre) {
     actif: true, trackedFields: new Set(), MIN_TEXT_LENGTH: 10,
     getTextContent: (el) => el.texte, getOrCreateState: () => etat,
     loadLimits: async () => {}, checkRateLimit: () => null,
-    recordRequest() {}, poserIcone() {}, renderCorrections() {},
+    recordRequest() {}, showRateLimitWarning() {},
+    ICON_ATTENTE_URL: "gris", ICON_OK_URL: "coche", ICON_ERROR_URL: "fautes",
+    poserIcone: (b, icone) => { page.icone = icone; },
+    /* Comme albert-render.js : seule une réponse affichée pose la coche. */
+    renderCorrections: () => Albert.poserIcone(badge,
+      etat.corrections.length ? "fautes" : "coche"),
     splitParagraphs: (t) => [t], findModifiedParagraph: () => -1,
     recalibrateOffsets: (c) => c, filterIgnoredCorrections: (c) => c,
     showToast: (m) => page.toasts.push(m),
@@ -226,6 +231,31 @@ async function main() {
     await page.verifier("Un premier texte.");
     await page.verifier("Un second texte.");
     assert.deepStrictEqual([page.envois, page.toasts.length], [2, 1]);
+  });
+
+  await test("Coche réservée à un texte vérifié", async () => {
+    let page = chargerPage(() => ({ corrections: [] }));
+    await page.verifier("Un premier texte.");
+    assert.strictEqual(page.icone, "coche", "texte sans faute");
+    page = chargerPage(() => ({ corrections: [{ offset: 0, length: 2 }] }));
+    await page.verifier("Un premier texte.");
+    assert.strictEqual(page.icone, "fautes", "texte avec une faute");
+
+    page = chargerPage(() => ({ error: "Limite atteinte.", retryAfter: 30 }));
+    await page.verifier("Un premier texte.");
+    assert.strictEqual(page.icone, "gris", "quota atteint");
+
+    page = chargerPage((p) => {
+      p.Albert.getOrCreateState().abortController.abort();
+      return { corrections: [] };
+    });
+    await page.verifier("Un premier texte.");
+    assert.strictEqual(page.icone, "gris", "vérification abandonnée");
+
+    const champ = { texte: "Un premier texte." };
+    page = chargerPage(() => { champ.texte += " Une suite."; return { corrections: [] }; });
+    await page.Albert.triggerCheck(champ);
+    assert.strictEqual(page.icone, "gris", "texte modifié pendant l'attente");
   });
 
   console.log(`\n${reussis} test(s) réussi(s), ${echoues} échec(s)\n`);
