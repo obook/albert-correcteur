@@ -480,6 +480,16 @@ test("prompts/traduction.txt contient {{LANG_SOURCE}} et {{LANG_CIBLE}}", () => 
   assert.ok(content.includes("{{LANG_CIBLE}}"), "{{LANG_CIBLE}} manquant");
 });
 
+/* -- Documentation -- */
+
+test("le lien Aide ouvre la documentation publiée par pages.yml", () => {
+  const popup = fs.readFileSync(path.join(SHARED, "popup-configuration", "popup.html"), "utf-8");
+  const pages = fs.readFileSync(path.join(ROOT, ".github", "workflows", "pages.yml"), "utf-8");
+  assert.ok(popup.includes("https://obook.github.io/albert-correcteur/documentation.pdf"));
+  assert.ok(pages.includes("cp docs/documentation.pdf site/documentation.pdf"));
+  assert.ok(fs.existsSync(path.join(ROOT, "docs", "documentation.pdf")));
+});
+
 /* -- Licence -- */
 
 test("LICENSE existe", () => {

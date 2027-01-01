@@ -11,7 +11,7 @@ Extension indépendante, non éditée par la DINUM.
 ![IA](badges/ia.svg)
 ![RGPD](badges/rgpd.svg)
 
-**Site de présentation** : [obook.github.io/albert-correcteur](https://obook.github.io/albert-correcteur/)
+**Site de présentation** : [obook.github.io/albert-correcteur](https://obook.github.io/albert-correcteur/) | **Documentation** : [PDF](docs/documentation.pdf)
 
 **Extension** de correction orthographique et grammaticale et de traduction pour Firefox, Thunderbird et Chromium, propulsée par l'API [Albert](https://albert.sites.beta.gouv.fr/) (DINUM). Elle détecte les erreurs dans les champs texte des pages web (Firefox et Chromium) et dans la fenêtre de composition de courriel (Thunderbird), propose des corrections en un clic et permet de traduire n'importe quel texte sélectionné vers une des quatre langues au choix : français, anglais, espagnol, allemand.
 

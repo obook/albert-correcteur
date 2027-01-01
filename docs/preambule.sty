@@ -1,0 +1,106 @@
+% !TeX TS-program = lualatex
+% docs/preambule.sty
+%
+% Préambule de la documentation d'Auguste, adapté de celui de LLM Proxy
+% (O. Booklage ; J. Bousquié, Licence Ouverte 2.0).
+%
+% Variables à définir avant \usepackage{preambule} :
+%   \titre, \sousTitre, \version, \auteur, \projet
+%
+% Auteur : O. Booklage
+% Licence : Licence Ouverte 2.0 (Etalab)
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{preambule}[2027/01/01 Préambule documentation Auguste]
+
+%
+% Page, langue et fonte
+%
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\usepackage[french]{babel}
+\usepackage{fourier-otf}
+
+% Babel met un tiret cadratin comme puce ; le projet veut un tiret simple.
+\AtBeginDocument{%
+  \renewcommand{\labelitemi}{\normalfont -}%
+  \renewcommand{\labelitemii}{\normalfont -}%
+}
+
+%
+% Tableaux, images et schéma
+%
+\usepackage{etoolbox}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xltabular}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{lastpage}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta}
+\graphicspath{{images/}}
+
+% Colonne large alignée à gauche : la justification étire les cellules.
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}\renewcommand{\arraystretch}{1.25}
+
+\usepackage{caption}
+\frenchsetup{SmallCapsFigTabCaptions=false}
+\captionsetup{labelfont=bf, font=small}
+
+% Couleurs de l'interface d'Auguste.
+\definecolor{auguste}{HTML}{2442C0}
+\colorlet{fond}{auguste!7}
+
+%
+% Titres : une partie commence en haut de page, pas une section.
+%
+\usepackage{sectsty}
+\sectionfont{\fontsize{16}{19}\selectfont\bfseries}
+\subsectionfont{\fontsize{13}{16}\selectfont\bfseries}
+\pretocmd{\part}{\clearpage}{}{\PackageWarning{preambule}{pretocmd part echoue}}
+
+%
+% En-tête et pied de page
+%
+\usepackage{fancyhdr}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\projet}
+\fancyhead[R]{Version \version}
+\fancyfoot[L]{\auteur}
+\fancyfoot[C]{Page~\thepage{}~sur~\pageref*{LastPage}}
+\fancyfoot[R]{\today}
+
+%
+% Sommaire, liens et métadonnées
+%
+\usepackage{tocloft}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecfont}{\normalfont}
+\renewcommand{\cftsecpagefont}{\normalfont}
+\setlength{\cftbeforesecskip}{4pt}
+
+\usepackage{hyperref}
+\hypersetup{
+  pdftitle   = {\titre},
+  pdfsubject = {\sousTitre},
+  pdfauthor  = {\auteur},
+  pdflang    = {fr-FR},
+  colorlinks = true,
+  linkcolor  = black,
+  urlcolor   = blue!60!black,
+}
+
+% Code en ligne et URL cassables en fin de ligne.
+\DeclareUrlCommand\code{\urlstyle{tt}}
+\usepackage{xurl}
+\emergencystretch=3em
+
+% Libellé lu à l'écran : bouton, menu ou message.
+\newcommand{\ecran}[1]{\textbf{#1}}

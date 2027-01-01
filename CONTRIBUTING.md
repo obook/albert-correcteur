@@ -110,6 +110,7 @@ vérifier manuellement la détection et le remplacement.
 | `sources-thunderbird/` | Code spécifique à Thunderbird |
 | `sources-chromium/` | Surcouche Chromium (manifest V3, service worker, shim `browser.*`) |
 | `sources-commun/prompts/` | Prompts système (correction, reformulation, traduction) |
+| `docs/` | Documentation en LaTeX et PDF, ouverte par le lien "Aide" |
 | `exemple/` | Page de test manuel |
 | `tests/` | Ressources de test |
 | `badges/`, `images/`, `media/` | Illustrations et badges du README |
@@ -183,6 +184,9 @@ GitHub ajoute lui-même les deux archives "Source code".
   une release.
 - `updates.json` pointe vers ces fichiers. Changer un nom demande de
   reprendre `release.yml`, `signature.yml` et `pages.yml`.
+- Avant une release, mettre à jour `\version` dans `docs/documentation.tex` et
+  recompiler le PDF :
+  `cd docs && latexmk -lualatex -synctex=1 documentation.tex`.
 
 ## Contraintes à respecter
 

@@ -9,6 +9,7 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
 ### Ajouté
 - Le ton de reformulation "Clair", pour écrire aux usagers.
+- Une documentation en PDF, ouverte par le lien "Aide" de la popup.
 
 ### Modifié
 - Les tons de reformulation ont des noms plus courts : Neutre, Administratif,

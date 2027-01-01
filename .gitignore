@@ -4,3 +4,10 @@ release-thunderbird/
 release-chromium/
 .env
 *credentials*
+docs/*.aux
+docs/*.fdb_latexmk
+docs/*.fls
+docs/*.log
+docs/*.out
+docs/*.synctex.gz
+docs/*.toc

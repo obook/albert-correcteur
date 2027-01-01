@@ -1,0 +1,460 @@
+% !TeX TS-program = lualatex
+% docs/documentation.tex
+%
+% Documentation d'Auguste, ouverte par le lien "Aide" de la popup.
+% Compilation, puis contrôle des débordements :
+%   cd docs && latexmk -lualatex -synctex=1 documentation.tex
+%   grep -c "Overfull" documentation.log     # doit rendre 0
+% Sans -synctex=1, TeXstudio perd le lien entre le source et le PDF.
+%
+% Le PDF est versionné : le recompiler à chaque changement du texte.
+%
+% Auteur : O. Booklage
+% Licence : Licence Ouverte 2.0 (Etalab)
+
+\documentclass[a4paper, 11pt]{article}
+
+\newcommand{\titre}{Auguste}
+\newcommand{\sousTitre}{Corriger, reformuler et traduire avec l'API Albert}
+\newcommand{\version}{1.4.0}
+\newcommand{\auteur}{O. Booklage}
+\newcommand{\projet}{Auguste}
+
+\usepackage{preambule}
+
+\begin{document}
+
+%
+% Page de garde
+%
+
+\begin{titlepage}
+\centering
+\vspace*{2.5cm}
+
+\includegraphics[width=3.2cm]{logo.png}
+
+\vspace{1.5cm}
+{\Huge\bfseries \titre\par}
+\vspace{0.6cm}
+{\Large \sousTitre\par}
+\vspace{0.4cm}
+{\large Firefox, Thunderbird et navigateurs Chromium\par}
+
+\vspace{2cm}
+\rule{0.6\textwidth}{0.4pt}
+
+\vspace{0.8cm}
+{\large Version \version\par}
+\vspace{0.6cm}
+{\large Olivier Booklage {\small[ac-bordeaux]}\par}
+\vspace{0.4cm}
+{\large \today\par}
+
+\vfill
+{\footnotesize Licence Ouverte 2.0 (Etalab)\\
+\url{https://github.com/obook/albert-correcteur}}
+\vspace{1cm}
+\end{titlepage}
+
+\tableofcontents
+
+%
+% Partie I
+%
+
+\part*{Utiliser Auguste}
+\addcontentsline{toc}{part}{Utiliser Auguste}
+
+\section{Introduction}
+
+Auguste est une extension qui relit ce que vous écrivez dans les pages web et dans vos courriels. Elle souligne les fautes d'orthographe, de grammaire et de style, reformule un passage et traduit un texte sélectionné.
+
+Elle interroge Albert, le service d'intelligence artificielle de l'État exploité par la DINUM. Vos textes ne vont que vers ce serveur ou vers celui que vous avez choisi à sa place.
+
+Il vous faut une clé d'accès à Albert, réservée aux agents de l'État, demandez-la sur le site \url{https://ia.numerique.gouv.fr/outils-ia/albert-api/}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{lLL}
+\toprule
+& \textbf{Firefox et Chromium} & \textbf{Thunderbird} \\
+\midrule
+Version minimale & Firefox 128, Chromium 109 (Chrome, Edge, Brave...) & Thunderbird 128 \\
+Corriger et reformuler & Dans les champs de saisie des pages web & Dans la fenêtre de rédaction \\
+Traduire & Tout texte sélectionné & Message rédigé ou message reçu \\
+\bottomrule
+\end{tabularx}
+\caption{Ce que fait Auguste selon le logiciel.}
+\end{table}
+
+\section{Installation}
+
+\subsection{Installer l'extension}
+
+\textbf{Firefox}
+\begin{enumerate}
+\item Téléchargez \code{auguste-firefox-signe_X.Y.Z.xpi} depuis la page des versions : \url{https://github.com/obook/albert-correcteur/releases}
+\item Ouvrez \code{about:addons}, cliquez sur la roue dentée, puis sur \ecran{Installer un module depuis un fichier}.
+\item Choisissez le fichier téléchargé.
+\end{enumerate}
+
+\textbf{Thunderbird}
+\begin{enumerate}
+\item Téléchargez \code{auguste-thunderbird-non-signe_X.Y.Z.xpi} depuis la même page.
+\item Ouvrez le menu \ecran{Modules complémentaires}, cliquez sur la roue dentée, puis sur \ecran{Installer un module depuis un fichier}.
+\item Choisissez le fichier téléchargé.
+\end{enumerate}
+
+\textbf{Chrome, Edge, Brave}
+\begin{enumerate}
+\item Ouvrez la fiche d'Auguste sur le Chrome Web Store : \url{https://chromewebstore.google.com/detail/albert-correcteur/fgmcgbjfopmllhhbfimobcnkgobdpbfa}
+\item Cliquez sur \ecran{Ajouter à Chrome}.
+\end{enumerate}
+
+Les mises à jour s'installent ensuite d'elles-mêmes.
+
+\subsection{Connecter Auguste}
+
+\begin{minipage}[t]{0.56\textwidth}
+\vspace{0pt}
+\begin{enumerate}
+\item Demandez une clé sur \url{https://ia.numerique.gouv.fr/outils-ia/albert-api/}.
+\item Cliquez sur l'icône d'Auguste dans la barre d'outils. Dans Thunderbird, elle se trouve dans la fenêtre de rédaction.
+\item Collez la clé, puis cliquez sur \ecran{Connecter Auguste}.
+\item Rechargez les pages déjà ouvertes.
+\end{enumerate}
+
+Auguste vérifie la clé avant de l'enregistrer et choisit lui-même le modèle conseillé.
+
+Le lien \ecran{Utiliser un autre serveur} sert à passer par un serveur compatible, par exemple llm-proxy ou Ollama sur votre ordinateur. L'adresse doit commencer par \mbox{\texttt{https://}}, sauf vers l'ordinateur lui-même.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\textwidth}
+\vspace{0pt}
+\centering
+\includegraphics[width=\linewidth]{premiere-ouverture.png}
+\captionof{figure}{Première ouverture.}
+\end{minipage}
+
+\section{Corriger un texte}
+
+Auguste vérifie le texte quand vous marquez une pause dans la frappe, quand vous collez un passage et quand vous entrez dans un champ déjà rempli. Il attend que le texte compte au moins dix caractères (trois dans Thunderbird).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{correction.png}
+\caption{Quatre fautes soulignées et la correction proposée pour la première.}
+\end{figure}
+
+Les fautes d'orthographe sont soulignées en rouge, celles de grammaire en orange et les remarques de style en bleu.
+
+Cliquez sur un mot souligné pour ouvrir la fenêtre de correction :
+\begin{itemize}
+\item le bouton bleu remplace le mot dans le texte ;
+\item \ecran{Ignorer} ferme la fenêtre sans rien changer ;
+\item le symbole de cercle barré ajoute le mot aux mots ignorés : Auguste ne le signalera plus nulle part ;
+\item \ecran{Précédent} et \ecran{Suivant} passent d'une faute à l'autre ;
+\item dans Firefox et Chromium, la liste des langues impose une langue pour ce champ, utile si la détection se trompe sur un texte court.
+\end{itemize}
+
+\subsection{Le badge}
+
+Le badge apparaît dans le coin du champ quand vous y entrez. Cliquez dessus pour relancer la vérification.
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{>{\centering\arraybackslash}m{1.6cm}L}
+\toprule
+\textbf{Badge} & \textbf{Signification} \\
+\midrule
+\includegraphics[height=5mm]{badge-attente.pdf} & Texte pas encore vérifié ou limite de l'API atteinte. \\
+\includegraphics[height=5mm]{badge-fautes.pdf} & Fautes trouvées. Le nombre s'affiche au survol. \\
+\includegraphics[height=5mm]{badge-correct.pdf} & Aucune faute. \\
+Ambre & Albert ne répond pas. \\
+\bottomrule
+\end{tabularx}
+\caption{États du badge. Deux points tournent pendant la vérification.}
+\end{table}
+
+\section{Reformuler}
+
+Dans un champ de saisie, sélectionnez un passage, faites un clic droit, puis choisissez un ton dans \ecran{Reformuler avec Auguste}. Auguste propose une à trois versions. Cliquez sur celle qui vous convient pour qu'elle remplace votre passage.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{reformulation.png}
+\caption{Reformulation avec le ton Clair.}
+\end{figure}
+
+Le tableau \ref{tab:tons} compare les cinq tons sur cette phrase : \emph{Suite à votre demande, on vous informe que votre dossier est incomplet, il manque le justificatif de domicile, il faudrait nous l'envoyer avant le 15~mars sinon on ne pourra pas le traiter.}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{lP{3.6cm}L}
+\toprule
+\textbf{Ton} & \textbf{Usage} & \textbf{Résultat} \\
+\midrule
+Neutre & Garder le registre du texte & Suite à votre demande, nous vous informons que votre dossier est incomplet. Il manque le justificatif de domicile, que vous devez nous envoyer avant le 15 mars pour que nous puissions le traiter. \\
+Administratif & Courrier officiel & Nous vous informons que votre dossier est incomplet car il manque le justificatif de domicile. Nous vous prions de nous transmettre ce document avant le 15 mars pour permettre le traitement de votre dossier. \\
+Professionnel & Collègues et partenaires & Votre dossier est incomplet car il manque le justificatif de domicile. Merci de nous l'envoyer avant le 15 mars, sans quoi nous ne pourrons pas le traiter. \\
+Concis & Notes et comptes rendus & Votre dossier est incomplet car il manque le justificatif de domicile. Envoyez-le avant le 15 mars pour permettre son traitement. \\
+Clair & Usagers et familles & Merci de nous envoyer votre justificatif de domicile avant le 15 mars. Votre dossier est incomplet et nous ne pourrons pas le traiter sans ce document. \\
+\bottomrule
+\end{tabularx}
+\caption{Une proposition par ton, obtenue avec le modèle Équilibré le 1\ier{} janvier 2027.}
+\label{tab:tons}
+\end{table}
+
+Relisez le résultat avant de l'envoyer, car le modèle peut ajouter une formule absente de votre texte ou changer une nuance. Quand il juge le texte déjà clair, il ne propose rien.
+
+\section{Traduire}
+
+Sélectionnez un texte, même hors d'un champ de saisie, faites un clic droit, puis choisissez \ecran{Traduire avec Auguste}. La traduction s'affiche dans la dernière langue choisie, que vous pouvez changer dans la liste. Le bouton \ecran{Copier} place le résultat dans le presse-papiers.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.64\textwidth]{traduction.png}
+\caption{Traduction du français vers l'espagnol.}
+\end{figure}
+
+Auguste traduit entre le français, l'anglais, l'espagnol et l'allemand et reconnaît seul la langue de départ. Dans Firefox et Chromium, il ne traduit que les 2~000 premiers caractères de la sélection, sans le signaler. Traduisez un texte plus long en plusieurs fois.
+
+Avant d'envoyer une traduction à un usager, faites-la relire par une personne qui connaît la langue.
+
+\section{Régler Auguste}
+
+Cliquez sur l'icône d'Auguste dans la barre d'outils pour ouvrir l'accueil, d'où partent les deux autres écrans.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.31\textwidth]{accueil.png}\hfill
+\includegraphics[width=0.31\textwidth]{reglages.png}\hfill
+\includegraphics[width=0.31\textwidth]{connexion.png}
+\caption{Accueil, réglages et connexion.}
+\end{figure}
+
+\subsection{Accueil}
+
+\begin{itemize}
+\item L'interrupteur en haut à droite arrête Auguste partout : il n'envoie alors plus aucun texte.
+\item \ecran{Activé sur ce site} arrête la vérification sur le site ouvert. Le clic droit pour reformuler ou traduire reste disponible. Ce réglage n'existe pas dans Thunderbird.
+\item Le bilan compte les fautes corrigées et les textes reformulés ou traduits. Le temps économisé est une estimation : 10~secondes par faute, une minute par texte.
+\item \ecran{Usage du jour} compare vos requêtes à la limite quotidienne de votre compte.
+\end{itemize}
+
+\subsection{Réglages}
+
+\begin{itemize}
+\item \ecran{Langue des textes à corriger} : gardez \ecran{Auto} si vous écrivez dans plusieurs langues.
+\item \ecran{Thème} et \ecran{Taille du texte} (de 90 à 200~\%) s'appliquent aux fenêtres d'Auguste, pas aux sites.
+\item \ecran{Mots ignorés} et \ecran{Sites non vérifiés} : la croix retire un élément de la liste.
+\item \ecran{Remettre à zéro} efface le bilan de l'accueil.
+\end{itemize}
+
+\newpage
+\subsection{Modèle}
+
+Pour changer de modèle, cliquez sur \ecran{Modifier} à l'accueil.
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{llL}
+\toprule
+\textbf{Modèle} & \textbf{Nom chez Albert} & \textbf{Quand le choisir} \\
+\midrule
+Équilibré & \code{openweight-medium} & Modèle conseillé, choisi par défaut. \\
+Rapide & \code{openweight-small} & Pour des corrections simples. Dans nos essais, il s'est trompé plus souvent en reformulation et en traduction. \\
+Approfondi & \code{openweight-large} & Le plus grand des trois, à essayer sur un texte délicat. \\
+\bottomrule
+\end{tabularx}
+\caption{Modèles proposés. Le temps de réponse dépend surtout de la charge d'Albert.}
+\end{table}
+
+\section{En cas de problème}
+
+\begin{xltabular}{\textwidth}{P{5.2cm}L}
+\toprule
+\textbf{Ce que vous voyez} & \textbf{Que faire} \\
+\midrule
+\endhead
+Aucun badge dans un champ & Rechargez la page si elle était ouverte avant l'installation. Vérifiez qu'Auguste est en marche et activé sur ce site. Auguste n'agit pas sur les pages internes du navigateur, les PDF, les champs très petits et les champs autres que du texte (mot de passe, adresse, nombre). \\
+\ecran{Clé refusée} & Cliquez sur \ecran{Modifier} et collez de nouveau la clé, en entier. Si elle est toujours refusée, créez-en une autre dans votre compte Albert. \\
+\ecran{Limite dépassée}, avec une durée & Attendez la fin de la pause. Après deux refus de suite, Auguste passe pendant une minute à un modèle plus petit. \\
+\ecran{Quota épuisé} & La limite quotidienne est atteinte. Elle repart à minuit UTC, soit une heure du matin en hiver et deux heures en été, heure de Paris. \\
+Badge ambre ou message indiquant qu'Albert ne répond pas & Les vérifications automatiques s'arrêtent. Consultez \ecran{État du service}, changez de modèle ou cliquez sur le badge pour réessayer. \\
+\ecran{Modèle indisponible} & Albert ne propose plus ce modèle. Choisissez-en un autre dans la connexion. \\
+\ecran{Correction impossible : le texte a changé} & Cliquez sur le badge pour relancer la vérification. \\
+\bottomrule
+\caption{Problèmes courants et solutions.}
+\end{xltabular}
+
+Pour signaler un autre problème, ouvrez un ticket sur \url{https://github.com/obook/albert-correcteur/issues}. Les tickets sont publics : n'y mettez ni clé ni texte confidentiel.
+
+%
+% Partie II
+%
+
+\part*{Comprendre Auguste}
+\addcontentsline{toc}{part}{Comprendre Auguste}
+
+Cette partie s'adresse aux services informatiques, aux délégués à la protection des données et aux développeurs.
+
+\section{Données personnelles}
+
+Auguste envoie le texte des champs \textbf{pendant la saisie}, sans attendre un clic. Ce texte peut contenir des données personnelles.
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{LL}
+\toprule
+\textbf{Envoyé au serveur d'API} & \textbf{Jamais envoyé} \\
+\midrule
+Texte du champ en cours de rédaction & Mots de passe, courriels, URL, recherches et nombres saisis dans un champ de ce type \\
+Passage sélectionné pour une reformulation ou une traduction & Champs reconnus comme identifiant, code à usage unique, carte bancaire ou IBAN \\
+Clé de l'API, dans l'en-tête \code{Authorization} & Compteurs du bilan, mots ignorés, liste des sites exclus \\
+\bottomrule
+\end{tabularx}
+\caption{Données envoyées et données conservées sur le poste.}
+\end{table}
+
+Auguste reconnaît un champ sensible au nom que le site lui donne. Si ce nom n'est pas explicite, il traite le champ comme un texte ordinaire et l'envoie.
+
+Le message auquel l'agent répond contient les propos d'un tiers. Dans Thunderbird, Auguste écarte ce message cité et la signature avant la correction. Dans une messagerie web ouverte avec Firefox ou Chromium, il les envoie avec le reste du champ.
+
+Auguste ne contacte aucun autre service. Firefox et Thunderbird cherchent eux-mêmes les mises à jour sur GitHub, sans y envoyer ni texte ni clé.
+
+Pour limiter les envois, l'agent peut arrêter Auguste, le couper sur un site ou désigner un serveur local. L'exploitant du serveur décide de la conservation des textes : pour Albert, consultez les conditions d'utilisation de la DINUM.
+
+\section{Sécurité}
+
+\subsection{Permissions}
+
+\begin{xltabular}{\textwidth}{P{5cm}P{3.2cm}L}
+\toprule
+\textbf{Permission} & \textbf{Logiciel} & \textbf{Usage} \\
+\midrule
+\endhead
+\code{storage} & Tous & Clé, préférences et mots ignorés \\
+\code{contextMenus} & Firefox, Chromium & Menu du clic droit \\
+\code{notifications} & Firefox, Chromium & Prévenir que le menu ne peut pas agir sur la page \\
+Accès à toutes les pages & Firefox, Chromium & Trouver les champs à corriger, où qu'ils soient \\
+\code{menus}, \code{compose} & Thunderbird & Menu du clic droit et fenêtre de rédaction \\
+\code{messagesRead}, \code{messagesModify} & Thunderbird & Traduire dans le message affiché \\
+\code{clipboardWrite} & Thunderbird & Bouton \ecran{Copier} \\
+\code{activeTab} & Thunderbird & Sans doute inutile (non testé) \\
+Accès à \code{albert.api.etalab.gouv.fr}, \code{localhost} et \code{127.0.0.1} & Tous & Serveur d'API \\
+\bottomrule
+\caption{Permissions demandées.}
+\end{xltabular}
+
+\subsection{Mesures}
+
+\begin{itemize}
+\item Auguste refuse une adresse sans HTTPS, sauf vers l'ordinateur lui-même.
+\item Il affiche les textes de l'utilisateur et du modèle tels quels, sans les interpréter comme du HTML.
+\item L'extension livrée ne contient aucune bibliothèque externe.
+\item Les empreintes des fichiers accompagnent chaque version (\code{SHA256SUMS}).
+\end{itemize}
+
+\subsection{Limites}
+
+\begin{itemize}
+\item Auguste ne chiffre pas la clé : une personne qui a accès au profil du navigateur peut la lire. En cas de fuite, révoquez-la dans votre compte Albert.
+\item Il écrit le détail des erreurs du serveur dans la console de l'extension. Ce détail peut citer une partie du texte.
+\item Les scripts d'une page peuvent lire les fenêtres qu'Auguste y affiche.
+\end{itemize}
+
+La fiche complète est dans \code{SECURITE.md}. Signalez une faille par la voie privée : \url{https://github.com/obook/albert-correcteur/security/advisories/new}.
+
+\section{Accessibilité}
+
+Auguste est partiellement conforme au RGAA 4.1.2, niveau AA, selon une évaluation faite par son auteur. Il reste à l'essayer avec un lecteur d'écran.
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{LLL}
+\toprule
+\textbf{Action au clavier} & \textbf{Firefox et Chromium} & \textbf{Thunderbird} \\
+\midrule
+Ouvrir une correction & Tab jusqu'au badge, puis Entrée & Tab jusqu'au mot souligné, puis Entrée \\
+Relancer la vérification & Entrée sur le badge, s'il ne signale aucune faute & Entrée sur le badge \\
+Fermer une fenêtre & Échap & Échap \\
+\bottomrule
+\end{tabularx}
+\caption{Utilisation au clavier.}
+\end{table}
+
+Dans un éditeur riche, celui d'une messagerie en ligne par exemple, Tab peut passer par d'autres boutons avant d'atteindre le badge. La déclaration complète est dans \code{ACCESSIBILITE.md}.
+
+\section{Fonctionnement}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize, >={Stealth[length=2.2mm]}, node distance=9mm and 16mm,
+  etape/.style={draw=auguste, rounded corners=2pt, align=center, fill=white, inner sep=6pt, text width=3.5cm},
+  externe/.style={etape, fill=fond, thick},
+]
+  \node[etape] (champ) {\textbf{Champ de saisie}\\pause dans la frappe};
+  \node[etape, right=of champ] (debit) {\textbf{Régulation}\\limites du compte};
+  \node[etape, right=of debit] (fond) {\textbf{Script de fond}\\langue et consigne};
+  \node[externe, below=of fond] (albert) {\textbf{API Albert}\\réponse en JSON};
+  \node[etape, left=of albert] (filtre) {\textbf{Contrôle}\\position des fautes, règles locales, mots ignorés};
+  \node[etape, left=of filtre] (rendu) {\textbf{Soulignements}\\posés sur le champ};
+  \draw[->, thick] (champ) -- (debit);
+  \draw[->, thick] (debit) -- (fond);
+  \draw[->, thick] (fond) -- (albert);
+  \draw[->, thick] (albert) -- (filtre);
+  \draw[->, thick] (filtre) -- (rendu);
+\end{tikzpicture}
+\caption{Trajet d'un texte pendant la correction.}
+\end{figure}
+
+Auguste règle le délai entre deux vérifications sur le nombre de requêtes par minute accordé au compte et le double à partir de 80~\% de cette limite.
+
+Le script de fond joint au texte une consigne propre à la correction, à la reformulation ou à la traduction. Chacun peut lire ces consignes dans \code{sources-commun/prompts/}.
+
+Auguste ajoute à la réponse les fautes que ses propres règles repèrent, comme \emph{tout les}. Il recherche ensuite chaque mot fautif dans le texte réel, car le modèle se trompe parfois de position, puis retire les mots ignorés.
+
+Il dessine enfin les soulignements sur un calque transparent, si bien que le contenu du champ ne change que lorsque l'utilisateur accepte une correction.
+
+L'arborescence et le détail des traitements sont dans \code{ARCHITECTURE.md}, les instructions pour construire l'extension ou proposer une modification dans \code{CONTRIBUTING.md}.
+
+%
+% Annexes
+%
+
+\part*{Annexes}
+\addcontentsline{toc}{part}{Annexes}
+\appendix
+
+\section{Glossaire}
+
+\begin{description}
+\item[Albert] Service d'intelligence artificielle de l'État, exploité par la DINUM.
+\item[API] Interface par laquelle un logiciel interroge un service. Auguste utilise celle d'Albert.
+\item[Clé] Code personnel, qui commence par \code{sk-}, donnant accès à l'API. Ne la communiquez pas.
+\item[DINUM] Direction interministérielle du numérique.
+\item[Modèle] Programme d'intelligence artificielle qui analyse ou écrit le texte.
+\item[RGAA] Référentiel général d'amélioration de l'accessibilité.
+\item[Token] Mot ou morceau de mot, unité dans laquelle Albert compte les textes.
+\end{description}
+
+\section{Documents du dépôt}
+
+\begin{itemize}
+\item \code{README.md} : présentation et liste des fonctionnalités.
+\item \code{CHANGELOG.md} : modifications de chaque version.
+\item \code{SECURITE.md} et \code{ACCESSIBILITE.md} : fiches de conformité.
+\item \code{ARCHITECTURE.md} et \code{CONTRIBUTING.md} : pour les développeurs.
+\item \code{ROADMAP.md} : évolutions prévues.
+\end{itemize}
+
+Ils se trouvent à l'adresse \url{https://github.com/obook/albert-correcteur}.
+
+\section{Licences}
+
+Le code d'Auguste est sous licence MIT et cette documentation sous Licence Ouverte 2.0. Le logo est modifié d'après celui d'Albert (DINUM), sous Licence Ouverte 2.0. Les autres mentions sont dans \code{README.md}.
+
+\end{document}
