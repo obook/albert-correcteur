@@ -170,7 +170,7 @@ Le badge apparaît dans le coin du champ quand vous y entrez. Cliquez dessus pou
 \includegraphics[height=5mm]{badge-attente.pdf} & Texte pas encore vérifié ou limite de l'API atteinte. \\
 \includegraphics[height=5mm]{badge-fautes.pdf} & Fautes trouvées. Le nombre s'affiche au survol. \\
 \includegraphics[height=5mm]{badge-correct.pdf} & Aucune faute. \\
-Ambre & Albert ne répond pas. \\
+\includegraphics[height=7mm]{badge-panne.png} & Albert ne répond pas ou refuse la clé. Le détail s'affiche au survol. \\
 \bottomrule
 \end{tabularx}
 \caption{États du badge. Deux points tournent pendant la vérification.}
@@ -326,6 +326,8 @@ Auguste ne contacte aucun autre service. Firefox et Thunderbird cherchent eux-m�
 
 Pour limiter les envois, l'agent peut arrêter Auguste, le couper sur un site ou désigner un serveur local. L'exploitant du serveur décide de la conservation des textes : pour Albert, consultez les conditions d'utilisation de la DINUM.
 
+\newpage
+
 \section{Sécurité}
 
 \subsection{Permissions}
@@ -366,6 +368,8 @@ Accès à \code{albert.api.etalab.gouv.fr}, \code{localhost} et \code{127.0.0.1}
 \end{itemize}
 
 La fiche complète est dans \code{SECURITE.md}. Signalez une faille par la voie privée : \url{https://github.com/obook/albert-correcteur/security/advisories/new}.
+
+\newpage
 
 \section{Accessibilité}
 
@@ -451,7 +455,7 @@ L'arborescence et le détail des traitements sont dans \code{ARCHITECTURE.md}, l
 \item \code{ROADMAP.md} : évolutions prévues.
 \end{itemize}
 
-Ils se trouvent à l'adresse \url{https://github.com/obook/albert-correcteur}.
+Ces documents sont consultables à l'adresse \url{https://github.com/obook/albert-correcteur}.
 
 \section{Licences}
 
