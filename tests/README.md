@@ -38,6 +38,9 @@ Les suites simulent les réponses d'Albert et restent au vert quand Albert chang
 | `test-traduction-longue.js` | 3 | Texte long traduit en entier, message si la réponse de l'API est interrompue |
 | `test-i18n.js` | 16 | Interface en quatre langues : choix de la langue, dictionnaires complets, aucun texte en dur |
 | `test-pluriel.js` | 16 | Pluralisation française : règles en -eu, -au, -al et leurs exceptions |
+| `test-regles-locales.js` | 19 | Fautes signalées sans l'API ("tout les", "sa va") et phrases correctes à ne pas toucher |
+| `test-position-mot.js` | 9 | Mot visé par une correction, dans le script de fond et dans Thunderbird |
+| `test-compose-envois.js` | 7 | Envois automatiques de Thunderbird : pas de doublon, texte tapé pendant l'attente, pause après un quota atteint |
 | `test-clavier.js` | 16 | Corrections et réglages au clavier dans Firefox : place du badge, ouverture, focus, noms des boutons |
 | `test-donnees-sensibles.js` | 26 | URL d'API acceptées et champs jamais envoyés à l'API |
 | `test-a-majuscule.js` | 10 | "A" sans accent en début de phrase ("A quel", "A demain", "A bientôt") et textes à ne pas signaler |
@@ -54,7 +57,7 @@ Les suites simulent les réponses d'Albert et restent au vert quand Albert chang
 | `test-trim-suggestion.js` | 9 | Nettoyage des suggestions du LLM |
 | `test-filter-ignored.js` | 7 | Dictionnaire personnel (filtrage des mots ignorés, casse) |
 
-**Total** : 18 suites, 287 tests.
+**Total** : 44 suites, dont les principales sont décrites ici.
 
 ## Corpus d'intégration
 

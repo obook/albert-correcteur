@@ -35,6 +35,14 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
   l'école.
 
 ### Corrigé
+- Dans Thunderbird, corriger un mot court pouvait modifier un autre mot : dans
+  "Je vais a Paris", le "a" de "vais" était remplacé.
+- Auguste ne signale plus "sa tombe", "Thérésa", "avant tout les élèves" ni
+  "pas du tout les mêmes". Il n'écrit plus "vsœux" ou "quatres".
+- "Tout les jours" en début de phrase garde sa majuscule une fois corrigé.
+- Dans Thunderbird, un texte n'est plus envoyé deux fois si Albert tarde. Ce qui
+  est tapé pendant l'attente est vérifié à son tour. Après un quota atteint, les
+  envois automatiques attendent la fin du délai.
 - Le gras ajouté par le modèle est retiré des traductions et des
   reformulations.
 - Dans Firefox et Chromium, la traduction ne coupe plus le texte à 2 000

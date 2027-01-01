@@ -15,7 +15,25 @@
 
 Albert.pendingAbort = null;
 
-/* force : clic sur le badge, seul envoi permis pendant une panne. */
+/* Minuterie de la pause demandée par l'API (quota, surcharge), ou null. */
+Albert.pauseQuota = null;
+
+Albert.finirPauseQuota = function () {
+  clearTimeout(Albert.pauseQuota);
+  Albert.pauseQuota = null;
+};
+
+/* Arrête les envois automatiques, puis vérifie le texte en attente. */
+Albert.commencerPauseQuota = function (secondes) {
+  Albert.finirPauseQuota();
+  Albert.pauseQuota = setTimeout(() => {
+    Albert.pauseQuota = null;
+    if (Albert.actif) Albert.scheduleCheck();
+  }, secondes * 1000);
+};
+
+/* force : clic sur le badge, seul envoi permis pendant une panne ou une
+   pause. */
 Albert.requestCheck = function (text, force) {
   const state = Albert.composeState;
   if (!state || !Albert.actif) return;
@@ -25,7 +43,7 @@ Albert.requestCheck = function (text, force) {
     return;
   }
 
-  if (Albert.panne && !force) {
+  if ((Albert.panne || Albert.pauseQuota) && !force) {
     Albert.setBadgeState("error");
     return;
   }
@@ -65,8 +83,6 @@ Albert.requestCheck = function (text, force) {
     }
     if (Albert.pendingAbort === controller) Albert.pendingAbort = null;
 
-    Albert.cancelDebounce();
-
     if (!result) {
       Albert.error("requestCheck : réponse vide du service worker");
       Albert.lastError = { message: AlbertI18n.t("compose.reponseVide"), retryAfter: null, timestamp: Date.now() };
@@ -84,6 +100,7 @@ Albert.requestCheck = function (text, force) {
       Albert.setBadgeState("error");
       if (result.panne) return;
       if (result.retryAfter) {
+        Albert.commencerPauseQuota(result.retryAfter);
         Albert.showToast(result.error, result.retryAfter * 1000);
       } else if (!dejaDit) {
         Albert.showToast(result.error);
@@ -93,6 +110,15 @@ Albert.requestCheck = function (text, force) {
 
     Albert.lastError = null;
     Albert.finirPanne();
+    Albert.finirPauseQuota();
+
+    /* Texte modifié pendant l'attente : ces corrections ne valent plus.
+       Sans frappe (signature insérée), rien n'est encore programmé. */
+    if (Albert.getBodyText() !== text) {
+      Albert.log("requestCheck : résultat ignoré (texte modifié entre-temps)");
+      if (!Albert.debounceTimer) Albert.scheduleCheck();
+      return;
+    }
     state.checkedText = text;
 
     /* Les offsets valent pour le texte soumis, amputé des citations :

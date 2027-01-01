@@ -39,6 +39,7 @@ Albert.scheduleCheck = function () {
   const text = Albert.getBodyText();
   if (text.trim().length < Albert.BADGE_MIN_LENGTH) {
     Albert.log("scheduleCheck : texte trop court (", text.trim().length, "<", Albert.BADGE_MIN_LENGTH, "), réinitialisation badge");
+    Albert.cancelDebounce();
     Albert.clearUnderlines();
     Albert.setBadgeState(null);
     return;
@@ -48,6 +49,8 @@ Albert.scheduleCheck = function () {
 
   Albert.debounceTimer = setTimeout(() => {
     Albert.log("scheduleCheck : debounce court écoulé (", Albert.DEBOUNCE_SHORT, "ms), déclenchement requestCheck");
+    /* Le timer long renverrait le même texte si la réponse tarde. */
+    Albert.cancelDebounce();
     Albert.requestCheck(text);
   }, Albert.DEBOUNCE_SHORT);
 
