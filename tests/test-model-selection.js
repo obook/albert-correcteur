@@ -133,7 +133,7 @@ test("Alias hors convention ignoré", () => {
 
 test("Libellé : ce que le modèle apporte et mention recommandé", () => {
   assert.strictEqual(modelLabel(RECOMMENDED_MODEL, RECOMMENDED_MODEL),
-    "Équilibré, ≈ 6 s (recommandé)");
+    "Équilibré (recommandé)");
 });
 
 test("Ordre : recommandé, rapide, approfondi, puis les autres", () => {

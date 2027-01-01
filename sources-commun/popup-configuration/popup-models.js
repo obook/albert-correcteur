@@ -22,8 +22,7 @@
    s'en sert aussi pour remplacer un modèle disparu. */
 const RECOMMENDED_MODEL = MODELE_CONSEILLE;
 
-/* Temps de réponse typiques d'une correction courte, relevés le
-   2026-11-18 via llm-proxy. Ils varient avec la charge d'Albert. */
+/* Pas de durée : elle varie trop avec la charge d'Albert. */
 const MODEL_DESCRIPTIONS = {
   /* Accesseurs : le texte suit la langue au moment de la lecture. */
   get "openweight-large"() { return AlbertI18n.t("modele.large"); },
@@ -171,7 +170,7 @@ function preferredIdFor(m) {
  *
  * @param {string} id              - Identifiant du modèle (alias de préférence).
  * @param {string} [recommendedId] - Id du modèle recommandé.
- * @returns {string} Libellé (ex. : "Équilibré, ≈ 6 s (recommandé)").
+ * @returns {string} Libellé (ex. : "Équilibré (recommandé)").
  */
 function modelLabel(id, recommendedId) {
   const nom = MODEL_DESCRIPTIONS[id] || id;

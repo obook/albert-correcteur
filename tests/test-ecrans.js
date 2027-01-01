@@ -165,7 +165,7 @@ lancerSuite("=== Écrans de la popup ===", {
   await cliquer("save-btn");
   verifier("connexion réussie : l'accueil s'affiche",
     [await visible("ecran-accueil"), await etat()],
-    [true, ["Connecté", "Équilibré, ≈ 6 s"]]);
+    [true, ["Connecté", "Équilibré"]]);
   verifier("et dit quoi faire ensuite",
     [(await texte("debut")).startsWith("Écrivez un texte"), await visible("debut")],
     [true, true]);
@@ -260,7 +260,7 @@ lancerSuite("=== Écrans de la popup ===", {
   await charger("modeleDisparu");
   verifier("modèle disparu : son remplaçant est enregistré, pas seulement montré",
     [await lire("stockage.model"), await etat()],
-    ["openweight-medium", ["Connecté", "Équilibré, ≈ 6 s"]]);
+    ["openweight-medium", ["Connecté", "Équilibré"]]);
 
   /* --- Écran Connexion --- */
   await charger("demandee");
@@ -304,7 +304,7 @@ lancerSuite("=== Écrans de la popup ===", {
   [false, ["Requêtes / jour1 000", "Requêtes / jour212 / 1 000", "Tokens / jour2"]]);
   verifier("le modèle se lit en clair, son identifiant dessous",
     [await lire("modelSelect.selectedOptions[0].textContent"), await texte("model-id")],
-    ["Équilibré, ≈ 6 s (recommandé)", "openweight-medium"]);
+    ["Équilibré (recommandé)", "openweight-medium"]);
   await cliquer("refresh-models");
   verifier("rechargement : nombre de modèles, à l'écran et annoncé",
     [await texte("model-confirmation"), await texte("annonce")],
@@ -313,7 +313,7 @@ lancerSuite("=== Écrans de la popup ===", {
   await cliquer("retour");
   verifier("le modèle choisi survit à Retour",
     [await lire("stockage.model"), await etat()],
-    ["openweight-large", ["Connecté", "Approfondi, ≈ 30 s"]]);
+    ["openweight-large", ["Connecté", "Approfondi"]]);
 
   await cliquer("modifier");
   await saisir("api-base", "http://127.0.0.1:4000");

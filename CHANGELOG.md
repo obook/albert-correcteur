@@ -7,6 +7,25 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Ajouté
+- Le ton de reformulation "Clair", pour écrire aux usagers.
+
+### Modifié
+- Les tons de reformulation ont des noms plus courts : Neutre, Administratif,
+  Professionnel, Concis et Clair.
+- "Vérifier sur ce site" devient "Activé sur ce site".
+- La liste des modèles n'affiche plus de durée, trop variable.
+- La traduction connaît des termes administratifs courants : recours gracieux,
+  arrêté, titre de séjour.
+
+### Retiré
+- Les tons "Pédagogique pour élève" et "Bienveillant pour parent", réservés à
+  l'école.
+
+### Corrigé
+- Le gras ajouté par le modèle est retiré des traductions et des
+  reformulations.
+
 ## [1.3.0] - 2026-12-31
 
 ### Ajouté

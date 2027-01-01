@@ -34,10 +34,11 @@ puces sans case sont des constats, il n'y a rien à y exécuter.
   - Les boutons Précédent et Suivant existent dans la popup de correction (`Albert.navigateError`), mais il faut d'abord ouvrir la popup.
   - [ ] Choisir des combinaisons libres dans Firefox, Chrome et Thunderbird. La clé `commands` du manifest laisse l'utilisateur les changer.
 
-- [ ] **R09.** Ton de reformulation "Langage clair", pour écrire aux usagers et aux familles.
-  - Phrases courtes, mots courants, sigles expliqués. Il s'ajoute aux six tons de `sources-commun/util/personas.js`.
-  - [ ] Écrire la consigne et la comparer aux tons "Concis et factuel" et "Bienveillant pour parent" sur des textes réels.
-  - [ ] Traduire le libellé dans les quatre langues.
+- [ ] **R09.** Ton de reformulation "Clair", pour écrire aux usagers et aux familles.
+  - Phrases courtes, mots courants. Les sigles restent tels quels : le modèle small en invente le sens.
+  - [x] Écrire la consigne dans `sources-commun/util/personas.js`.
+  - [x] Traduire le libellé dans les quatre langues.
+  - [ ] La comparer au ton "Concis" sur des textes réels.
 
 - [ ] **R10.** Passer la signature Firefox à `web-ext` 8.
   - La CI utilise `web-ext@7.11.0` (`.github/workflows/release.yml` et `.gitlab-ci.yml`). Sous Node 22, il affiche l'avertissement `DEP0044` sur `util.isArray`, sans effet sur la signature.
@@ -45,12 +46,9 @@ puces sans case sont des constats, il n'y a rien à y exécuter.
   - [ ] Lire les notes de version de `web-ext` 8 pour la commande `sign`.
   - [ ] Essayer sur une version de test avant une vraie publication : une erreur bloquerait le `.xpi` Firefox.
 
-- [ ] **R11.** Retirer les secondes des noms de modèles.
-  - "Approfondi, ≈ 30 s" date du 2026-11-18. Le 2026-12-31, le large répondait en 4 à 5 s, le medium en 5 à 6 s et le small en moins de 1 s (deux essais chacun, via llm-proxy).
-  - [ ] Garder "Rapide", "Équilibré" et "Approfondi" dans les clés `modele.*` des quatre langues.
-
 - [ ] **R12.** Vérifier quel modèle recommander.
   - Le small est environ six fois plus rapide que le medium. On ne sait pas s'il trouve autant de fautes.
+  - Essais du 2027-01-01 via llm-proxy, sur des textes administratifs inventés. Le small invente parfois le sens d'un sigle, tutoie l'usager en espagnol et confond congé maternité et congé parental en allemand. En reformulation, avec le ton "Clair", 2 appels sur 8 sont restés sans réponse après 30 s. Le medium n'a montré aucun de ces défauts.
   - [ ] Comparer small, medium et large avec `tests/run-correction-corpus.sh`.
   - [ ] Refaire les mesures de vitesse un jour ouvré : elles dépendent de la charge d'Albert.
   - [ ] Changer `MODELE_CONSEILLE` (`sources-commun/util/model-aliases.js`) seulement si les résultats le justifient.
