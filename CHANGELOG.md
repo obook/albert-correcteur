@@ -7,6 +7,8 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+## [1.4.1] - 2027-01-01
+
 ### Modifié
 - Revenir à une langue déjà traduite l'affiche aussitôt, sans nouvel appel, tant
   que la fenêtre de traduction est ouverte.

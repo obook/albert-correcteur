@@ -1,21 +1,22 @@
-## Auguste v1.4.0
+## Auguste v1.4.1
 
-Cette version corrige des erreurs qui pouvaient abîmer un texte, surtout dans Thunderbird. L'accueil s'ouvre maintenant sur votre bilan.
+Cette version corrige des erreurs de la vérification et de la traduction.
 
-### Nouveautés
+### Vérification
 
-- Le ton de reformulation "Clair", pour écrire aux usagers.
-- Une documentation en PDF, ouverte par le bouton "Aide".
-- La traduction connaît des termes administratifs courants : recours gracieux, arrêté, titre de séjour.
-- Les tons ont des noms plus courts. Les deux tons réservés à l'école sont retirés.
+- Dans Firefox et Chromium, modifier un texte qui contient des lignes vides décalait les corrections ou en faisait disparaître.
+- Dans Firefox et Chromium, le badge affichait la coche même quand la vérification avait échoué. Il reste maintenant gris.
 
-### Corrections
+### Traduction
 
-- Dans Thunderbird, corriger un mot court pouvait modifier un autre mot : dans "Je vais a Paris", le "a" de "vais" était remplacé.
-- "sa tombe", "Thérésa" ou "avant tout les élèves" ne sont plus signalés à tort.
-- Dans Firefox et Chromium, un mot ignoré dans un onglet l'est aussi dans les autres.
-- Dans Firefox et Chromium, la traduction ne coupe plus le texte à 2 000 caractères.
-- Dans Thunderbird, un texte n'est plus envoyé deux fois. Ce que vous tapez pendant une vérification est vérifié ensuite.
+- Un texte court en espagnol pouvait être pris pour du français et revenir sans traduction.
+- Changer vite de langue pouvait afficher la mauvaise traduction.
+- Revenir à une langue déjà traduite l'affiche aussitôt, tant que la fenêtre est ouverte.
+
+### Modèles
+
+- Quand le grand modèle est saturé, le modèle de secours reçoit la consigne faite pour lui.
+- Sur un autre serveur qu'Albert, le modèle "openai/gpt-oss-120b" fonctionne.
 
 ### Téléchargements
 
