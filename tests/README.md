@@ -55,7 +55,7 @@ Les suites simulent les réponses d'Albert et restent au vert quand Albert chang
 | `test-merge-limits.js` | 9 | Fusion des limites API (regroupement par type, valeur minimale, null/illimité) |
 | `test-personas.js` | 9 | Personas de reformulation : identifiants, libellés, ton associé |
 | `test-trim-suggestion.js` | 9 | Nettoyage des suggestions du LLM |
-| `test-filter-ignored.js` | 7 | Dictionnaire personnel (filtrage des mots ignorés, casse) |
+| `test-filter-ignored.js` | 10 | Dictionnaire personnel : filtrage des mots ignorés, casse, partage entre onglets |
 
 **Total** : 44 suites, dont les principales sont décrites ici.
 

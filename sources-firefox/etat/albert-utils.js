@@ -8,8 +8,8 @@
  *   - getOrCreateState(el)  : renvoie ou crée l'objet d'état attaché à
  *                             un champ (WeakMap Albert.fieldStates).
  *   - sleep(ms)             : pause asynchrone.
- *   - Dictionnaire personnel : loadIgnoredWords, saveIgnoredWords,
- *                             ignoreWord.
+ *   - Dictionnaire personnel : loadIgnoredWords, ignoreWord, suivi des
+ *                             changements faits dans un autre onglet.
  *
  * Les fonctions plus volumineuses ont été déplacées :
  *   - Détection des champs        -> albert-fields.js
@@ -99,14 +99,29 @@ Albert.loadIgnoredWords = async function () {
   Albert.ignoredWords = new Set(result.ignoredWords || []);
 };
 
-Albert.saveIgnoredWords = async function () {
+/* La liste est réécrite en entier : la relire d'abord, sinon les mots
+   ajoutés ou retirés ailleurs seraient perdus. */
+Albert.ignoreWord = async function (word) {
+  await Albert.loadIgnoredWords();
+  Albert.ignoredWords.add(word.toLowerCase());
   await browser.storage.local.set({ ignoredWords: [...Albert.ignoredWords] });
 };
 
-Albert.ignoreWord = async function (word) {
-  Albert.ignoredWords.add(word.toLowerCase());
-  await Albert.saveIgnoredWords();
-};
+/* Mot ajouté dans un autre onglet ou retiré dans les réglages. Un mot
+   retiré est de nouveau signalé à la prochaine vérification du champ. */
+browser.storage.onChanged.addListener((changements) => {
+  if (!changements.ignoredWords) return;
+  Albert.ignoredWords = new Set(changements.ignoredWords.newValue || []);
+  for (const el of Albert.trackedFields) {
+    const state = Albert.getOrCreateState(el);
+    if (!state.corrections) continue;
+    const restantes = Albert.filterIgnoredCorrections(
+      state.corrections, Albert.getTextContent(el));
+    if (restantes.length === state.corrections.length) continue;
+    state.corrections = restantes;
+    Albert.renderCorrections(el);
+  }
+});
 
 /* Charger le dictionnaire au démarrage. Note : l'appel n'est pas await,
    il y a donc une fenêtre courte (< quelques ms) pendant laquelle

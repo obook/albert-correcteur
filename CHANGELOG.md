@@ -40,6 +40,8 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 - Auguste ne signale plus "sa tombe", "Thérésa", "avant tout les élèves" ni
   "pas du tout les mêmes". Il n'écrit plus "vsœux" ou "quatres".
 - "Tout les jours" en début de phrase garde sa majuscule une fois corrigé.
+- Dans Firefox et Chromium, un mot ignoré dans un onglet l'est aussi dans les
+  autres et n'est plus perdu. Un mot retiré des réglages ne revient plus.
 - Dans Thunderbird, un texte n'est plus envoyé deux fois si Albert tarde. Ce qui
   est tapé pendant l'attente est vérifié à son tour. Après un quota atteint, les
   envois automatiques attendent la fin du délai.
