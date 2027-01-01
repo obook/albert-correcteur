@@ -288,10 +288,10 @@ async function fetchModels() {
         "modele.aucunDisponible");
     }
 
-    const saved = normalizeModelId(
-      (await browser.storage.local.get("model")).model || ""
-    );
+    const { model = "" } = await browser.storage.local.get("model");
     if (essai !== courant) return false;
+    /* Le nom enregistré d'abord : un autre serveur ignore l'alias. */
+    const saved = models.includes(model) ? model : normalizeModelId(model);
     const savedAvailable = saved && models.includes(saved);
 
     const recommendedId = models.includes(RECOMMENDED_MODEL)

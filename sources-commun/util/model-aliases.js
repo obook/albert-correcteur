@@ -81,6 +81,21 @@ function normalizeModelId(id) {
 }
 
 /**
+ * Nom à employer pour le modèle enregistré, selon le serveur.
+ *
+ * Les alias sont propres à Albert : un autre serveur peut servir
+ * "openai/gpt-oss-120b" sous ce seul nom et répondre 404 à l'alias.
+ *
+ * @param {string} modele  - Modèle enregistré.
+ * @param {string} apiBase - URL enregistrée, vide pour Albert.
+ * @returns {string}
+ */
+function modeleEnService(modele, apiBase) {
+  const base = (apiBase || DEFAULT_API_BASE).replace(/\/+$/, "");
+  return base === DEFAULT_API_BASE ? normalizeModelId(modele || "") : modele || "";
+}
+
+/**
  * Modèle à enregistrer à la place d'un modèle qu'Albert ne sert plus.
  *
  * Un modèle retiré ou renommé sous son id canonique fait échouer toute

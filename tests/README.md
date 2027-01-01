@@ -31,11 +31,13 @@ Les suites simulent les réponses d'Albert et restent au vert quand Albert chang
 | Fichier | Tests | Ce qui est vérifié |
 |---------|-------|--------------------|
 | `test-structure.js` | 62 | Arborescence du projet, manifest.json (permissions, icônes, scripts), dossiers métier, fichiers supprimés, licence |
-| `test-ecrans.js` | 76 | Popup de configuration dans Firefox : première ouverture, états de la connexion, enregistrement, réglages, site ouvert |
+| `test-ecrans.js` | 77 | Popup de configuration dans Firefox : première ouverture, états de la connexion, enregistrement, réglages, site ouvert |
 | `test-contrastes.js` | 4 | Contrastes des textes et des composants de la popup de configuration, dans les deux thèmes |
 | `test-taille-texte.js` | 12 | Réglage de la taille du texte dans Firefox : bornes, mémorisation, popup et notification, défilement |
 | `test-parse-rate-limit-429.js` | 25 | Lecture du Retry-After (en-tête HTTP, champ JSON `retry_after`, message texte), limite journalière alignée sur minuit UTC, type de limite (rpm/rpd/tpm/tpd), message affiché |
-| `test-pannes.js` | 11 | Panne d'Albert : notification après 30 s, arrêt des envois, reprise au clic, message de llm-proxy, modèle surchargé |
+| `test-pannes.js` | 12 | Panne d'Albert : notification après 30 s, arrêt des envois, reprise au clic, message de llm-proxy, modèle surchargé, coche réservée à un texte vérifié |
+| `test-traduction-ordre.js` | 4 | Deux traductions demandées de suite, réponses dans le désordre |
+| `test-modele-autre-serveur.js` | 5 | Nom du modèle envoyé à Albert ou à un autre serveur |
 | `test-prompt-templates.js` | 18 | Fichiers prompts (correction, reformulation, traduction), placeholders, substitution des langues |
 | `test-detect-language.js` | 16 | Détection de langue (FR/EN/ES/DE), repli sur le français, casse, ponctuation, mélanges |
 | `test-popup-langue.js` | 5 | Popup de traduction cliquée dans Firefox : choix de la langue, déplacement par le bandeau, longue traduction gardée à l'écran |
@@ -61,7 +63,7 @@ Les suites simulent les réponses d'Albert et restent au vert quand Albert chang
 | `test-trim-suggestion.js` | 9 | Nettoyage des suggestions du LLM |
 | `test-filter-ignored.js` | 10 | Dictionnaire personnel : filtrage des mots ignorés, casse, partage entre onglets |
 
-**Total** : 44 suites, dont les principales sont décrites ici.
+**Total** : 46 suites, dont les principales sont décrites ici.
 
 ## Corpus d'intégration
 

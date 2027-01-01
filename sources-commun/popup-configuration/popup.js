@@ -120,7 +120,7 @@ async function chargerConnexion() {
     await browser.storage.local.get(["apiKey", "apiBase", "model"]);
   apiKeyInput.value = enService.cle = apiKey || "";
   apiBaseInput.value = enService.base = apiBase || DEFAULT_API_BASE;
-  enService.modele = normalizeModelId(model || "");
+  enService.modele = modeleEnService(model, apiBase);
   /* fetchModels remplit le <select> et sélectionne le modèle sauvegardé.
      Il faut attendre cette étape avant d'afficher les limites, sinon
      modelSelect.value est encore vide et la section "Usage du jour"
@@ -182,7 +182,7 @@ AlbertI18n.pret.then(async () => {
     afficherEcran("premiere");
   } else {
     enService.base = apiBase || DEFAULT_API_BASE;
-    enService.modele = normalizeModelId(model || "");
+    enService.modele = modeleEnService(model, apiBase);
     afficherEcran("accueil");
   }
   if (ecranDemande) ouvrirEcranDemande();

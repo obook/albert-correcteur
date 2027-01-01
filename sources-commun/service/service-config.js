@@ -35,16 +35,16 @@ const AlbertLog = {
 /** URL par défaut de l'API Albert (DINUM / Etalab). */
 
 /*
- * La fonction normalizeModelId est fournie par util/model-aliases.js,
+ * La fonction modeleEnService est fournie par util/model-aliases.js,
  * chargé avant ce fichier dans manifest.background.scripts.
  */
 
 /**
  * Charge la configuration de l'extension depuis le storage local.
  *
- * Le modèle est normalisé en alias serveur ([[normalizeModelId]]) pour
- * que tous les consommateurs (fallback chain, limites)
- * manipulent une clé stable.
+ * Chez Albert, le modèle est normalisé en alias pour que tous les
+ * consommateurs (repli, limites) manipulent une clé stable. Un autre
+ * serveur reçoit le nom choisi, tel quel ([[modeleEnService]]).
  *
  * @returns {Promise<{apiKey: string, apiBase: string, model: string, langue: string}>}
  */
@@ -58,7 +58,7 @@ async function loadConfig() {
   return {
     apiKey: result.apiKey || "",
     apiBase: (result.apiBase || DEFAULT_API_BASE).replace(/\/+$/, ""),
-    model: normalizeModelId(result.model || ""),
+    model: modeleEnService(result.model, result.apiBase),
     /* Langue de correction par défaut : "auto" (devinée) ou un code connu
        de service-langue.js. Toute autre valeur stockée retombe sur "auto". */
     langue: LANG_NAMES[result.langue] ? result.langue : "auto",

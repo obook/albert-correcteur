@@ -91,6 +91,8 @@ lancerSuite("=== Écrans de la popup ===", {
   api({ modeles: ["openweight-medium", "openweight-large"] })),
   modeleAbsent: page({ ...CONFIG, model: "mon-modele" },
     api({ modeles: ["alpha", "beta"] })),
+  modeleAutreServeur: page({ ...CONFIG, model: "openai/gpt-oss-120b" },
+    api({ modeles: ["mistral", "openai/gpt-oss-120b"] })),
   modeleDisparu: page({ ...CONFIG, model: "openweight-disparu" }, api()),
   arretee: page({ ...CONFIG, actif: false }, ONGLET + api()),
   demandee: page({ ...CONFIG, ecranDemande: "connexion" }, api()),
@@ -258,6 +260,12 @@ lancerSuite("=== Écrans de la popup ===", {
   verifier("remis en marche : le mode d'emploi revient", await visible("debut"), true);
 
   /* --- Modèle --- */
+  await charger("modeleAutreServeur");
+  verifier("autre serveur : le modèle garde son nom et reste choisi",
+    [await etat(), await lire("modelSelect.value"), await lire("stockage.model")],
+    [["Connecté", "Modèle : openai/gpt-oss-120b"], "openai/gpt-oss-120b",
+      "openai/gpt-oss-120b"]);
+
   await charger("modeleAbsent");
   verifier("modèle enregistré absent du serveur : pas de Connecté",
     await etat(), ["Modèle indisponible", "Choisissez un autre modèle."]);

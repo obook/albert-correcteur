@@ -7,6 +7,13 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Corrigé
+- Dans Firefox et Chromium, le badge n'affiche plus la coche quand la
+  vérification a échoué ou a été interrompue. Il reste gris.
+- Changer vite de langue de traduction n'affiche plus la mauvaise traduction.
+- Sur un autre serveur qu'Albert, le modèle "openai/gpt-oss-120b" fonctionne.
+  Auguste le demandait sous un nom propre à Albert.
+
 ## [1.4.0] - 2027-01-01
 
 ### Ajouté
