@@ -60,25 +60,18 @@ const PERSONAS = [
     example: "Bonjour, je propose qu'on se cale un point ensemble dans la semaine pour faire avancer le projet. Quels créneaux vous arrangent ?",
   },
   {
-    id: "pedagogique",
-    get label() { return AlbertI18n.t("persona.pedagogique"); },
-    description: "Adresse à un élève, langage simple et encourageant.",
-    tone: "Registre simple, encourageant et motivant. Tutoiement. Phrases simples et directes, reliées entre elles plutôt que hachées. Valoriser l'effort et la progression. Vocabulaire adapté à un public collège-lycée, sans jargon scolaire ou administratif.",
-    example: "Salut, je te propose qu'on prenne un moment ensemble cette semaine pour parler du projet. Tu choisis le créneau qui t'arrange.",
-  },
-  {
-    id: "bienveillant-parent",
-    get label() { return AlbertI18n.t("persona.bienveillant-parent"); },
-    description: "Communication école-famille, ton rassurant et accessible.",
-    tone: "Registre bienveillant, clair et accessible. Vouvoiement. Bannir tout jargon de l'Éducation nationale, ou l'expliciter immédiatement. Ton rassurant, factuel, posé. Préserver la relation école-famille et la confiance.",
-    example: "Bonjour, afin d'échanger sur la scolarité de votre enfant, je vous propose un rendez-vous à votre convenance dans la semaine. Pourriez-vous m'indiquer deux ou trois créneaux qui vous arrangent ?",
-  },
-  {
     id: "concis",
     get label() { return AlbertI18n.t("persona.concis"); },
     description: "Notes courtes, comptes rendus, mémos.",
     tone: "Registre factuel et concis. Phrases courtes, voix active, pas de circonlocutions ni de formules de politesse étoffées. Aller à l'essentiel sans devenir sec : viser l'efficacité informative.",
     example: "Bonjour, point sur le projet en cours souhaité cette semaine. Proposer un créneau.",
+  },
+  {
+    id: "langage-clair",
+    get label() { return AlbertI18n.t("persona.langage-clair"); },
+    description: "Courriers aux usagers et aux familles, mots courants.",
+    tone: "Registre clair et accessible, pour un usager ou une famille qui ne connaît pas l'administration. Vouvoiement, sauf si le texte source tutoie. Une idée par phrase, phrases courtes reliées entre elles plutôt que hachées. Mots courants à la place du jargon administratif : \"envoyer\" plutôt que \"faire parvenir\", \"demande\" plutôt que \"requête\". Dire d'abord ce que le lecteur doit faire et pour quand, si le texte le précise. Laisser chaque sigle tel quel, sans le développer ni l'expliquer. Conserver à l'identique les dates, délais, montants, conditions et références juridiques. Garder un terme juridique quand le remplacer changerait le sens. Rester neutre et poli, sans ton infantilisant : \"merci de nous envoyer\" plutôt que \"envoyez-nous\".",
+    example: "Bonjour, je souhaite vous rencontrer pour parler du projet en cours. Quels jours vous conviennent ?",
   },
 ];
 
