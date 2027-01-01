@@ -36,6 +36,8 @@ Les suites simulent les réponses d'Albert et restent au vert quand Albert chang
 | `test-taille-texte.js` | 12 | Réglage de la taille du texte dans Firefox : bornes, mémorisation, popup et notification, défilement |
 | `test-parse-rate-limit-429.js` | 25 | Lecture du Retry-After (en-tête HTTP, champ JSON `retry_after`, message texte), limite journalière alignée sur minuit UTC, type de limite (rpm/rpd/tpm/tpd), message affiché |
 | `test-pannes.js` | 12 | Panne d'Albert : notification après 30 s, arrêt des envois, reprise au clic, message de llm-proxy, modèle surchargé, coche réservée à un texte vérifié |
+| `test-verification-partielle.js` | 4 | Un seul paragraphe modifié : corrections sur le bon mot, avec ou sans lignes vides |
+| `test-consignes.js` | 5 | Consigne envoyée selon le modèle qui répond et la langue reconnue |
 | `test-traduction-ordre.js` | 4 | Deux traductions demandées de suite, réponses dans le désordre |
 | `test-modele-autre-serveur.js` | 5 | Nom du modèle envoyé à Albert ou à un autre serveur |
 | `test-prompt-templates.js` | 18 | Fichiers prompts (correction, reformulation, traduction), placeholders, substitution des langues |
@@ -63,7 +65,7 @@ Les suites simulent les réponses d'Albert et restent au vert quand Albert chang
 | `test-trim-suggestion.js` | 9 | Nettoyage des suggestions du LLM |
 | `test-filter-ignored.js` | 10 | Dictionnaire personnel : filtrage des mots ignorés, casse, partage entre onglets |
 
-**Total** : 46 suites, dont les principales sont décrites ici.
+**Total** : 48 suites, dont les principales sont décrites ici.
 
 ## Corpus d'intégration
 

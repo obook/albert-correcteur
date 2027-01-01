@@ -281,8 +281,8 @@ async function checkText(text, mode, personaId, langue) {
     /* Dans le try : le chargement du prompt échoue si le fichier est
        absent, et l'erreur doit remonter à l'utilisateur plutôt que de
        partir en rejet non géré du service worker. */
-    const systemPrompt = await buildPrompt(mode, lang, config.model, personaId);
     const effectiveModel = selectEffectiveModel(config.model);
+    const systemPrompt = await buildPrompt(mode, lang, effectiveModel, personaId);
     const body = {
       model: effectiveModel,
       messages: [

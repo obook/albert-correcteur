@@ -8,6 +8,12 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 ## [Non publié]
 
 ### Corrigé
+- Dans Firefox et Chromium, modifier un texte qui contient des lignes vides ne
+  décale plus les corrections et n'en fait plus disparaître.
+- Un texte court en espagnol n'est plus pris pour du français et rendu sans
+  traduction.
+- Quand le grand modèle est saturé, le modèle de secours reçoit la consigne
+  faite pour lui.
 - Dans Firefox et Chromium, le badge n'affiche plus la coche quand la
   vérification a échoué ou a été interrompue. Il reste gris.
 - Changer vite de langue de traduction n'affiche plus la mauvaise traduction.
