@@ -17,6 +17,7 @@
  * Utilisé par :
  *   - Firefox     : albert-offsets.js, albert-apply.js, albert-apply-rich.js
  *   - Thunderbird : compose-utils.js, compose-apply.js
+ *   - Script de fond : service-api.js
  *
  * Auteur : O. Booklage
  * Date : août 2026
@@ -53,12 +54,44 @@ function memeTexte(a, b) {
   return normaliserBlancs(a) === normaliserBlancs(b);
 }
 
+/**
+ * Cherche le mot signalé par le modèle, au plus près de la position qu'il
+ * donne.
+ *
+ * Le modèle se trompe souvent de quelques caractères. Un mot entier passe
+ * donc avant un fragment : "a" existe aussi dans "vais".
+ *
+ * @param {string} texte - Texte où chercher.
+ * @param {string} mot - Mot signalé.
+ * @param {number} offset - Position donnée par le modèle.
+ * @returns {number} Position dans texte, ou -1 si le mot est absent.
+ */
+function positionMot(texte, mot, offset) {
+  const t = normaliserBlancs(texte);
+  const m = normaliserBlancs(mot);
+  const colle = (a, b) => /^[\p{L}\p{N}]{2}$/u.test(a + b);
+  let trouvee = -1;
+  let moindreEcart = Infinity;
+  for (let i = m ? t.indexOf(m) : -1; i !== -1; i = t.indexOf(m, i + 1)) {
+    const fin = i + m.length;
+    const fragment = colle(t.charAt(i - 1), m.charAt(0))
+      || colle(t.charAt(fin - 1), t.charAt(fin));
+    const ecart = Math.abs(i - offset) + (fragment ? t.length : 0);
+    if (ecart < moindreEcart) {
+      moindreEcart = ecart;
+      trouvee = i;
+    }
+  }
+  return trouvee;
+}
+
 /* Publication sur self et non window : le module sert aussi au service
    worker, qui recalibre les offsets du modèle et n'a pas de window. */
 if (typeof self !== "undefined") {
   self.Albert = self.Albert || {};
   self.Albert.normaliserBlancs = normaliserBlancs;
   self.Albert.memeTexte = memeTexte;
+  self.Albert.positionMot = positionMot;
 }
 
 /* Export pour les tests Node. */

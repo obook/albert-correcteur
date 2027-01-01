@@ -340,37 +340,13 @@ async function checkText(text, mode, personaId, langue) {
       return { error: AlbertI18n.t("erreur.sansCorrections") };
     }
     /* Recalibrer les offsets : certains modèles retournent un offset
-       ou un length qui ne correspond pas exactement au champ "word".
-       Comparaison et recherche sur des copies normalisées : le texte
-       vient de innerText et garde ses espaces insécables, que le modèle
-       rend en espaces ordinaires. La substitution valant un caractère
-       pour un, les offsets obtenus valent pour text (util/blancs.js). */
-    const texteNorme = normaliserBlancs(text);
+       ou un length qui ne correspond pas exactement au champ "word". */
     for (const c of parsed.corrections) {
       if (!c.word || typeof c.offset !== "number") continue;
-      const mot = normaliserBlancs(c.word);
-      const atOffset = texteNorme.slice(c.offset, c.offset + mot.length);
-      if (atOffset === mot) {
-        /* Le word est bien à l'offset indiqué : fiabiliser le length */
-        c.length = c.word.length;
-      } else {
-        /* Chercher le word dans le texte, occurrence la plus proche */
-        let bestIdx = -1;
-        let from = 0;
-        while (from < texteNorme.length) {
-          const idx = texteNorme.indexOf(mot, from);
-          if (idx === -1) break;
-          if (bestIdx === -1
-            || Math.abs(idx - c.offset) < Math.abs(bestIdx - c.offset)) {
-            bestIdx = idx;
-          }
-          from = idx + 1;
-        }
-        if (bestIdx !== -1) {
-          c.offset = bestIdx;
-          c.length = c.word.length;
-        }
-      }
+      const position = positionMot(text, c.word, c.offset);
+      if (position === -1) continue;
+      c.offset = position;
+      c.length = c.word.length;
     }
 
     const apiCorrections = nettoyerSuggestions(parsed.corrections, text);

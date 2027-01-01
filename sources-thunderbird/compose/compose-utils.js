@@ -60,17 +60,9 @@ Albert.filterIgnoredCorrections = function (corrections) {
    ignorait le thème "automatique" et restait sombre sous un système
    clair. */
 
-/* Recherche sur des copies normalisées : innerText garde les espaces
-   insécables du corps du message là où le modèle rend un espace
-   ordinaire dans word. La substitution valant un caractère pour un, les
-   offsets obtenus restent valables dans text (cf. util/blancs.js). */
-Albert.findRealOffset = function (text, word, apiOffset) {
-  const texte = Albert.normaliserBlancs(text);
-  const mot = Albert.normaliserBlancs(word);
-  const idx = texte.indexOf(mot, Math.max(0, apiOffset - 10));
-  if (idx !== -1) return idx;
-  return texte.indexOf(mot);
-};
+/* Une correction appliquée décale les suivantes : chercher le mot au plus
+   près de la position connue (util/blancs.js). */
+Albert.findRealOffset = Albert.positionMot;
 
 /* Temps de réponse d'Albert pour l'infobulle du badge ("" si inconnu). */
 Albert.texteDuree = function (ms) {
