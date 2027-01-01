@@ -3,9 +3,9 @@
     "albert-correcteur@ac-bordeaux.fr": {
       "updates": [
         {
-          "version": "1.4.0",
-          "update_link": "https://github.com/obook/albert-correcteur/releases/download/v1.4.0/auguste-firefox-signe_1.4.0.xpi",
-          "update_hash": "sha256:2d10100edecae285077378e7e0377ccc812e577bed772b81e9d394fed96182e2"
+          "version": "1.4.1",
+          "update_link": "https://github.com/obook/albert-correcteur/releases/download/v1.4.1/auguste-firefox-signe_1.4.1.xpi",
+          "update_hash": "sha256:bb5d73ecb046e58ce509eafecc218aacd5010d26c2d085550724d49cbc407d57"
         }
       ]
     },
