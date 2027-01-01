@@ -88,7 +88,7 @@ async function afficherStats() {
   const depuis = AlbertI18n.t("stats.depuis", { date });
   if (minutes >= 1) {
     resume.querySelector("span").textContent = AlbertI18n.t("stats.temps");
-    resume.querySelector("strong").textContent = "≈ " + formaterDuree(minutes, langue);
+    resume.querySelector("strong").textContent = formaterDuree(minutes, langue);
     resume.title = depuis + ". " + AlbertI18n.t("stats.calcul");
   } else {
     resume.querySelector("span").textContent = depuis;

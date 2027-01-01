@@ -141,9 +141,9 @@ async function test(nom, fn) {
     assert.match(tuile("reformulations").title, /"Reformuler avec Auguste"/);
     const resume = elements["stats-resume"];
     assert.strictEqual(resume.querySelector("span").textContent,
-      "Temps de relecture économisé");
+      "Temps de relecture économisé : environ");
     assert.strictEqual(
-      resume.querySelector("strong").textContent.replace(/\s/g, " "), "≈ 1 j 10 h");
+      resume.querySelector("strong").textContent.replace(/\s/g, " "), "1 j 10 h");
     assert.match(resume.title, /^Depuis le 3 sept\. 2026\. Estimation/);
   });
 
