@@ -7,6 +7,8 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+## [1.4.0] - 2027-01-01
+
 ### Ajouté
 - Le ton de reformulation "Clair", pour écrire aux usagers.
 - Une documentation en PDF, ouverte par le lien "Aide" de la popup.

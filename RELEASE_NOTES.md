@@ -1,13 +1,21 @@
-## Auguste v1.3.0
+## Auguste v1.4.0
 
-La fenêtre de réglages a été refaite. Elle s'ouvre sur l'état de la connexion, votre bilan et votre usage du jour. Les réglages, la connexion et le soutien au projet ont chacun leur écran.
+Cette version corrige des erreurs qui pouvaient abîmer un texte, surtout dans Thunderbird. L'accueil s'ouvre maintenant sur votre bilan.
 
-- "Vérifier sur ce site" coupe la vérification sur le site ouvert (Firefox et Chromium). Le clic droit pour reformuler ou traduire reste disponible.
-- Si la connexion échoue, Auguste dit si la clé est refusée, si le modèle n'existe plus ou si le serveur ne répond pas.
-- Une clé ou une adresse modifiée est testée avant d'être enregistrée.
-- La liste des modèles indique ce que chacun apporte : équilibré, rapide ou approfondi.
-- Si vous n'avez jamais choisi de thème, Auguste suit celui de votre ordinateur. Il était sombre jusqu'ici.
-- Un bouton ouvre PayPal pour soutenir le projet.
+### Nouveautés
+
+- Le ton de reformulation "Clair", pour écrire aux usagers.
+- Une documentation en PDF, ouverte par le bouton "Aide".
+- La traduction connaît des termes administratifs courants : recours gracieux, arrêté, titre de séjour.
+- Les tons ont des noms plus courts. Les deux tons réservés à l'école sont retirés.
+
+### Corrections
+
+- Dans Thunderbird, corriger un mot court pouvait modifier un autre mot : dans "Je vais a Paris", le "a" de "vais" était remplacé.
+- "sa tombe", "Thérésa" ou "avant tout les élèves" ne sont plus signalés à tort.
+- Dans Firefox et Chromium, un mot ignoré dans un onglet l'est aussi dans les autres.
+- Dans Firefox et Chromium, la traduction ne coupe plus le texte à 2 000 caractères.
+- Dans Thunderbird, un texte n'est plus envoyé deux fois. Ce que vous tapez pendant une vérification est vérifié ensuite.
 
 ### Téléchargements
 
