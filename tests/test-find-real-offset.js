@@ -8,32 +8,10 @@
  */
 
 const assert = require("assert");
-const { normaliserBlancs } = require("../sources-commun/util/blancs.js");
+const { charger } = require("./aide-source");
 
-/* Reproduire la fonction telle qu'elle est dans albert-apply.js */
-function findRealOffset(currentText, correction, checkedText) {
-  const originalWord = correction.word
-    || checkedText.slice(correction.offset, correction.offset + correction.length);
-
-  const texte = normaliserBlancs(currentText);
-  const mot = normaliserBlancs(originalWord);
-
-  if (texte.slice(correction.offset, correction.offset + mot.length) === mot) {
-    return correction.offset;
-  }
-
-  let bestIdx = -1;
-  let searchFrom = 0;
-  while (searchFrom < texte.length) {
-    const idx = texte.indexOf(mot, searchFrom);
-    if (idx === -1) break;
-    if (bestIdx === -1 || Math.abs(idx - correction.offset) < Math.abs(bestIdx - correction.offset)) {
-      bestIdx = idx;
-    }
-    searchFrom = idx + 1;
-  }
-  return bestIdx;
-}
+const { findRealOffset } = charger(["sources-commun/util/blancs.js",
+  "sources-firefox/correction/albert-apply.js"]).Albert;
 
 let passed = 0;
 let failed = 0;
@@ -99,8 +77,8 @@ test("Mot dupliqué - première occurrence plus proche", () => {
 });
 
 test("Mot dupliqué avec décalage - proximité correcte", () => {
-  const checked = "Le chat chat mange";
-  const current = "Le felin chat mange"; /* "chat" (1er) remplacé par "felin" */
+  const checked = "Le chat chat mange un chat";
+  const current = "Le felin chat mange un chat"; /* "chat" (1er) remplacé par "felin" */
   /* Le 2ème "chat" était à offset 8 dans checked, maintenant à 9 dans current */
   const correction = { offset: 8, length: 4 };
   assert.strictEqual(findRealOffset(current, correction, checked), 9);

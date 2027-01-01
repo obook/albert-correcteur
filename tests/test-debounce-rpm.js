@@ -9,6 +9,7 @@
 /* Tests --- Calcul du debounce adaptatif depuis le rpm du compte. */
 
 const assert = require("assert");
+const { charger } = require("./aide-source");
 
 let passed = 0;
 let failed = 0;
@@ -25,27 +26,10 @@ function test(name, fn) {
   }
 }
 
-/* --- Simulation minimale de l'objet Albert --- */
-
-function createAlbert() {
-  return {
-    limits: null,
-    DEBOUNCE_MS: 3000,
-    MAX_DEBOUNCE_MS: 10000,
-    THROTTLE_DEBOUNCE_MS: 8000,
-    THROTTLE_MAX_DEBOUNCE_MS: 20000,
-    updateDebounceFromRpm: function () {
-      const limits = this.limits;
-      if (!limits || !limits.rpm) return;
-      const rpm = limits.rpm;
-      const interval = Math.ceil(60000 / (rpm * 0.4));
-      this.DEBOUNCE_MS = Math.max(1500, Math.min(interval, 6000));
-      this.MAX_DEBOUNCE_MS = Math.max(4000, this.DEBOUNCE_MS * 3);
-      this.THROTTLE_DEBOUNCE_MS = Math.max(this.DEBOUNCE_MS * 2, 6000);
-      this.THROTTLE_MAX_DEBOUNCE_MS = Math.max(this.MAX_DEBOUNCE_MS * 2, 15000);
-    },
-  };
-}
+/* L'objet Albert d'une page neuve. */
+const createAlbert = () => charger(["sources-firefox/etat/albert-state.js",
+  "sources-commun/verification/rolling-window.js",
+  "sources-firefox/verification/albert-limites.js"]).Albert;
 
 console.log("Calcul du debounce adaptatif (updateDebounceFromRpm) :");
 
@@ -67,12 +51,11 @@ test("Limites sans rpm : valeurs par défaut inchangées", () => {
 
 /* --- rpm 10 (compte limité) --- */
 
-test("rpm 10 : debounce >= 3000ms", () => {
+test("rpm 10 : debounce plafonné à 4000ms", () => {
   const A = createAlbert();
   A.limits = { rpm: 10 };
   A.updateDebounceFromRpm();
-  assert.ok(A.DEBOUNCE_MS >= 3000, `${A.DEBOUNCE_MS} devrait être >= 3000`);
-  assert.ok(A.DEBOUNCE_MS <= 6000, `${A.DEBOUNCE_MS} devrait être <= 6000`);
+  assert.strictEqual(A.DEBOUNCE_MS, 4000);
 });
 
 test("rpm 10 : max debounce = 3x debounce", () => {
@@ -91,11 +74,11 @@ test("rpm 10 : throttle debounce >= 6000ms", () => {
 
 /* --- rpm 30 --- */
 
-test("rpm 30 : debounce = 5000ms", () => {
+test("rpm 30 : debounce plafonné à 4000ms", () => {
   const A = createAlbert();
   A.limits = { rpm: 30 };
   A.updateDebounceFromRpm();
-  assert.strictEqual(A.DEBOUNCE_MS, 5000);
+  assert.strictEqual(A.DEBOUNCE_MS, 4000);
 });
 
 /* --- rpm 60 --- */

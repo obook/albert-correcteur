@@ -8,77 +8,21 @@
  */
 
 const assert = require("assert");
+const { charger, dateSimulee } = require("./aide-source");
 
-/* -- Copie des fonctions à tester (depuis sources-firefox/verification/albert-limites.js) --
-   La copie utilise la classe RollingWindow définie dans
-   sources-commun/verification/rolling-window.js, instrumentée ici
-   avec une horloge injectable pour pouvoir simuler le temps. */
+/* Le message traduit est remplacé par le nom de la limite. */
+const LIMITES = { "limites.rpmAtteinte": "rpm", "limites.rpdAtteinte": "rpd" };
 
-class RollingWindow {
-  constructor(windowMs = 60000, clock = () => Date.now()) {
-    this._windowMs = windowMs;
-    this._clock = clock;
-    this._events = [];
-  }
-  add(count = 1) {
-    this._events.push({ ts: this._clock(), count });
-  }
-  total() {
-    this._evict();
-    let sum = 0;
-    for (const ev of this._events) sum += ev.count;
-    return sum;
-  }
-  secondsUntilNextSlot() {
-    this._evict();
-    if (this._events.length === 0) return 0;
-    const oldest = this._events[0].ts;
-    return Math.max(0, (oldest + this._windowMs - this._clock()) / 1000);
-  }
-  reset() {
-    this._events = [];
-  }
-  _evict() {
-    const cutoff = this._clock() - this._windowMs;
-    while (this._events.length && this._events[0].ts < cutoff) {
-      this._events.shift();
-    }
-  }
-}
-
+/* L'objet Albert d'une page neuve. */
 function createState(clock = () => Date.now()) {
-  return {
-    limits: null,
-    requestWindow: new RollingWindow(60000, clock),
-    requestCountToday: 0,
-    requestDayStart: 0,
-    _clock: clock,
-  };
+  return charger(["sources-firefox/etat/albert-state.js",
+    "sources-commun/verification/rolling-window.js",
+    "sources-firefox/verification/albert-limites.js"],
+  { Date: dateSimulee(clock), AlbertI18n: { t: (cle) => LIMITES[cle] } }).Albert;
 }
 
-function checkRateLimit(state) {
-  const limits = state.limits;
-  if (!limits) return null;
-
-  const todayStart = new Date(state._clock()).setHours(0, 0, 0, 0);
-  if (state.requestDayStart !== todayStart) {
-    state.requestDayStart = todayStart;
-    state.requestCountToday = 0;
-  }
-
-  if (limits.rpm && state.requestWindow.total() >= limits.rpm) {
-    return "rpm";
-  }
-  if (limits.rpd && state.requestCountToday >= limits.rpd) {
-    return "rpd";
-  }
-  return null;
-}
-
-function recordRequest(state) {
-  state.requestWindow.add();
-  state.requestCountToday++;
-}
+const checkRateLimit = (state) => state.checkRateLimit();
+const recordRequest = (state) => state.recordRequest();
 
 /* -- Tests -- */
 

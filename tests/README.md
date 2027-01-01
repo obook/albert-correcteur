@@ -14,6 +14,10 @@ Ou un seul fichier :
 node tests/test-detect-language.js
 ```
 
+## Écrire un test
+
+Tester le code de l'extension, jamais une copie : une copie reste au vert quand le vrai code change. `aide-source.js` charge les fichiers voulus dans Node, avec des bouchons pour le navigateur et une heure simulée.
+
 ## Contrat de l'API d'Albert
 
 ```bash

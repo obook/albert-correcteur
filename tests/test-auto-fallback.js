@@ -8,53 +8,29 @@
  */
 
 const assert = require("assert");
+const { charger, evaluer, dateSimulee } = require("./aide-source");
 
-/* -- Copie de la logique à tester (depuis sources-commun/service/service-fallback.js) --
-   La copie est instrumentée avec une horloge injectable et expose les
-   maps internes (consecutive429, fallbackUntil) en paramètre pour
-   pouvoir simuler des séquences indépendantes par test. */
-
-const FALLBACK_TRIGGER_429 = 2;
-const FALLBACK_DURATION_MS = 60000;
-
-/* Doit refléter exactement la FALLBACK_CHAIN de service-fallback.js.
-   Les ids canoniques (gpt-oss-120b, etc.) sont normalisés en alias par
-   loadConfig() avant d'atteindre cette table, donc seuls les alias y
-   figurent. */
-const FALLBACK_CHAIN = {
-  "openweight-large": "openweight-medium",
-  "openweight-medium": "openweight-small",
-};
-
+/* Chaque test recharge le module : ses compteurs repartent de zéro. */
 function createFallbackState() {
-  return {
-    consecutive429: new Map(),
-    fallbackUntil: new Map(),
-  };
+  const state = { heure: 0 };
+  state.module = charger(["sources-commun/service/service-fallback.js"],
+    { AlbertLog: { log() {} }, Date: dateSimulee(() => state.heure) });
+  state.consecutive429 = evaluer(state.module, "consecutive429");
+  return state;
 }
 
 function selectEffectiveModel(state, primary, now) {
-  const until = state.fallbackUntil.get(primary);
-  if (until && until > now) {
-    return FALLBACK_CHAIN[primary] || primary;
-  }
-  return primary;
+  state.heure = now;
+  return state.module.selectEffectiveModel(primary);
 }
 
 function record429(state, primary, now) {
-  if (!primary) return;
-  const next = (state.consecutive429.get(primary) || 0) + 1;
-  state.consecutive429.set(primary, next);
-  const fallback = FALLBACK_CHAIN[primary];
-  if (next >= FALLBACK_TRIGGER_429 && fallback) {
-    state.fallbackUntil.set(primary, now + FALLBACK_DURATION_MS);
-    state.consecutive429.set(primary, 0);
-  }
+  state.heure = now;
+  state.module.record429(primary);
 }
 
 function recordSuccess(state, primary) {
-  if (!primary) return;
-  state.consecutive429.delete(primary);
+  state.module.recordSuccess(primary);
 }
 
 /* -- Tests -- */

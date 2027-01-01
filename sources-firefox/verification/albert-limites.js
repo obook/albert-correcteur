@@ -55,10 +55,9 @@ browser.storage.onChanged.addListener((changes) => {
 /* Calcule les délais de debounce en fonction du rpm du compte.
    Logique : on réserve ~40 % du quota rpm pour les vérifications automatiques
    (le reste pour les clics manuels, le cycle de fond, le paste, etc.).
-     rpm 10  -> debounce 3000ms, max 10s   (utilise ~4 rpm en frappe continue)
-     rpm 30  -> debounce 2000ms, max 6s    (~10 rpm)
-     rpm 60  -> debounce 1500ms, max 4s    (~15 rpm)
-     rpm 100+-> debounce 1500ms, max 4s    (plafonné, inutile d'aller plus vite) */
+     rpm 10 et 30 -> debounce 4000ms, max 12s   (plafonné)
+     rpm 60       -> debounce 2500ms, max 7,5s
+     rpm 100+     -> debounce 1500ms, max 4,5s  (inutile d'aller plus vite) */
 Albert.updateDebounceFromRpm = function () {
   const limits = Albert.limits;
   if (!limits || !limits.rpm) return;

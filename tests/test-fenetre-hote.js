@@ -9,29 +9,10 @@
  */
 
 const assert = require("assert");
+const { charger } = require("./aide-source");
 
-/* -- Copie de la fonction à tester (depuis
-   sources-firefox/popup-contenu/albert-popup-common.js) --
-   Recopiée telle quelle : le fichier d'origine s'attache à l'objet
-   Albert du navigateur et ne s'importe pas depuis node. */
-
-function fenetreHote(depart) {
-  let win = depart;
-  let dx = 0;
-  let dy = 0;
-  try {
-    while (win.frameElement) {
-      const cadre = win.frameElement;
-      const rect = cadre.getBoundingClientRect();
-      dx += rect.left + cadre.clientLeft;
-      dy += rect.top + cadre.clientTop;
-      win = win.parent;
-    }
-  } catch (e) {
-    /* Parent inaccessible : garder le dernier cadre atteint. */
-  }
-  return { win, dx, dy };
-}
+const { fenetreHote } = charger(
+  ["sources-firefox/popup-contenu/albert-popup-common.js"], { Albert: {} }).Albert;
 
 /* Fenêtre factice : cadre à (left, top), bordure de 1 px. */
 function fenetre(nom, parent, left, top) {

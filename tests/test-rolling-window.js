@@ -8,49 +8,13 @@
  */
 
 const assert = require("assert");
+const { charger, dateSimulee } = require("./aide-source");
 
-/* -- Copie de la classe à tester (depuis sources-commun/verification/rolling-window.js) --
-   La copie est instrumentée avec une horloge injectable pour pouvoir
-   simuler le temps qui passe sans Date.now() réel. La logique testée
-   reste identique : seules les références à Date.now() sont remplacées
-   par l'horloge passée en argument. */
-
-class RollingWindow {
-  constructor(windowMs = 60000, clock = () => Date.now()) {
-    this._windowMs = windowMs;
-    this._clock = clock;
-    this._events = [];
-  }
-
-  add(count = 1) {
-    this._events.push({ ts: this._clock(), count });
-  }
-
-  total() {
-    this._evict();
-    let sum = 0;
-    for (const ev of this._events) sum += ev.count;
-    return sum;
-  }
-
-  secondsUntilNextSlot() {
-    this._evict();
-    if (this._events.length === 0) return 0;
-    const oldest = this._events[0].ts;
-    const remaining = (oldest + this._windowMs - this._clock()) / 1000;
-    return Math.max(0, remaining);
-  }
-
-  reset() {
-    this._events = [];
-  }
-
-  _evict() {
-    const cutoff = this._clock() - this._windowMs;
-    while (this._events.length && this._events[0].ts < cutoff) {
-      this._events.shift();
-    }
-  }
+/* La classe de l'extension, avec une heure choisie par le test. */
+function creerFenetre(windowMs, horloge) {
+  const { Albert } = charger(["sources-commun/verification/rolling-window.js"],
+    { Albert: {}, Date: dateSimulee(horloge) });
+  return new Albert.RollingWindow(windowMs);
 }
 
 /* -- Tests -- */
@@ -74,19 +38,19 @@ console.log("Fenêtre glissante :");
 
 test("Fenêtre vide : total = 0", () => {
   let now = 1000;
-  const win = new RollingWindow(60000, () => now);
+  const win = creerFenetre(60000, () => now);
   assert.strictEqual(win.total(), 0);
 });
 
 test("Fenêtre vide : pas d'attente", () => {
   let now = 1000;
-  const win = new RollingWindow(60000, () => now);
+  const win = creerFenetre(60000, () => now);
   assert.strictEqual(win.secondsUntilNextSlot(), 0);
 });
 
 test("add() incrémente le total", () => {
   let now = 1000;
-  const win = new RollingWindow(60000, () => now);
+  const win = creerFenetre(60000, () => now);
   win.add();
   win.add();
   win.add();
@@ -95,7 +59,7 @@ test("add() incrémente le total", () => {
 
 test("add(N) cumule la quantité", () => {
   let now = 1000;
-  const win = new RollingWindow(60000, () => now);
+  const win = creerFenetre(60000, () => now);
   win.add(150);
   win.add(50);
   assert.strictEqual(win.total(), 200);
@@ -103,7 +67,7 @@ test("add(N) cumule la quantité", () => {
 
 test("Événements antérieurs à la fenêtre éliminés", () => {
   let now = 1000;
-  const win = new RollingWindow(60000, () => now);
+  const win = creerFenetre(60000, () => now);
   win.add();
   win.add();
   /* Avancer de 70 s : les deux événements doivent être éjectés */
@@ -113,7 +77,7 @@ test("Événements antérieurs à la fenêtre éliminés", () => {
 
 test("Événements à la frontière conservés", () => {
   let now = 1000;
-  const win = new RollingWindow(60000, () => now);
+  const win = creerFenetre(60000, () => now);
   win.add();
   /* Avancer de 59 s : l'événement reste dans la fenêtre */
   now += 59000;
@@ -122,7 +86,7 @@ test("Événements à la frontière conservés", () => {
 
 test("secondsUntilNextSlot : compte à rebours décroissant", () => {
   let now = 0;
-  const win = new RollingWindow(60000, () => now);
+  const win = creerFenetre(60000, () => now);
   win.add();
   /* Au moment de l'ajout : 60 s avant que le slot se libère */
   assert.strictEqual(win.secondsUntilNextSlot(), 60);
@@ -134,7 +98,7 @@ test("secondsUntilNextSlot : compte à rebours décroissant", () => {
 
 test("secondsUntilNextSlot : 0 quand la fenêtre est dépassée", () => {
   let now = 0;
-  const win = new RollingWindow(60000, () => now);
+  const win = creerFenetre(60000, () => now);
   win.add();
   now += 60000;
   assert.strictEqual(win.secondsUntilNextSlot(), 0);
@@ -142,7 +106,7 @@ test("secondsUntilNextSlot : 0 quand la fenêtre est dépassée", () => {
 
 test("secondsUntilNextSlot pointe vers l'événement le plus ancien", () => {
   let now = 0;
-  const win = new RollingWindow(60000, () => now);
+  const win = creerFenetre(60000, () => now);
   win.add();
   now += 10000;
   win.add();
@@ -153,7 +117,7 @@ test("secondsUntilNextSlot pointe vers l'événement le plus ancien", () => {
 
 test("reset() vide la fenêtre", () => {
   let now = 0;
-  const win = new RollingWindow(60000, () => now);
+  const win = creerFenetre(60000, () => now);
   win.add();
   win.add();
   win.reset();
@@ -163,7 +127,7 @@ test("reset() vide la fenêtre", () => {
 
 test("Fenêtre personnalisée (10 s)", () => {
   let now = 0;
-  const win = new RollingWindow(10000, () => now);
+  const win = creerFenetre(10000, () => now);
   win.add();
   assert.strictEqual(win.secondsUntilNextSlot(), 10);
   now += 11000;

@@ -233,6 +233,23 @@ function enteteApi(config) {
 }
 
 /**
+ * Recale offset et length sur le champ "word" : certains modèles les
+ * donnent faux. Une correction sans mot ou introuvable ne change pas.
+ *
+ * @param {Array<Object>} corrections - Corrections, modifiées sur place.
+ * @param {string} text - Texte envoyé au modèle.
+ */
+function recalerOffsets(corrections, text) {
+  for (const c of corrections) {
+    if (!c.word || typeof c.offset !== "number") continue;
+    const position = positionMot(text, c.word, c.offset);
+    if (position === -1) continue;
+    c.offset = position;
+    c.length = c.word.length;
+  }
+}
+
+/**
  * Envoie un texte à l'API Albert pour correction ou reformulation.
  *
  * @param {string} text       - Texte à vérifier.
@@ -339,15 +356,7 @@ async function checkText(text, mode, personaId, langue) {
       AlbertLog.error("checkText:", mode, "corrections manquantes");
       return { error: AlbertI18n.t("erreur.sansCorrections") };
     }
-    /* Recalibrer les offsets : certains modèles retournent un offset
-       ou un length qui ne correspond pas exactement au champ "word". */
-    for (const c of parsed.corrections) {
-      if (!c.word || typeof c.offset !== "number") continue;
-      const position = positionMot(text, c.word, c.offset);
-      if (position === -1) continue;
-      c.offset = position;
-      c.length = c.word.length;
-    }
+    recalerOffsets(parsed.corrections, text);
 
     const apiCorrections = nettoyerSuggestions(parsed.corrections, text);
 

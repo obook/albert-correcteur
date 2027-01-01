@@ -8,16 +8,10 @@
  */
 
 const assert = require("assert");
+const { charger } = require("./aide-source");
 
-/* -- Copie de la fonction à tester (depuis
-   sources-commun/popup-contenu/popup-layout.js) --
-   Fonction pure, recopiée telle quelle : le fichier d'origine s'attache
-   à l'objet Albert du navigateur et ne s'importe pas depuis node. */
-
-function bornerDansFenetre(valeur, taillePopup, tailleFenetre) {
-  const maximum = Math.max(0, tailleFenetre - taillePopup);
-  return Math.min(Math.max(valeur, 0), maximum);
-}
+const { bornerDansFenetre } = charger(
+  ["sources-commun/popup-contenu/popup-layout.js"]).Albert;
 
 let reussis = 0;
 let echoues = 0;

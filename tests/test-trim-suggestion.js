@@ -9,6 +9,7 @@
 /* Tests --- Nettoyage des suggestions (_trimSuggestion). */
 
 const assert = require("assert");
+const { charger } = require("./aide-source");
 
 let passed = 0;
 let failed = 0;
@@ -25,22 +26,8 @@ function test(name, fn) {
   }
 }
 
-/* --- Copie de la fonction à tester (depuis correction/albert-apply.js) --- */
-
-function trimSuggestion(suggestion, correction, fullText) {
-  if (suggestion.length <= correction.length) return suggestion;
-
-  const maxOverlap = suggestion.length - correction.length;
-  for (let len = maxOverlap; len > 0; len--) {
-    if (correction.offset >= len) {
-      const prefix = fullText.slice(correction.offset - len, correction.offset);
-      if (suggestion.startsWith(prefix)) {
-        return suggestion.slice(len);
-      }
-    }
-  }
-  return suggestion;
-}
+const trimSuggestion = charger(["sources-firefox/correction/albert-apply.js"],
+  { Albert: {} }).Albert._trimSuggestion;
 
 console.log("Nettoyage des suggestions (_trimSuggestion) :");
 

@@ -8,40 +8,10 @@
  */
 
 const assert = require("assert");
-const { normaliserBlancs } = require("../sources-commun/util/blancs.js");
+const { charger } = require("./aide-source");
 
-/**
- * Reproduit la logique de recalibrage dans service-api.js.
- * Corrige offset et length à partir du champ word si nécessaire.
- */
-function recalibrateCorrections(corrections, text) {
-  const texteNorme = normaliserBlancs(text);
-  for (const c of corrections) {
-    if (!c.word || typeof c.offset !== "number") continue;
-    const mot = normaliserBlancs(c.word);
-    const atOffset = texteNorme.slice(c.offset, c.offset + mot.length);
-    if (atOffset === mot) {
-      c.length = c.word.length;
-    } else {
-      let bestIdx = -1;
-      let from = 0;
-      while (from < texteNorme.length) {
-        const idx = texteNorme.indexOf(mot, from);
-        if (idx === -1) break;
-        if (bestIdx === -1
-          || Math.abs(idx - c.offset) < Math.abs(bestIdx - c.offset)) {
-          bestIdx = idx;
-        }
-        from = idx + 1;
-      }
-      if (bestIdx !== -1) {
-        c.offset = bestIdx;
-        c.length = c.word.length;
-      }
-    }
-  }
-  return corrections;
-}
+const { recalerOffsets: recalibrateCorrections } = charger(
+  ["sources-commun/util/blancs.js", "sources-commun/service/service-api.js"]);
 
 let passed = 0;
 let failed = 0;
