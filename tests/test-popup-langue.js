@@ -77,6 +77,16 @@ async function derouler({ ouvrir, lire, centre, souris }, adresses) {
   const apres = await centre(".albert-popup-traduction");
   verifier("le bandeau déplace toujours la popup",
     [apres.x - avant.x, apres.y - avant.y], [40, 30]);
+
+  await lire(`(browser.runtime.sendMessage = async () => ({
+    translation: "Su expediente está completo. ".repeat(400) }), 1)`);
+  await souris(await centre(".albert-popup-langue-select"));
+  await souris(await centre('[data-langue="es"]'));
+  verifier("après une longue traduction, la popup tient dans la fenêtre",
+    await lire(`(() => {
+      const r = document.querySelector(".albert-popup-traduction").getBoundingClientRect();
+      return [r.height > innerHeight / 2, r.top >= 0, r.bottom <= innerHeight];
+    })()`), [true, true, true]);
 }
 
 lancerSuite("Popup de traduction dans Firefox", { page: PAGE }, derouler);

@@ -121,6 +121,14 @@ Albert.doTranslate = async function (texte, langueCible, elements) {
   resultat.setAttribute("lang", langueCible);
   resultat.style.display = "block";
   copie.style.display = "inline-block";
+
+  /* La popup a grandi : la remonter pour garder "Copier" à l'écran.
+     Elle peut avoir été fermée pendant l'appel. */
+  const popup = resultat.closest(".albert-popup");
+  if (!popup.isConnected) return;
+  const { top, height } = popup.getBoundingClientRect();
+  popup.style.top = Albert.bornerDansFenetre(
+    top, height, popup.ownerDocument.defaultView.innerHeight - 10) + "px";
 };
 
 Albert.showTranslationPopup = function (texte) {

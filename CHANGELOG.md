@@ -26,6 +26,8 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 ### Corrigé
 - Le gras ajouté par le modèle est retiré des traductions et des
   reformulations.
+- Dans Firefox et Chromium, la traduction ne coupe plus le texte à 2 000
+  caractères. Si un texte est trop long pour Albert, un message le dit.
 
 ## [1.3.0] - 2026-12-31
 

@@ -157,6 +157,7 @@ Object.assign(globalThis.AlbertI18n.textes.de, {
   "erreur.json": "Ungültige API-Antwort: fehlerhaftes JSON.",
   "erreur.sansCorrections": "Ungültige API-Antwort: Korrekturen fehlen.",
   "erreur.sansTraduction": "Ungültige API-Antwort: Übersetzung fehlt.",
+  "erreur.texteTropLong": "Der Text ist zu lang, um auf einmal übersetzt zu werden. Wählen Sie einen kürzeren Abschnitt.",
   "quota.rpm": "Anfragen/Minute (rpm)",
   "quota.rpd": "Anfragen/Tag (rpd)",
   "quota.tpm": "Tokens/Minute (tpm)",

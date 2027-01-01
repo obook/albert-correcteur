@@ -34,7 +34,8 @@ Les suites simulent les réponses d'Albert et restent au vert quand Albert chang
 | `test-pannes.js` | 11 | Panne d'Albert : notification après 30 s, arrêt des envois, reprise au clic, message de llm-proxy, modèle surchargé |
 | `test-prompt-templates.js` | 18 | Fichiers prompts (correction, reformulation, traduction), placeholders, substitution des langues |
 | `test-detect-language.js` | 16 | Détection de langue (FR/EN/ES/DE), repli sur le français, casse, ponctuation, mélanges |
-| `test-popup-langue.js` | 3 | Popup de traduction cliquée dans Firefox : choix de la langue, déplacement par le bandeau |
+| `test-popup-langue.js` | 5 | Popup de traduction cliquée dans Firefox : choix de la langue, déplacement par le bandeau, longue traduction gardée à l'écran |
+| `test-traduction-longue.js` | 3 | Texte long traduit en entier, message si la réponse de l'API est interrompue |
 | `test-i18n.js` | 16 | Interface en quatre langues : choix de la langue, dictionnaires complets, aucun texte en dur |
 | `test-pluriel.js` | 16 | Pluralisation française : règles en -eu, -au, -al et leurs exceptions |
 | `test-clavier.js` | 16 | Corrections et réglages au clavier dans Firefox : place du badge, ouverture, focus, noms des boutons |

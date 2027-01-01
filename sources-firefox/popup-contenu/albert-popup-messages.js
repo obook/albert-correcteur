@@ -59,7 +59,6 @@ browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
       Albert.showToast(AlbertI18n.t("toast.selectionnez"), 3000);
       return;
     }
-    const textToTranslate = fullText.length > 2000 ? fullText.slice(0, 2000) : fullText;
-    Albert.showTranslationPopup(textToTranslate);
+    Albert.showTranslationPopup(fullText);
   }
 });

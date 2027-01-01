@@ -157,6 +157,7 @@ Object.assign(globalThis.AlbertI18n.textes.en, {
   "erreur.json": "Invalid API response: malformed JSON.",
   "erreur.sansCorrections": "Invalid API response: missing corrections.",
   "erreur.sansTraduction": "Invalid API response: missing translation.",
+  "erreur.texteTropLong": "Text too long to translate in one go. Select a shorter passage.",
   "quota.rpm": "requests/minute (rpm)",
   "quota.rpd": "requests/day (rpd)",
   "quota.tpm": "tokens/minute (tpm)",

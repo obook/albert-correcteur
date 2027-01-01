@@ -157,6 +157,7 @@ Object.assign(globalThis.AlbertI18n.textes.es, {
   "erreur.json": "Respuesta de la API no válida: JSON mal formado.",
   "erreur.sansCorrections": "Respuesta de la API no válida: faltan las correcciones.",
   "erreur.sansTraduction": "Respuesta de la API no válida: falta la traducción.",
+  "erreur.texteTropLong": "Texto demasiado largo para traducirlo de una vez. Seleccione un pasaje más corto.",
   "quota.rpm": "peticiones/minuto (rpm)",
   "quota.rpd": "peticiones/día (rpd)",
   "quota.tpm": "tokens/minuto (tpm)",

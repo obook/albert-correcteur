@@ -456,6 +456,11 @@ async function translateText(text, targetLang) {
 
     recordSuccess(config.model);
     const data = await response.json();
+    /* max_tokens atteint : la traduction est incomplète. */
+    if (data.choices?.[0]?.finish_reason === "length") {
+      AlbertLog.warn("translateText: réponse interrompue, texte de", text.length, "caractères");
+      return { error: AlbertI18n.t("erreur.texteTropLong") };
+    }
     const rawContent = data.choices?.[0]?.message?.content;
     if (typeof rawContent !== "string") {
       AlbertLog.error("translateText: réponse API sans contenu");

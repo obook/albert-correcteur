@@ -157,6 +157,7 @@ Object.assign(globalThis.AlbertI18n.textes.fr, {
   "erreur.json": "Réponse API invalide : JSON malformé.",
   "erreur.sansCorrections": "Réponse API invalide : corrections manquantes.",
   "erreur.sansTraduction": "Réponse API invalide : traduction manquante.",
+  "erreur.texteTropLong": "Texte trop long pour être traduit en une fois. Sélectionnez un passage plus court.",
   "quota.rpm": "requêtes/minute (rpm)",
   "quota.rpd": "requêtes/jour (rpd)",
   "quota.tpm": "tokens/minute (tpm)",
