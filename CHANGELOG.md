@@ -7,6 +7,12 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+### Corrigé
+- Dans Thunderbird, le curseur ne saute plus au bord du mot quand un
+  soulignement apparaît ou disparaît.
+- Dans Thunderbird, les soulignements reviennent quand on annule une frappe, par
+  exemple un espace tapé puis effacé.
+
 ## [1.4.1] - 2027-01-01
 
 ### Modifié

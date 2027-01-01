@@ -46,10 +46,15 @@ function ouvrir() {
     composeState: { corrections: [], checkedText: null },
     getBodyText: () => f.texte,
     checkRateLimit: () => true, recordRequest() {}, surveillerSilence: () => 0,
-    setBadgeState: (etat) => { f.badge = etat; },
+    badgeState: null,
+    setBadgeState: (etat) => { f.badge = Albert.badgeState = etat; },
     clearUnderlines() {}, titrerBadge() {}, showToast() {}, finirPanne() {},
     filterIgnoredCorrections: (c) => c,
-    renderCorrections: (c) => { f.rendus.push(c); f.badge = "ok"; },
+    renderCorrections: (c) => {
+      f.rendus.push(c);
+      Albert.composeState.corrections = c;
+      Albert.setBadgeState(c.length ? "has-errors" : "ok");
+    },
     log() {}, warn() {}, error() {},
   };
   const contexte = vm.createContext({
@@ -142,6 +147,19 @@ async function main() {
     f.saisir("Un");
     f.attendre(20000);
     assert.deepStrictEqual(f.textes(), []);
+  });
+
+  await test("Espace tapé puis effacé : les soulignements reviennent, sans envoi", async () => {
+    const f = ouvrir();
+    f.saisir("Un premier texte.");
+    f.attendre(1500);
+    await f.repondre(0, { corrections: CORRECTION });
+    f.saisir("Un premier texte. ");
+    f.saisir("Un premier texte.");
+    f.attendre(5000);
+    assert.deepStrictEqual([f.envois.length, f.rendus.length, f.badge],
+      [1, 2, "has-errors"]);
+    assert.strictEqual(f.rendus[1], f.rendus[0]);
   });
 
   await test("Quota atteint : aucun envoi avant la fin du délai", async () => {

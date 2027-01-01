@@ -48,7 +48,8 @@ Les suites simulent les réponses d'Albert et restent au vert quand Albert chang
 | `test-pluriel.js` | 16 | Pluralisation française : règles en -eu, -au, -al et leurs exceptions |
 | `test-regles-locales.js` | 19 | Fautes signalées sans l'API ("tout les", "sa va") et phrases correctes à ne pas toucher |
 | `test-position-mot.js` | 9 | Mot visé par une correction, dans le script de fond et dans Thunderbird |
-| `test-compose-envois.js` | 7 | Envois automatiques de Thunderbird : pas de doublon, texte tapé pendant l'attente, pause après un quota atteint |
+| `test-compose-envois.js` | 8 | Envois automatiques de Thunderbird : pas de doublon, texte tapé pendant l'attente, frappe annulée, pause après un quota atteint |
+| `test-curseur-thunderbird.js` | 8 | Curseur gardé en place quand les soulignements de Thunderbird changent, mesuré dans Firefox |
 | `test-clavier.js` | 16 | Corrections et réglages au clavier dans Firefox : place du badge, ouverture, focus, noms des boutons |
 | `test-donnees-sensibles.js` | 26 | URL d'API acceptées et champs jamais envoyés à l'API |
 | `test-a-majuscule.js` | 10 | "A" sans accent en début de phrase ("A quel", "A demain", "A bientôt") et textes à ne pas signaler |
@@ -65,7 +66,7 @@ Les suites simulent les réponses d'Albert et restent au vert quand Albert chang
 | `test-trim-suggestion.js` | 9 | Nettoyage des suggestions du LLM |
 | `test-filter-ignored.js` | 10 | Dictionnaire personnel : filtrage des mots ignorés, casse, partage entre onglets |
 
-**Total** : 48 suites, dont les principales sont décrites ici.
+**Total** : 49 suites, dont les principales sont décrites ici.
 
 ## Corpus d'intégration
 

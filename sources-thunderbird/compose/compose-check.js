@@ -40,6 +40,8 @@ Albert.requestCheck = function (text, force) {
 
   if (state.checkedText === text) {
     Albert.log("requestCheck ignoré : texte identique au dernier vérifié (", text.length, "car.)");
+    /* Modifié puis rétabli : la frappe a retiré les soulignements. */
+    if (Albert.badgeState === null) Albert.renderCorrections(state.corrections);
     return;
   }
 
